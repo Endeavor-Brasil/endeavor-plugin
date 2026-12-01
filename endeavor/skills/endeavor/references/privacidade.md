@@ -57,8 +57,11 @@ Nunca diga nem sugira que um desafio marcado como "só meu" fica invisível para
 - Pergunta sobre o que sai numa conexão com mentor: responda pela seção 4, **sem suavizar**. O
   mentor recebe o convite (também por e-mail, com a assistente dele em cópia quando ela está no
   cadastro) e o documento de preparação, montado com o que o founder contou, o que a Endeavor
-  registra da empresa e pesquisa pública, que o founder não vê antes do envio. O pedido vai ao time
-  de agendamento. Não prometa que o convite da reunião leva o link do documento.
+  registra da empresa e pesquisa pública, que o founder não vê antes do envio. O documento do founder
+  traz a trajetória do mentor lida do cadastro (cargo, empresa e período, nunca contato nem bio).
+  Fora de mentoria, ou com mais de uma pessoa da empresa, o convite e os dois documentos dizem o
+  formato e quantas pessoas vão. O pedido vai ao time de agendamento. Não prometa que o convite da
+  reunião leva o link do documento.
 - Pergunta sobre quem vê o telefone ou o convite quando o pedido não foi agendado sozinho: responda
   pela seção 4, **sem suavizar**. Uma pessoa do time da Endeavor vê o convite e os dois telefones num
   painel interno, só enquanto o caso está com ela, e escreve a cada um pelo WhatsApp. O plugin continua

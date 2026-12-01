@@ -172,10 +172,22 @@ A Endeavor vai convidar o [Nome] para uma conversa com você.
 - **Assunto:** [os tópicos do desafio escolhidos para a conversa, separados por " · "]
 - **Horários:** [os três, por extenso]
 - **Duração:** 1 hora
+- **Formato:** [só fora do padrão: "conversa de venda", "mentoria com 3 pessoas da empresa"...]
 ```
 
 O assunto são tópicos, não frase: dois ou três, curtos, como "primeiras contas enterprise nos EUA ·
-venda feita pelos founders". O cartão não diz o que a Endeavor vai contar sobre ele.
+venda feita pelos founders". O cartão não diz o que a Endeavor vai contar sobre ele. Mentoria com
+uma pessoa é o padrão e não tem linha de formato.
+
+**Formato da conversa (`intencao`) e quem vai (`participantes`).** O padrão é mentoria: o founder
+quer aprender com a experiência da pessoa, e aí nenhum dos dois campos vai. Mande `intencao` quando a
+conversa deixa claro outro formato: `venda` (vender para a empresa da pessoa, ou pedir que ela
+apresente clientes), `parceria`, `investimento` (captar com ela ou com o fundo dela) ou `aquisicao`
+(comprar ou ser comprado). Na dúvida entre mentoria e conversa de negócio, uma pergunta só, junto da
+pergunta dos horários do passo 2 (uma segunda pergunta na mesma caixa, ou na mesma frase sem a
+tool), nunca num turno a mais. Não pergunte quem vai: se o founder contar que vai mais gente da
+empresa ("vou com o meu sócio e o head comercial"), mande `participantes` com o total (3), de 1 a 6.
+O convite e os documentos não escrevem nada disso: o servidor acrescenta as linhas fixas.
 
 Com `AskUserQuestion`, **o cartão inteiro é o texto da pergunta**, e as opções são exatamente três,
 nesta ordem: `Enviar convite` / `Trocar horários` / `Cancelar`. Sem a tool, o cartão é a mensagem e
@@ -233,7 +245,7 @@ a base tem pouco é melhor que convite alongado com enchimento ou dado inventado
 1. **Saudação e convite.** Primeiro nome da pessoa, "tudo bem?", "Aqui é a Endeavor", e o convite
    para uma conversa de 1h nomeando o founder, o cargo e a empresa, "empresa da nossa rede". Quem
    senta na conversa é quem está falando com você, então é o nome dele que vai no convite. Não
-   pergunte quem vai participar.
+   pergunte quem vai participar; mais gente da empresa vai em `participantes`, não no texto.
 2. **A empresa.** O que ela faz, em uma ou duas frases, e um sinal concreto de estágio ou tração
    que **não seja financeiro**: número de clientes, mercados onde atua, nome da rodada sem valor
    ("Série A"), programa de que participou. Só o que veio da base ou do founder.
@@ -343,6 +355,8 @@ disponibilidade:  [<ISO 8601 com fuso EXPLÍCITO>, ...]
 convite:          <o texto composto no passo 3, no formato fixo da Endeavor>
 observacao:       <preferência de horário do founder, se ele disse alguma>
 job_id:           <o job do find_matches que gerou a lista, se veio dele>
+intencao:         <venda | parceria | investimento | aquisicao, só fora de mentoria (passo 3) | omita>
+participantes:    <quantas pessoas vão pela empresa, de 1 a 6, só se o founder disse que vai mais gente | omita>
 briefing_mentor:  <os campos do documento do mentor, ver references/briefing.md>
 briefing_founder: <os campos do documento do founder, ver references/briefing.md>
 ```
@@ -469,7 +483,10 @@ e diga em uma linha quem é. Se não há, pare. Não pergunte se ele quer chamar
 - ❌ Propor horário fora da janela, nem a pedido do founder, nem por ser o primeiro buraco livre.
 - ❌ Escrever nome de dia da semana sem ter lido a data na ferramenta de calendário (de cabeça, ele
   sai errado).
-- ❌ Perguntar quem vai participar da conversa. É quem está falando com você.
+- ❌ Perguntar quem vai participar da conversa. É quem está falando com você; se ele contar que vai
+  mais gente, o total vai em `participantes`.
+- ❌ Escrever no convite "Tipo de conversa", o formato ou quantas pessoas vão: o servidor acrescenta.
+- ❌ Mandar `intencao` de negócio por suposição, ou perguntar o formato num turno só para isso.
 - ❌ Deixar o convite sem os horários escritos por extenso.
 - ❌ Encerrar a conversa depois de o founder confirmar os horários, sem chamar a tool, sem ele ter
   cancelado e sem ele ter pulado a pergunta.

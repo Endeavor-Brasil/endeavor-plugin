@@ -12,7 +12,7 @@ compatibility: >
   varredura_empresa, dossie_empresa, find_matches, show_matches, match_feedback,
   consultar_analise, buscar_rede, company_data, ask_gtm_insights, search_knowledge,
   search_lessons, search_mentorships, show_mentorships,
-  agendar_conexao, send_feedback, open_menu, open_library, priority.
+  agendar_conexao, send_feedback, open_menu, open_library, priority, update_dossier.
   Pode usar web_search e os conectores
   do próprio Claude do founder. Acesso à memória para resolver a empresa.
 ---
@@ -87,8 +87,7 @@ aparecem para o founder.
   `ask_gtm_insights`. Não invente conteúdo do material nem prometa arquivo para baixar.
 - `trocar_empresa`: `open_menu` de novo com a empresa escolhida, e entregue o novo menu.
 - Chaves de menu antigo em cache: `diagnostico` vai ao Bloco 2, `sessao_simulada` ao Bloco 4 e
-  `oraculo` à rota Conhecimento da rede. O host guarda o menu antigo por tempo indeterminado, então
-  chave antiga nunca deixa de ser roteada.
+  `oraculo` à rota Conhecimento da rede: o host guarda o menu antigo sem prazo.
 - Tela do Cérebro Endeavor: `perguntar_inteligencia`, `aprofundar_priority:<id>`,
   `aprofundar_topico:<ids>` e `aprofundar_conteudo:<id>` vão à rota Conhecimento da rede, com os
   argumentos de `references/conhecimento.md`; `conectar_topico` vai ao Bloco 1 com o tema da frase;
@@ -134,6 +133,9 @@ Em nenhum caso repita o menu.
   treinar com o clone do Bazzi"): Bloco 4.
 - Dados, privacidade, confidencialidade, LGPD, segurança, quem tem acesso, o que os sócios enxergam,
   pedido de exclusão: Bloco 8 (não confunda com o histórico do Bloco 5).
+- Correção de um fato da empresa que apareceu errado ou velho, em qualquer bloco ("não somos mais
+  B2C", "mudamos de CEO"): confirme o fato certo numa frase e, com o sim, `update_dossier` com `acao:
+  "contestar"`, o errado em `trecho` e o certo em `conteudo`; uma linha e volte ao que ele fazia.
 - Pergunta ou desafio sem pedido de gente (mentor, pessoa, empresa, conexão, "quem"), inclusive "o que
   a rede sabe sobre X" e "como outras empresas fizeram Y": rota Conhecimento da rede, respondida, com
   a oferta de conexão numa linha no fim. Só vai direto ao Bloco 1 quem pede pessoa, mentor, empresa ou
@@ -221,6 +223,9 @@ ou no reference indicado.
   reaproveite. Histórico e agenda são `company_data`; retrato aprofundado, `dossie_empresa`.
 - `dossie_empresa(empresa)`: retrato aprofundado, memória interna sua; omita `versao`. Só quando a
   conversa pede profundidade (preparo da agenda e briefing da conexão), uma vez por conversa.
+  `correcoes_do_founder`, quando vem, vale no lugar do campo da base que contradiz.
+- `update_dossier(empresa, acao, conteudo, trecho?)`: o founder corrige (`contestar`) ou acrescenta
+  (`adicionar`) um fato da empresa; rota no Bloco 0.
 - `company_data(empresa, pergunta)`: dados da própria empresa; `references/my-data.md`.
 - `find_matches(empresa, desafio_id? | desafio?)`: assíncrona, vai um dos dois; passo 3 de
   `references/experts.md`.
@@ -232,8 +237,8 @@ ou no reference indicado.
 - `buscar_rede(pergunta, tema?, motivo?, de_desafio?, tema_desafio?, rank_desafio?)`: a rede sem
   desafio como base, e o "adicionar mais alguém"; `references/buscar-rede.md`, telemetria no passo
   2.5 de `references/experts.md`.
-- `agendar_conexao(...)`: o pedido de conexão; passo 4 de `references/scheduling.md`, campos dos
-  briefings em `references/briefing.md`.
+- `agendar_conexao(...)`: o pedido de conexão, com `intencao` e `participantes` quando a conversa
+  disser; passos 3 e 4 de `references/scheduling.md`, briefings em `references/briefing.md`.
 - `priority(empresa, acao, ...)`: os desafios registrados; `listar` devolve as fichas inteiras, com as
   mentorias que cada desafio gerou. Bloco 9.
 - `search_knowledge(pergunta, modo, ...)`: a porta do conhecimento, com a Memória da Rede (ambiente de
@@ -244,9 +249,10 @@ ou no reference indicado.
 - `show_mentorships(pergunta, abrir, casos?)`: os casos como tela; `references/conhecimento.md`.
 - `ask_gtm_insights(pergunta, empresa, desafio_id?, abrir?)`: o que a rede aprendeu, como material;
   `references/conhecimento.md`.
-- `open_library(abrir_em?)`: abre o Cérebro Endeavor como tela. `abrir_em` é um id vindo do
-  `ask_gtm_insights` ou o de um desafio, nunca pedido nem mostrado ao founder. Depois, no máximo uma
-  linha.
+- `open_library(abrir_em?, empresa?)`: abre o Cérebro Endeavor como tela. `abrir_em` é o id de um
+  desafio, de um conteúdo (`pares-resumo`, o benchmark) ou o `biblioteca.abrir_em` que a rota
+  Conhecimento da rede devolveu, este só se o founder pedir para ver na tela
+  (`references/conhecimento.md`). Nunca pedido nem mostrado. Depois, no máximo uma linha.
 - `send_feedback(empresa, mensagem, tipo?)`: Bloco 10.
 
 ## Guardrails e anti-comportamentos
@@ -302,6 +308,6 @@ O Bloco 10 (Mandar um feedback) não tem reference próprio: é curto e conduzid
 
 ## Versão desta skill
 
-Esta skill é a **0.9.17**. Se alguém perguntar qual versão você carregou, responda com esse número e
+Esta skill é a **0.9.18**. Se alguém perguntar qual versão você carregou, responda com esse número e
 nada mais. Serve para conferir, num teste, se a versão nova entrou de verdade ou se o client serviu
 uma cópia em cache.

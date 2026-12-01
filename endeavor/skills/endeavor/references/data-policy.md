@@ -11,7 +11,7 @@ corpo e a frase "O corpo está na Versão N" do mapa abaixo) e confere se algum 
 
 ## Mapa das seções do corpo
 
-Para achar a seção que responde (cada número é um título `## N.` do corpo). O corpo está na Versão 16
+Para achar a seção que responde (cada número é um título `## N.` do corpo). O corpo está na Versão 17
 (dezembro de 2026), não use de memória:
 
 1. Quais dados o plugin acessa (empresa, inclusive a relação dela com a Endeavor, e agenda, você,
@@ -21,8 +21,9 @@ Para achar a seção que responde (cada número é um título `## N.` do corpo).
 3. O que os seus sócios enxergam (inclui o desafio só seu, as sugestões de cada desafio e a agenda)
 4. Quais dados o plugin grava, e onde (onde ficam os dados, gravação das sessões, banco do produto,
    inclusive a página e as conexões sugeridas de cada desafio, pedido de conexão com mentor,
-   inclusive de onde vem o documento do mentor, o e-mail do convite com a assistente dele em cópia,
-   a cópia em PDF de cada documento de preparação no Google Drive e os bloqueios dos horários
+   inclusive de onde vem o documento do mentor, o que o seu documento mostra do mentor, o formato
+   da conversa e o número de participantes no convite, o e-mail do convite com a assistente dele
+   em cópia, a cópia em PDF de cada documento de preparação no Google Drive e os bloqueios dos horários
    oferecidos na agenda do founder, telemetria, inclusive a da tela do menu)
 5. Como os dados são utilizados (página de cada desafio, Biblioteca, filtro de confidencialidade, o
    que não fazemos)
@@ -33,7 +34,7 @@ Para achar a seção que responde (cada número é um título `## N.` do corpo).
 
 # Política de dados do plugin Endeavor
 
-Versão 16 · dezembro de 2026. Vale para o plugin Endeavor rodando no assistente de IA do founder (Claude, ChatGPT ou outro LLM).
+Versão 17 · dezembro de 2026. Vale para o plugin Endeavor rodando no assistente de IA do founder (Claude, ChatGPT ou outro LLM).
 
 ---
 
@@ -370,10 +371,15 @@ LinkedIn, quando estão no cadastro da Endeavor; se você pedir, o LinkedIn não
 mentor traz o contexto da empresa, os temas que você quer tratar e empresas de referência. Ele é
 montado a partir do que você contou na conversa, do que a Endeavor registra da sua empresa (o que
 ela faz, modelo, porte, mercado, produtos, e se ela é Empreendedora Endeavor ou está no Scale-Up,
-com o ano em que foi selecionada) e de pesquisa pública na web, e você não o vê antes do envio.
-Antes de autorizar, você vê para quem vai, o assunto e os horários, e pode pedir para ver o texto do
-convite. O telefone serve para o time de agendamento falar com cada um; o plugin não passa o seu
-número ao mentor nem o dele a você.
+com o ano em que foi selecionada) e de pesquisa pública na web, e você não o vê antes do envio. O
+seu documento traz a trajetória do mentor lida do cadastro da Endeavor (cargo, empresa e período de
+cada papel, nunca contato nem biografia), os temas da conversa e o que vale ter em mente para ela.
+Quando a conversa não é uma mentoria (é uma conversa de venda, parceria, investimento ou aquisição),
+ou quando vai mais de uma pessoa da sua empresa, o convite e os dois documentos dizem esse formato e
+quantas pessoas vão pela empresa. Antes de autorizar, você vê para quem vai, o assunto, os horários
+e, quando não é o padrão, esse formato, e pode pedir para ver o texto do convite. O telefone serve
+para o time de agendamento falar com cada um; o plugin não passa o seu número ao mentor nem o dele a
+você.
 
 Junto da primeira mensagem ao mentor, o convite também vai por e-mail, para os endereços dele no
 cadastro da Endeavor. Quando a assistente dele está no cadastro, ela vai em cópia e lê o mesmo

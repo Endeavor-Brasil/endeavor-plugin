@@ -21,6 +21,26 @@ no fim, numa linha, uma vez (com `search_knowledge`, é a de `outros_caminhos`).
   texto e o contexto da empresa, ou ao `ask_gtm_insights`, com o `desafio_id` quando a conversa for
   sobre um desafio registrado. Escreva a partir do que voltar, seguindo as `instrucoes`.
 
+## O que a resposta pode trazer
+
+Vale para o `search_knowledge` e, onde vier, para o `search_lessons` e o `search_mentorships`. As
+`instrucoes` da resposta continuam valendo; isto é o mínimo.
+
+- `lacuna: true`: a rede ainda não tem caso desse problema. Abra dizendo isso em uma linha e
+  apresente os itens como o ângulo mais próximo, sem fingir que resolvem o desafio.
+- `baixa_confianca: true`: os itens vieram só da busca por palavra. Use só os que tratam mesmo do
+  desafio e diga em uma linha que a aderência deles ao desafio é incerta; se nenhum tratar, diga que a
+  rede ainda não tem material sobre isso.
+- `sem_mais: true`: não há mais casos nem material sobre o tema além do que o founder já viu. Diga
+  isso em uma linha, sem prometer outra busca.
+- Item com `versao: "generica"` ou `"generica_rede"`: só a recomendação e as condições, sem a
+  história. Não invente o caso por trás nem diga quem orientou.
+- `excluir` vale em todos os modos: para pedir mais sobre o mesmo tema, chame de novo com os ids já
+  vistos.
+- `biblioteca: {abrir_em, titulo}`: o ponto do Cérebro Endeavor sobre o tema. Só se o founder pedir
+  para ver o material na tela, `open_library` com `abrir_em` igual a `biblioteca.abrir_em`, e no
+  máximo uma linha. Não vira convite no fecho: o único convite segue sendo `outros_caminhos`.
+
 ## Chaves da tela do Cérebro Endeavor
 
 - `perguntar_inteligencia`: esta rota, com a frase do founder.
@@ -33,7 +53,8 @@ no fim, numa linha, uma vez (com `search_knowledge`, é a de `outros_caminhos`).
 
 ## O que cada tool pede (além da description)
 
-O `open_library` está no `SKILL.md`, porque também é chamado direto do menu.
+O contrato do `open_library` está no `SKILL.md`, porque ele também é chamado direto do menu. Para
+conversar sobre o que a tela mostra, a porta é o `search_knowledge`.
 
 - `search_knowledge(pergunta, modo, origem_modo?, limite?, abrir?, excluir?)`: síncrona, só existe com
   a Memória da Rede (ambiente de teste). `modo` `aprender` (o que a rede aprendeu), `casos` (mentorias
@@ -46,9 +67,10 @@ O `open_library` está no `SKILL.md`, porque também é chamado direto do menu.
 - `search_lessons(pergunta, limite?, modo?)`: síncrona, só existe com a Memória da Rede. Lições e
   casos vividos das mentorias, na versão que pode chegar ao founder. Devolve `aprendizados` (`texto`,
   `temas`, `mecanismos`, `motivo`, `quem` ou `empresa` só quando podem ser citados, e `versao`),
-  `cobertura` e `instrucoes`. `versao: generica` é só a recomendação e as condições, sem a história:
-  não invente o caso por trás. Responda só a partir dos `aprendizados` e não diga de que mentoria ou
-  empresa veio além do que o texto traz. Não traz gente para conectar: para isso, Bloco 1.
+  `cobertura` e `instrucoes`. `versao` `generica` ou `generica_rede` é só a recomendação e as
+  condições, sem a história: não invente o caso por trás. Responda só a partir dos `aprendizados` e
+  não diga de que mentoria ou empresa veio além do que o texto traz. Não traz gente para conectar:
+  para isso, Bloco 1.
 - `search_mentorships(pergunta, abrir?, excluir?)`: síncrona, só existe com a Memória da Rede.
   Mentorias da rede sobre um desafio parecido, cada uma INTEIRA em perguntas e respostas, já sem nomes
   de quem participou, da empresa mentorada e sem valores. Em duas chamadas: (1) `pergunta` com o
