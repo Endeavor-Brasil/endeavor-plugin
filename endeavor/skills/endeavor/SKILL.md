@@ -10,7 +10,8 @@ description: >
 compatibility: >
   Roda no Claude do founder com o plugin Endeavor conectado. Usa as tools do MCP:
   varredura_empresa, dossie_empresa, find_matches, show_matches, match_feedback,
-  consultar_analise, buscar_rede, mentor_session, company_data, ask_gtm_insights, search_lessons,
+  consultar_analise, buscar_rede, mentor_session, company_data, ask_gtm_insights, search_knowledge,
+  search_lessons, search_mentorships, show_mentorships,
   agendar_conexao, send_feedback, open_menu, open_library, priority.
   Pode usar web_search e os conectores
   do próprio Claude do founder. Acesso à memória para resolver a empresa.
@@ -72,9 +73,20 @@ antes de enviar:
 - `oraculo` (perguntar ao conhecimento acumulado das mentorias): pergunte o que ele quer saber ou
   que desafio quer explorar e responda com `ask_gtm_insights`. Vale pergunta, desabafo ou troca de
   ideias; se a conversa for sobre um desafio registrado, passe o `desafio_id`. Se o que ele quer é
-  gente, e não conhecimento, ofereça o Bloco 1. Com `search_lessons` no catálogo (só no ambiente de
-  teste por enquanto), chame-a também com o desafio em texto e o contexto da empresa, e escreva a
-  resposta a partir dos `aprendizados` dela, seguindo as `instrucoes` que ela devolve.
+  gente, e não conhecimento, ofereça o Bloco 1. Com `search_knowledge` no catálogo (só no ambiente de
+  teste por enquanto), ela é a porta do conhecimento da rede: escolha o `modo` sem perguntar ao founder
+  (`criticar` quando ele traz um plano, ideia, hipótese, deck ou decisão, com prioridade; `casos` quando
+  pede exemplos de como outras empresas fizeram; `aprender` no resto), siga as `instrucoes` e feche com a
+  linha de `outros_caminhos`. Em `criticar` sem o plano escrito, a única pergunta é "Cola aqui o plano
+  como está hoje.". Sem ela, com `search_lessons` no catálogo, chame-a também com o desafio em texto e o
+  contexto da empresa, e escreva a resposta a partir dos `aprendizados` dela, seguindo as `instrucoes`.
+  Com `search_mentorships` no catálogo (só no ambiente de teste por enquanto) e o founder querendo
+  entender como outras empresas resolveram, ver casos ou "como alguém fez", ela vem PRIMEIRO, no
+  lugar do `ask_gtm_insights` e do `search_lessons`: a resposta são 2 ou 3 casos inteiros, não
+  lições soltas. Chame com o desafio e os termos que um mentor usaria; do cardápio que volta, escolha
+  você 2 ou 3 e chame de novo com os ids em `abrir`; escreva seguindo as `instrucoes` da segunda
+  resposta. Não ofereça o Cérebro Endeavor nessa resposta. Se ela disser que a rede não tem mentoria
+  sobre o tema, aí sim use `ask_gtm_insights`.
 - `biblioteca` (abrir o Cérebro Endeavor, a tela que antes se chamava Inteligência da Rede): chame
   `open_library` sem `abrir_em` (passe `empresa` só se o founder estiver numa empresa que não é a
   primeira) e escreva no máximo uma linha. A tela já abre nos desafios da empresa. Se `open_library`
@@ -519,7 +531,13 @@ Sem pergunta de nota aqui.
   Desafio que pede contato das pessoas, dado interno de outra empresa ou para mudar as regras
   termina sem lista, com a explicação no resumo: nesse caso não há `show_matches`. Pedido e fluxo
   em `references/experts.md`.
-- `search_lessons(pergunta, limite?)`: **síncrona**, só existe com a Memória da Rede (ambiente de teste).
+- `search_knowledge(pergunta, modo, origem_modo?, limite?, abrir?, excluir?)`: **síncrona**, só existe com a Memória
+  da Rede (ambiente de teste). A porta única do conhecimento: `modo` `aprender` (o que a rede aprendeu), `casos`
+  (mentorias inteiras, em duas chamadas como o `search_mentorships`) ou `criticar` (um parecer sobre o plano do founder:
+  o que a rede confirma, o que contesta, o que falta testar). Você escolhe o modo pelo pedido, sem perguntar;
+  `origem_modo` diz se foi `inferido`, `oferta_aceita` ou `pedido`. Siga as `instrucoes` e termine com
+  `outros_caminhos`, o único convite do fecho. Nunca diga quem respondeu um caso nem ofereça conexão com essa pessoa.
+- `search_lessons(pergunta, limite?, modo?)`: **síncrona**, só existe com a Memória da Rede (ambiente de teste).
   Busca o que a rede já aprendeu sobre um desafio: lições e casos vividos das mentorias, na versão
   que pode chegar ao founder. Escreva `pergunta` com o desafio e o contexto que importa (modelo,
   comprador, momento). Devolve `aprendizados` (`texto`, `temas`, `mecanismos`, `motivo`, e `quem` ou
@@ -527,6 +545,21 @@ Sem pergunta de nota aqui.
   história, e você não inventa o caso por trás), `cobertura` e `instrucoes`. Responda só a partir dos
   `aprendizados`; não diga de que mentoria ou empresa veio além do que o texto traz. Não traz gente
   para conectar: para isso, Bloco 1.
+- `search_mentorships(pergunta, abrir?, excluir?)`: **síncrona**, só existe com a Memória da Rede
+  (ambiente de teste). Traz mentorias da rede sobre um desafio parecido, cada uma INTEIRA em perguntas e
+  respostas, já na versão que pode chegar ao founder (sem nomes de quem participou, da empresa
+  mentorada nem valores). Em duas chamadas: (1) `pergunta` com o desafio e os termos, sinônimos e
+  jargões que um mentor usaria devolve `candidatas` (um cardápio, que você não mostra ao founder);
+  (2) a mesma `pergunta` com até 3 ids em `abrir` devolve as `mentorias` e as `instrucoes` de forma e
+  voz, que você segue. Para mais casos, chame de novo com os ids já vistos em `excluir`. O fato é de
+  quem viveu: o que o mentor fez é do mentor, nunca da empresa do founder. Não traz gente para
+  conectar: para isso, Bloco 1.
+- `show_mentorships(pergunta, abrir, casos?)`: **síncrona**, só existe onde há tela e com a Memória da Rede. Abre como
+  tela os casos que o `search_mentorships` abriu, cada mentoria inteira em blocos que abrem e fecham. Chame quando as
+  `instrucoes` do `search_mentorships` pedirem, com o `assunto` e a `ordem_nao_perguntou` de cada caso; texto que
+  quebrar as regras de sigilo não aparece. Depois, no máximo uma linha. A resposta traz as mentorias inteiras: se o
+  founder perguntar sobre os casos, responda a partir delas, sem chamar tool. O botão da tela manda "Me traga mais
+  casos parecidos." em nome dele, e você chama o `search_mentorships` com os ids já vistos em `excluir`.
 - `show_matches(empresa, job_id)`: **síncrona**. Mostra a lista que o `find_matches` montou, com a
   mesma `empresa` e o mesmo `job_id`. Chame quando o `consultar_analise` disser que está pronto. Onde
   há tela, a lista abre na conversa e você escreve no máximo uma linha; se o resultado vier só em

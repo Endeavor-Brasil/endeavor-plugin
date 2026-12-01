@@ -30,7 +30,7 @@ texto e os guardrails, é interno e nunca é exibido.
 
 ## Mapa das seções do corpo
 
-Para ancorar a resposta rápido. O corpo está na Versão 14 (novembro de 2026), não use de memória:
+Para ancorar a resposta rápido. O corpo está na Versão 15 (novembro de 2026), não use de memória:
 
 1. Quais dados o plugin acessa (empresa e agenda, você, rede e Biblioteca, inclusive quem está
    indisponível para conexões, exemplo fictício de ficha,
@@ -107,7 +107,7 @@ Para ancorar a resposta rápido. O corpo está na Versão 14 (novembro de 2026),
 
 # Política de dados do plugin Endeavor
 
-Versão 14 · novembro de 2026. Vale para o plugin Endeavor rodando no assistente de IA do founder (Claude, ChatGPT ou outro LLM).
+Versão 15 · novembro de 2026. Vale para o plugin Endeavor rodando no assistente de IA do founder (Claude, ChatGPT ou outro LLM).
 
 ---
 
@@ -199,9 +199,17 @@ founders buscam a rede. O que os outros veem de você está no fim desta seção
   da conversa, a não ser quando a pessoa liberou. Lição que ainda não tem a versão revisada chega só
   com a recomendação e com quando ela vale ou não vale, sem a história, sem número de negócio e sem
   citar a empresa da conversa, quem disse ou quem essa pessoa mentorou; a que não passa nesse teste
-  automático não aparece. De uma mesma conversa vêm no máximo dois, e de uma
-  mesma empresa no máximo três, para que juntar pedaços não revele de onde vieram. Lição de conversa
-  com uma concorrente da sua empresa não aparece.
+  automático não aparece. Lição de conversa com uma concorrente da sua empresa não aparece. Quando
+  você traz um plano para a rede avaliar, a busca separa as premissas do plano e procura o que a rede
+  viveu a favor e contra cada uma, com as mesmas regras.
+- **Mentorias inteiras em perguntas e respostas** (em teste, ainda fora do ambiente que você usa): a
+  conversa de uma mentoria da rede sobre um desafio parecido com o seu, na versão revisada para a
+  rede: as perguntas na forma genérica e o que o mentor respondeu, com uma linha de contexto (setor,
+  modelo e porte, nunca o nome). Não vêm o nome de quem participou, o da empresa mentorada nem valores
+  em dinheiro; cada pergunta e resposta passa por um teste automático de nomes e por uma checagem
+  que barra o que, somado, revelaria de que empresa a conversa veio, e o que não passa não aparece.
+  Não aparecem mentorias da sua empresa ou de concorrentes dela, nem as feitas por alguém de uma
+  delas, nem as que receberam nota baixa, nem as com mais de 18 meses (12 quando o assunto é IA).
 
 Sobre outras empresas você **não** recebe: faturamento, captação, valuation, número de funcionários,
 notas de mentoria, nem detalhe de sessão. Dos assuntos que aquela empresa levou à rede, você vê só o
@@ -527,7 +535,12 @@ sobre a trajetória delas, que não é mostrada a você. O que aparece vem de da
 exibição e do texto que a IA escreve, como o motivo de cada sugestão. Esse texto passa por um teste
 automático de vazamento antes de chegar a você, e o que não passar não é mostrado. As demais
 respostas já partem só dos dados que a seção 1 libera para você. Na busca de lições das mentorias, a
-escolha lê o material interno e o que chega a você é só a versão revisada para a rede. A exceção é o nível de maturidade
+escolha lê o material interno e o que chega a você é só a versão revisada para a rede. Na busca de
+mentorias inteiras, também: a busca e as travas leem o material interno, e o texto que chega a você é
+só a versão revisada. Nessas duas buscas, para achar o que trata do mesmo assunto mesmo com outras
+palavras, o texto da sua pergunta é transformado numa representação numérica (embedding) por um
+serviço do Google Cloud (Vertex AI), o mesmo provedor do banco analítico. Só a pergunta vai a esse
+serviço; o que volta é usado para ordenar a busca e não é mostrado nem guardado. A exceção é o nível de maturidade
 das empresas no histórico de cargos das pessoas, que aparece na busca livre à rede.
 
 ### O que não fazemos
@@ -556,7 +569,8 @@ das empresas no histórico de cargos das pessoas, que aparece na busca livre à 
 - **Parceiro de engenharia contratado pela Endeavor**: acesso técnico à infraestrutura para
   desenvolvimento e suporte, sob contrato.
 - **Provedores de infraestrutura**, como subprocessadores: Anthropic (modelo e busca na web), Google
-  (banco analítico no Google Cloud e cópias em PDF dos documentos de preparação no Google Drive),
+  (banco analítico no Google Cloud, busca por sentido no Vertex AI e cópias em PDF dos documentos de
+  preparação no Google Drive),
   AWS (banco do produto), PostHog (telemetria), Fireflies (gravação e transcrição das sessões) e o
   provedor de WhatsApp que o time de agendamento usa.
 - **O provedor do seu assistente de IA** (Anthropic, OpenAI ou outro): recebe o que você escreve e
