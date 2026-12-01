@@ -2,6 +2,23 @@
 
 Seis prompts para o founder criar, no Claude dele, uma rotina que usa a Endeavor. Entregue o prompt exatamente como está aqui, sem resumir nem completar.
 
+## Como entregar (Bloco 7)
+
+O plugin não cria nem roda nada: entrega o texto para o founder copiar.
+
+- Rotina escolhida ("Mostre o prompt da rotina D · Second brain.", ou a letra ou o nome dela): devolva
+  **só o prompt daquela rotina, exatamente como está neste arquivo**, num bloco de código para copiar,
+  e depois uma linha só com onde colar, tirada do "Onde roda" dela (por exemplo: "Cole numa conversa
+  nova do Claude. Onde roda: Agendados ou Rotina."). Nada antes do bloco, nada além dessa linha depois.
+- Pedido de rotina sem uma escolhida (a chave `radar_proativo` de um menu antigo, o item 4 do
+  cardápio, ou o founder pedindo com as próprias palavras): liste as seis com letra, nome, "Use se
+  você" e "Onde roda", curto, e pergunte qual ele quer. Escolhida, faça como acima.
+- Várias rotinas rodam em outro lugar do Claude (Claude Code, Cowork, Agendados), onde o plugin também
+  precisa estar instalado. Se ele disser que lá o plugin não aparece, mostre o trecho "Instalar o
+  plugin Endeavor" deste arquivo.
+- Não prometa automação além do que o prompt faz. Se ele quiser ajustar o prompt, ajude depois de
+  entregar o original.
+
 | Rotina | Use se você | Onde roda |
 | --- | --- | --- |
 | A · Rotina semanal | Quer uma revisão semanal automática a partir da sua semana (agenda, notas de reunião, second brain). | Rotina (Claude Code) ou Agendados (chat, Cowork) |

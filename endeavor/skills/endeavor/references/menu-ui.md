@@ -60,9 +60,7 @@ Texto de abertura e cardápio (renderize como está):
 - Renderize a abertura, os itens e a linha final como estão. Itens sempre numerados de 1 a 5, na
   ordem acima, sob um cabeçalho. O founder responde pelo número, pelo nome ou com as próprias
   palavras.
-- Pergunta ou desafio no campo aberto sem pedido de gente vai à rota Conhecimento da rede do
-  `SKILL.md` e é respondido, com a oferta de conexão numa linha no fim. Só vai direto ao item 1
-  (Bloco 1) quem pede pessoa, mentor, empresa ou conexão. Nos dois casos, sem repetir o menu.
+- Resposta com as próprias palavras segue o roteamento "Sem chave" do Bloco 0 do `SKILL.md`.
 - Sem travessão, sem emoji, sem separador de ponto no meio dos itens.
 - A linha do "Saber mais" fica fora da numeração, logo depois do item 5, com o link como está.
 - A linha final sobre dados fica fora da numeração, sempre por último. Ela não é uma sexta opção:

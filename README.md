@@ -53,7 +53,9 @@ A cada versão nova do plugin, confira antes do PR:
    `endeavor/skills/endeavor/SKILL.md`. Procure a versão antiga com grep e confirme que não sobrou.
 2. **Versão da política de dados**, quando o texto que o founder lê mudar: a linha `Versão N · mês de
    ano` do corpo de `references/data-policy.md` e a frase "O corpo está na Versão N" do mapa das
-   seções, as duas juntas.
+   seções, as duas juntas. O `data-policy.md` guarda só o mapa e o corpo (é o que a skill
+   `data-policy-sync` do servidor lê, entre os marcadores BEGIN/END); o fluxo da conversa e os
+   guardrails ficam em `references/privacidade.md`, que também precisa concordar com o corpo novo.
 3. **Servidor**: depois do merge aqui, o `scaleup-ai` aponta o submódulo `endeavor-plugin` para o
    commit novo, e o PR do servidor cita a versão da política.
 4. **Tabela `references/`** do `SKILL.md` lista todo arquivo da pasta `references/`, e nenhum que
