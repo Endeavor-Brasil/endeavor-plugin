@@ -263,9 +263,14 @@ conexões no momento (seção "Pessoas indisponíveis"). **Para marcar a convers
 `references/experts.md`**: a pergunta, o plano e o handoff para o `references/scheduling.md` estão lá.
 
 **Quem veio daqui vai pelo nome exato.** Mande em `mentor_nome` o `name` exatamente como veio no
-JSON, não como o founder escreveu. Hoje o JSON não traz `person_id`; se trouxer, mande-o em
-`mentor_person_id`. Se a grafia casou com mais de uma pessoa, ou se a empresa que o founder citou
-não bate com a de quem veio, pergunte qual é antes de qualquer pedido.
+JSON, não como o founder escreveu, e o `person_id` que veio com a pessoa em `mentor_person_id`
+(quem está indisponível vem sem id e não entra aqui). Se a grafia casou com mais de uma pessoa, ou
+se a empresa que o founder citou não bate com a de quem veio, pergunte qual é antes de qualquer
+pedido.
+
+**Nome que não casou.** Se a busca por nome não achou a pessoa e o JSON trouxer `voce_quis_dizer`,
+pergunte se é um desses nomes ("Você quis dizer X ou Y?") e, com a resposta, busque de novo pelo
+nome escolhido. Sem `voce_quis_dizer`, siga "Pedido por quem não veio na busca".
 
 **A exceção é não ter NOME.** Se o founder quiser falar com "alguém da [Empresa]" e aquele cartão
 veio sem nenhuma pessoa no JSON, não há quem levar adiante: aí o caminho é o
