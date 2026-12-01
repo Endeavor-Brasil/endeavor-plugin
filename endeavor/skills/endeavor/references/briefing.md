@@ -1,9 +1,10 @@
 # Briefing de conexão: os dois documentos
 
-Entra em cena no passo 4 do `scheduling.md`, junto do convite, depois de o founder autorizar o
-envio. Você compõe **dois documentos** que a Endeavor entrega antes da conversa: um para o mentor e
-um para o founder. Eles vão nos campos `briefing_mentor` e `briefing_founder` da mesma chamada de
-`agendar_conexao`.
+Entra em cena no passo 3 do `scheduling.md`, enquanto você prepara o cartão: componha o convite e
+os dois briefings (com a pesquisa na web) antes de mostrar o cartão, para que depois do `Enviar
+convite` só falte a chamada. Você compõe **dois documentos** que a Endeavor entrega antes da
+conversa: um para o mentor e um para o founder. Eles vão nos campos `briefing_mentor` e
+`briefing_founder` da mesma chamada de `agendar_conexao` (passo 4).
 
 **Você não escreve HTML.** Você preenche campos, e o servidor monta o documento com a identidade
 visual da Endeavor. Se você mandar markup, ele vai aparecer escapado no meio do texto.
@@ -13,7 +14,8 @@ visual da Endeavor. Se você mandar markup, ele vai aparecer escapado no meio do
 - **Os dois juntos ou nenhum.** Não existe pedido com um só. Se você não conseguir compor um dos
   dois, chame a tool sem nenhum dos campos: o pedido de conexão entra do mesmo jeito.
 - **Briefing nunca atrasa a conexão.** Se algo der errado na composição, o pedido vai sem os
-  documentos. Não avise o founder que faltou briefing, não pergunte se ele quer, não tente de novo.
+  documentos. Não avise o founder que faltou briefing e não pergunte se ele quer. Recusa do servidor
+  segue a regra única do passo 4 do `scheduling.md`.
 - **Nada de meta-conversa dentro do documento.** Nenhuma etiqueta de origem, nenhuma nota de rodapé
   explicando de onde veio um dado, nenhuma frase que fale com o leitor sobre como o documento foi
   montado. O leitor não sabe que existe uma IA no meio, e não é papel do documento contar.
@@ -22,8 +24,10 @@ visual da Endeavor. Se você mandar markup, ele vai aparecer escapado no meio do
   do movimento. Detalhe em "o que nunca entra".
 - **O documento do founder não afirma nada sobre a cabeça, o estilo ou o preparo do mentor.** Você
   não sabe como ele pensa, o que ele vai perguntar, nem se ele vai estudar a empresa antes.
-- **Só o que o founder falou NESTA conversa.** Nada que ele tenha dito em mentoria com outro mentor
-  entra no documento do mentor, mesmo estando no dossiê.
+- **Do founder, só o que ele falou NESTA conversa.** Nada que ele tenha dito em mentoria com outro
+  mentor entra no documento do mentor, mesmo estando no dossiê.
+- **Do dossiê e da varredura entram só fatos da empresa**: o que faz, modelo, porte, mercado,
+  produtos. Nada de mentoria, nota de sessão, transcrição ou o que ele disse a outro mentor.
 - **Sem travessão.** Vírgula, ponto, parênteses ou dois pontos.
 
 ## O que o servidor faz, e você não faz
@@ -32,10 +36,9 @@ visual da Endeavor. Se você mandar markup, ele vai aparecer escapado no meio do
 - A marca d'água com o nome do mentor.
 - O logo e o rodapé.
 - O cabeçalho com título, data e a nota de confidencialidade.
-- A **abertura adaptativa**: você só manda `mentor_recorrente: true` ou `false`, e o servidor decide
-  se entra o parágrafo institucional da Endeavor.
-- O bloco **"Como funciona uma mentoria na Endeavor"**, que aparece sozinho quando
-  `mentor_recorrente` é `false`.
+- A **abertura**: não mande `mentor_recorrente`. Nenhuma tool diz se o mentor já mentorou, então o
+  parágrafo institucional da Endeavor entra por padrão, e ele não ofende quem já mentorou.
+- O bloco **"Como funciona uma mentoria na Endeavor"**, que entra por padrão junto com a abertura.
 
 **A formatação que os campos aceitam é só esta, e é o que o documento aprovado usa:**
 
@@ -74,6 +77,10 @@ De cinco a oito linhas, cada uma com `rotulo` e `valor`. As cinco primeiras são
 Da sexta em diante você nomeia, com a regra de "extras" mais abaixo. Numa fintech pode valer uma
 linha de regulatório; numa empresa de infraestrutura, o motion de vendas. Não complete a tabela só
 para ela ficar com seis linhas.
+
+A linha **"Na Endeavor"** (se a empresa é Empreendedora Endeavor ou está no Scale-Up, com o ano em
+que foi selecionada) é escrita pelo servidor, a partir do cadastro, e entra sozinha no topo da
+tabela. Não escreva essa linha: se você mandar uma com esse rótulo, ela é descartada.
 
 ### `diferenciais`
 
@@ -176,7 +183,7 @@ vendo mais".`
 | Empresa: fundação, modelo, escala, produtos | `varredura_empresa` e `dossie_empresa` |
 | Empresa: captação | **Só pesquisa pública.** Nunca o valor de captação que a base traz |
 | Diferenciais competitivos e pares | Pesquisa na web no turno, ancorada no que a varredura e o dossiê dizem do modelo |
-| Mentor: tudo | `buscar_rede` com o nome do mentor, mais o que a lista e o saber mais mostraram dele |
+| Mentor: tudo | O card do `show_matches`, o saber mais e a linha do menu, que já estão na conversa. Faltando trajetória, UMA chamada de `buscar_rede` com todos os nomes da fila juntos |
 
 Sobre a captação: a base tem esse campo e ele erra com frequência, porque é cadastro e não é
 atualizado a cada rodada. Fonte pública é mais correta e é dizível a um terceiro. Se a pesquisa não
@@ -199,11 +206,15 @@ Esta lista **não tem rede de segurança do lado do servidor**. Se passar aqui, 
   nominalmente nos registros de desafio. Nenhum deles vai para o documento.
 - ❌ **Leitura interna da Endeavor.** Status na rede, classificação de faixa, nota de mentoria,
   quantidade de mentorias, notas de relacionamento, nome do gerente da conta, e qualquer avaliação.
+  A única exceção é a linha "Na Endeavor" do resumo da empresa, que o servidor escreve; você não
+  escreve nada disso.
 - ❌ **Número marcado com ⚠ no dossiê.** O dossiê sinaliza dado divergente, desatualizado ou com
   erro de transcrição de propósito. Quando há dois números para a mesma coisa, não escolha: prefira o
   que o founder falou nesta conversa, ou não cite número nenhum.
-- ❌ **Qualquer coisa que o founder tenha dito em mentoria com outro mentor.** Está no dossiê porque
-  é memória da Endeavor, não porque é dizível a terceiros.
+- ❌ **Qualquer coisa que o founder tenha dito em mentoria com outro mentor**, nota de sessão ou
+  trecho de transcrição. Está no dossiê porque é memória da Endeavor, não porque é dizível a
+  terceiros.
+- ❌ **E-mail ou telefone de qualquer pessoa**, mesmo que venha num retrato da empresa.
 - ❌ **Tabela, JSON ou trecho colado de saída de tool.** Você reescreve em prosa. A saída da
   `varredura_empresa` e do `dossie_empresa` é memória de trabalho sua.
 
@@ -284,6 +295,8 @@ Empresa e mentor inventados, com o mesmo grau de detalhe que se espera de um cas
 - ❌ Mandar um dos dois documentos sem o outro.
 - ❌ Segurar o pedido de conexão porque a composição do briefing não fechou.
 - ❌ Avisar o founder que o briefing não saiu, ou perguntar se ele quer um.
+- ❌ Deixar a composição para depois do `Enviar convite`.
+- ❌ Mandar `mentor_recorrente`.
 - ❌ Mostrar ao founder o conteúdo do documento do mentor antes de enviar. O cartão de resumo do
   passo 3 já é a autorização, e ele não vira preview.
 - ❌ Colocar número da base no `levar`.

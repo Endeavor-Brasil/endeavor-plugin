@@ -44,6 +44,21 @@ As skills são **client-side**: não acessam dados diretamente, apenas orientam 
 founder. A skill `endeavor` (`/endeavor`) é a porta de entrada. O diagnóstico de GTM saiu do
 produto; a skill responde a quem pedir e oferece registrar o desafio ou a conexão com a rede.
 
+## Checklist de release
+
+A cada versão nova do plugin, confira antes do PR:
+
+1. **Versão do plugin** (patch) nos quatro lugares: `endeavor/.claude-plugin/plugin.json`,
+   `.claude-plugin/marketplace.json` (dois campos) e a frase "Esta skill é a **X**" no fim do
+   `endeavor/skills/endeavor/SKILL.md`. Procure a versão antiga com grep e confirme que não sobrou.
+2. **Versão da política de dados**, quando o texto que o founder lê mudar: a linha `Versão N · mês de
+   ano` do corpo de `references/data-policy.md` e a frase "O corpo está na Versão N" do mapa das
+   seções, as duas juntas.
+3. **Servidor**: depois do merge aqui, o `scaleup-ai` aponta o submódulo `endeavor-plugin` para o
+   commit novo, e o PR do servidor cita a versão da política.
+4. **Tabela `references/`** do `SKILL.md` lista todo arquivo da pasta `references/`, e nenhum que
+   não existe.
+
 ## Conector (`endeavor/.mcp.json`)
 
 Aponta para o servidor MCP rodando em modo `streamable-http`:

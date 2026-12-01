@@ -5,8 +5,8 @@ tanto para a lista do `find_matches` (quem ele aprovou com o "podemos seguir") q
 livre do `buscar_rede`, os dois destinos do roteador do Bloco 1: o fim dos dois fluxos é o mesmo.
 Vale também para o pedido de reunião feito numa sugestão do menu (Bloco 0), que chega aqui direto.
 
-São cinco passos, nesta ordem, e o founder responde em dois turnos: um para confirmar os horários,
-um para autorizar o envio. Se você está fazendo uma terceira pergunta, saiu do roteiro.
+São cinco passos, nesta ordem, e o founder responde em dois turnos: um para escolher os horários,
+um para autorizar o envio no cartão. Se você está fazendo uma terceira pergunta, saiu do roteiro.
 
 **Para cada pessoa, este fluxo tem exatamente duas saídas: `agendar_conexao` chamada, ou o founder
 cancelando aquela pessoa.** Não existe terceira. Com mais gente na lista aprovada, as duas saídas
@@ -21,8 +21,9 @@ aqui, ainda mais no lugar de enviar o pedido, encerra a conversa no meio do cami
 ## Regras que não se quebram
 
 - **Uma pessoa por vez.** Se o founder quer falar com duas, complete o ciclo da primeira e só então
-  parta para a segunda. A agenda é relida a cada pedido, então a segunda nunca recebe os mesmos
-  horários. Quando a lista veio do `match_feedback` e ele disse "podemos seguir", todas as pessoas
+  parta para a segunda. Guarde os horários já enviados nesta conversa e tire-os da próxima proposta:
+  os bloqueios do pedido anterior entram na agenda dele em segundo plano e podem ainda não aparecer
+  na leitura. Quando a lista veio do `match_feedback` e ele disse "podemos seguir", todas as pessoas
   dela já estão aprovadas: ao fechar uma, comece a próxima pelo passo 1, na ordem da lista, sem
   perguntar de novo se ele quer. A lista é uma fila: "fechar" vale para o pedido enviado e também
   para o "Cancelar" de uma pessoa. Nos dois casos, siga para a próxima até a fila acabar.
@@ -32,10 +33,11 @@ aqui, ainda mais no lugar de enviar o pedido, encerra a conversa no meio do cami
   volte a perguntar.
 - **Nada sai sem o founder autorizar.** Nem horário, nem pedido.
 - **Horário cravado, nunca janela.** "terça 26 às 14h", não "terça de manhã".
-- **Duração de 1h**, fuso de São Paulo.
+- **Duração de 1h**, no fuso da agenda do founder; sem agenda lida, fuso de São Paulo.
 - **Horário só dentro da janela: do 5º ao 10º dia útil depois de hoje** (passo 2). Nenhum fora dela.
 - **Não prometa prazo** de resposta e não diga que a pessoa já foi avisada.
-- Depois do envio, **a marcação vive no WhatsApp**. Diga isso e não ofereça acompanhar por aqui.
+- Depois do envio, a confirmação chega como convite na agenda dele. O founder não recebe WhatsApp
+  nesse fluxo. Diga isso no fechamento (passo 5) e não ofereça acompanhar por aqui.
 
 ## Passo 1: ler a agenda
 
@@ -55,7 +57,8 @@ Em ordem de preferência:
 2. **A que lista eventos**, descrita como algo próximo de `list calendar events in a given calendar`
    ou `searches for events on the user's primary calendar`. Aí sim você deriva os horários livres.
 
-Nunca diga que você não mexe na agenda dele. Você mexe, é para isso que a conexão existe.
+Você lê a agenda dele para propor horários e não cria evento nela; os bloqueios dos horários quem
+manda é o agendamento da Endeavor (passo 5).
 
 **Só diga que não conseguiu ver a agenda depois de CHAMAR a ferramenta e receber erro.** Não anuncie
 a falha antes de tentar: em teste, o primeiro turno disse "não consigo enxergar sua agenda por aqui"
@@ -69,14 +72,10 @@ estão livres na sua agenda" a partir de uma resposta em que você não viu even
 frase deste fluxo que o founder não tem como conferir, e errar nela custa a confiança em tudo.
 
 Se a leitura falhar, ou se nenhuma ferramenta de calendário existir, aí sim peça os horários, e diga
-o motivo em uma linha: "não consegui enxergar sua agenda por aqui, me passa dois ou três horários
-que funcionam entre [início da janela, dd/mm] e [fim da janela, dd/mm]". São as datas da janela do
+o motivo em uma linha: "A sua agenda não abriu por aqui. Quais dois ou três horários funcionam
+entre [início da janela, dd/mm] e [fim da janela, dd/mm]?". São as datas da janela do
 passo 2, sem nome de dia da semana, porque você não leu a agenda. O founder pode responder "qualquer
 terça de manhã"; converta em instantes exatos dentro da janela, mostre o que entendeu e siga.
-
-Existe um caso intermediário: o founder tem ferramenta de LEITURA de calendário mas nenhuma de
-escrita. Aí você propõe os horários normalmente e, no último passo, avisa que não conseguiu reservar
-a agenda. Não invente que reservou.
 
 ## Passo 2: propor três horários
 
@@ -84,21 +83,21 @@ Com a agenda em mão, escolha 3 com critério, não os primeiros buracos livres.
 da janela: do 5º ao 10º dia útil depois de hoje.** Nenhum fora dela, nem o primeiro buraco livre da
 agenda, nem um que o founder sugira.
 
-- **Hoje** é o dia do pedido, no fuso de São Paulo. **Dia útil** é de segunda a sexta; feriado não
-  entra na conta.
-- Conte a partir de amanhã, pulando sábado e domingo: o primeiro dia útil depois de hoje é o 1º. O 5º
+- **Hoje** é o dia do pedido, no fuso do founder. **Dia útil** é de segunda a sexta, fora feriado
+  nacional: feriado nacional não conta na janela e não recebe horário.
+- Conte a partir de amanhã, pulando sábado, domingo e feriado nacional: o primeiro dia útil depois de hoje é o 1º. O 5º
   abre a janela e o 10º a fecha, os dois dentro. São seis dias úteis, e só neles você propõe.
 - Para conferir a conta: de segunda a sexta, a janela vai do mesmo dia da semana de hoje na semana
   que vem até o mesmo dia da semana na semana seguinte (hoje quarta 04/11: de quarta 11/11 a quarta
   18/11). Sábado e domingo contam como a sexta que passou (hoje sábado 21/11: de sexta 27/11 a sexta
-  04/12).
+  04/12). Com feriado nacional no caminho, a janela anda um dia útil a mais para cada feriado.
 - Entre os seis dias, prefira os primeiros e, podendo, use dias diferentes.
 - Horário comercial, evitando primeira e última hora e evitando colar em outro compromisso.
 - Menos de 3 horários bons na janela: ofereça só os bons, no mínimo 2, em vez de espremer ou de
   olhar além da janela. Com 2, escreva "dois" onde este arquivo diz "três".
 - Menos de 2 horários bons na janela: não proponha. Diga em uma linha que a agenda está cheia na
-  janela e peça um horário dele dentro dela, ou que libere algum: "sua agenda está cheia entre 11/11
-  e 18/11, me passa um horário nesses dias ou libera algum que eu sigo".
+  janela e peça um horário dele dentro dela, ou que libere algum: "A sua agenda está cheia entre
+  11/11 e 18/11. Qual horário funciona nesses dias, ou qual dá para liberar?".
 - A janela vale para toda proposta deste arquivo: a primeira, a troca ("Trocar um deles", "Outros
   dias", "Trocar horários") e a que volta do "Pular". **Confira isso ANTES de propor:** propor um
   horário e retirá-lo depois queima a confiança no resto.
@@ -117,36 +116,37 @@ ferramenta.
 
 Apresente assim, trocando só os horários:
 
-> Olhei sua agenda. Consigo terça 26 às 14h, quarta 27 às 10h ou quinta 28 às 16h, uma hora cada.
+> Na sua agenda, os horários livres são terça 26 às 14h, quarta 27 às 10h ou quinta 28 às 16h, uma
+> hora cada.
 
 Nada de "me diz qual faz mais sentido", "quanto mais opção melhor", "pra facilitar a marcação".
 Você já fez o trabalho: apresente o resultado.
 
-As regras deste arquivo (a janela de 5 a 10 dias úteis, instante em vez de faixa, 2 a 5 opções)
+As regras deste arquivo (a janela de 5 a 10 dias úteis, instante em vez de faixa, 2 ou 3 opções)
 são SUAS, não lição de casa do founder. Nunca as recite para ele. Se o horário que ele pediu não
-passa, diga só o que muda: "essa terça é cedo demais pra pessoa conseguir responder, consigo a
-seguinte", ou, do outro lado, "essa data fica longe demais pra essa conversa, consigo mais perto".
+passa, diga só o que muda: "essa terça é cedo demais para a pessoa conseguir responder; a seguinte
+funciona", ou, do outro lado, "essa data fica longe demais para essa conversa; dá para ser mais
+perto".
 Em seguida proponha o que cabe na janela.
 
-Se a tool `AskUserQuestion` estiver disponível, **a pergunta da caixa traz os três horários por
-extenso**, a duração e o nome da pessoa, e termina perguntando se pode mandar:
+Se a tool `AskUserQuestion` estiver disponível, **a pergunta da caixa traz os horários por
+extenso** e a duração. Ela só escolhe os horários: o envio é decidido no cartão do passo 3, que já
+traz os horários e a opção `Trocar horários`.
 
-> Consigo terça 26 às 14h, quarta 27 às 10h ou quinta 28 às 16h, uma hora cada. Mando esses três
-> para o [Nome]?
+> Na sua agenda, os horários livres são terça 26 às 14h, quarta 27 às 10h ou quinta 28 às 16h, uma
+> hora cada.
 
-As opções são `Mandar esses três` / `Trocar um deles` / `Outros dias`. Com 2 horários, a pergunta
-termina em "Mando esses dois para o [Nome]?" e a primeira opção vira `Mandar esses dois`.
-**Nunca abra a caixa sem os horários escritos nela.** Em produção, o Claude pulou a frase com os
-horários e abriu a caixa só com o nome da pessoa no título, e o founder aprovou horários que não
-tinha visto. Com os horários dentro
-da pergunta, a frase "Olhei sua agenda..." antes da caixa passa a ser opcional.
+As opções são `Esses três` / `Trocar um deles` / `Outros dias`. Com 2 horários, a primeira opção vira
+`Esses dois`. **Nunca abra a caixa sem os horários escritos nela.** Em produção, o Claude pulou a
+frase com os horários e abriu a caixa só com o nome da pessoa no título, e o founder aprovou horários
+que não tinha visto. Com os horários dentro da pergunta, a frase antes da caixa passa a ser opcional.
 
 A tool pode não estar disponível: nesse caso a frase com os horários é o turno completo e o founder
 responde em texto. Não trate o menu como pré-requisito de nada.
 
 **Se ele pular a pergunta** (o "Pular" da caixa), nada segue e o pedido dessa pessoa fica pendente.
-Diga em uma linha que não enviou nada e que continua quando ele pedir. Um pedido escrito depois
-("pode mandar esses três") retoma daqui.
+Diga em uma linha que nada foi enviado e que o pedido continua quando ele quiser. Um pedido escrito
+depois ("pode mandar esses três") retoma daqui.
 
 ## Passo 3: o resumo e a autorização
 
@@ -155,6 +155,11 @@ convite é a mensagem que a Endeavor manda, num formato fixo, e o founder não �
 decide aqui é só isto: enviar, trocar os horários ou cancelar. Mostrar a mensagem, ou um resumo do
 que ela conta sobre ele, convida a reescrever o texto: em outubro, três convites saíram fora do
 padrão depois de pedidos do founder, um deles em primeira pessoa ("Sou o Vitor, cofundador...").
+
+**Componha tudo antes de mostrar o cartão.** Enquanto prepara o cartão, escreva o convite (regras
+abaixo) e os dois briefings de `references/briefing.md`, com a pesquisa na web. Depois do `Enviar
+convite` só falta a chamada da tool: é a janela em que a conversa morre sem pedido, então nada de
+composição depois do clique.
 
 **O CARTÃO É A PERGUNTA.** Não é um bloco acima dela, não é um resumo que a antecede: o enunciado da
 autorização É esse cartão, inteiro. Quando ele era um bloco separado, ele caiu três vezes (23/09,
@@ -175,19 +180,15 @@ venda feita pelos founders". O cartão não diz o que a Endeavor vai contar sobr
 
 Com `AskUserQuestion`, **o cartão inteiro é o texto da pergunta**, e as opções são exatamente três,
 nesta ordem: `Enviar convite` / `Trocar horários` / `Cancelar`. Sem a tool, o cartão é a mensagem e
-a última linha pergunta "Posso enviar o convite para o [Nome]?".
+a última linha pergunta "Enviar o convite para o [Nome]?".
 
 **Nunca pergunte "envio assim?".** "Assim" aponta para algo que o founder não tem na frente.
 
-Resumo dentro do raciocínio não conta: o founder não lê o raciocínio. O convite você só escreve na
+Resumo dentro do raciocínio não conta: o founder não lê o raciocínio. O convite já composto vai na
 chamada da tool (passo 4); ele não precisa aparecer em mensagem nenhuma.
 
-A linha "o que ele vai saber" é a razão de o cartão existir. É ali que o founder percebe um número
-errado ou um recorte que ele não quer contar, sem precisar ler a mensagem inteira. Ela nunca sai do
-cartão. Se ele pedir para ver o texto exato do convite, mostre; só não ofereça por conta própria.
-
 - **Enviar:** vá para o passo 4.
-- **Alterar:** ele diz o que muda, você refaz o resumo e pergunta de novo.
+- **Trocar horários:** volte ao passo 2 e proponha outros horários na janela.
 - **Cancelar:** não chame a tool para essa pessoa, não insista e não pergunte o motivo. Se a lista
   aprovada (o "podemos seguir" do `match_feedback`) ainda tiver gente, diga em uma linha que essa
   pessoa ficou de fora e comece a próxima pelo passo 1. Cancelar uma pessoa não encerra a fila. Só
@@ -205,7 +206,7 @@ numa de duas caixas:
   lugar do nosso, mudar a duração, tirar a Endeavor, virar lista de perguntas. Não mude. Responda
   numa frase e mostre o cartão de novo:
 
-  > O convite sai sempre em nome da Endeavor, nesse formato. Se quiser, eu corrijo ou acrescento alguma informação sobre a empresa ou o desafio.
+  > O convite sai sempre em nome da Endeavor, nesse formato. Se quiser, dá para corrigir ou acrescentar alguma informação sobre a empresa ou o desafio.
 
 Se ele colar um texto pronto, aproveite só os fatos que estão nele, reescritos no formato abaixo.
 Nunca envie o texto dele.
@@ -214,8 +215,8 @@ Se ele pedir para ver o texto exato do convite, mostre, dizendo que é o texto p
 que ele pedir depois disso segue as mesmas duas caixas. Não ofereça o texto por conta própria.
 
 **"Pular" nunca é autorização.** Se ele pular a pergunta (o "Pular" da caixa), não chame a tool:
-o pedido dessa pessoa fica pendente. Diga em uma linha que não enviou nada e que envia quando ele
-pedir. Um pedido escrito depois ("pode enviar", "envia para o Rodrigo") vale como autorização e
+o pedido dessa pessoa fica pendente. Diga em uma linha que nada foi enviado e que o envio sai quando
+ele pedir. Um pedido escrito depois ("pode enviar", "envia para o Rodrigo") vale como autorização e
 segue para o passo 4, desde que os três horários ainda estejam dentro da janela de hoje (do 5º ao
 10º dia útil, contados a partir do dia em que ele escreve, como no passo 2). Se algum saiu da janela,
 volte ao passo 2 antes do cartão e confirme horários novos com ele.
@@ -259,7 +260,7 @@ a base tem pouco é melhor que convite alongado com enchimento ou dado inventado
    responder.
 7. **A saída.** Uma linha, parágrafo próprio, depois dos horários:
 
-   > Se nenhum desses funcionar, me diga qual horário funciona melhor, e se não for o momento,
+   > Se nenhum desses funcionar, nos diga qual horário funciona melhor, e se não for o momento,
    > sem problema.
 
    Ela pede um horário de volta em vez de só abrir a porta, o que transforma o "não" em "quando".
@@ -273,10 +274,10 @@ de preparação do mentor (`references/briefing.md`), que tem as regras dele.
 
 **De onde vem o conteúdo.** Além do que o founder falou e do que a lista e o saber mais do
 `match_feedback` mostraram da pessoa, use o que a
-Endeavor já sabe sobre a empresa dele. A `varredura_empresa` e o `dossie_empresa` têm o que a empresa
-faz, estágio, porte, mercado e o histórico do desafio, e é isso que dá lastro ao convite em vez de
-deixá-lo genérico. A amarra é o desafio: o dado entra porque explica POR QUE esta conversa faz
-sentido agora, não como currículo.
+Endeavor já sabe sobre a empresa dele. **Do dossiê e da varredura entram só fatos da empresa**: o que
+faz, modelo, porte, mercado, produtos. Nada de mentoria, nota de sessão, transcrição ou o que ele
+disse a outro mentor. É isso que dá lastro ao convite em vez de deixá-lo genérico. A amarra é o
+desafio: o dado entra porque explica POR QUE esta conversa faz sentido agora, não como currículo.
 
 O parágrafo do **"por que ele"** é a única exceção: ele sai do que a lista e o saber mais
 mostraram da pessoa (o que o servidor liberou; num pedido vindo do menu, a linha dela no texto do
@@ -327,7 +328,7 @@ Exemplo hipotético, para calibrar extensão e ritmo:
 >
 > Topa? Ela consegue terça 26 às 14h, quarta 27 às 10h ou quinta 28 às 16h.
 >
-> Se nenhum desses funcionar, me diga qual horário funciona melhor, e se não for o momento, sem
+> Se nenhum desses funcionar, nos diga qual horário funciona melhor, e se não for o momento, sem
 > problema.
 
 ## Passo 4: enviar
@@ -336,16 +337,18 @@ Chame `agendar_conexao`:
 
 ```
 empresa:          <a empresa do founder, já conhecida da conversa>
-mentor_nome:      <nome da pessoa; de quem veio do match_feedback, EXATAMENTE o nome do para_conectar | do menu, EXATAMENTE o nome do aviso do clique>
-mentor_person_id: <o person_id do para_conectar do match_feedback | o do aviso do clique do menu | omita se a pessoa veio do buscar_rede>
+mentor_nome:      <nome da pessoa; de quem veio do match_feedback, EXATAMENTE o nome do para_conectar | do menu, EXATAMENTE o nome do aviso do clique | de quem veio do buscar_rede, EXATAMENTE o `name` do JSON>
+mentor_person_id: <o person_id do para_conectar do match_feedback | o do aviso do clique do menu | o do JSON do buscar_rede, se vier | omita se não houver>
 desafio_id:       <o desafio, quando o pedido veio do menu (aviso do clique, ou achado pelo título) | omita fora do menu>
 disponibilidade:  [<ISO 8601 com fuso EXPLÍCITO>, ...]
-convite:          <o texto escrito no passo 3, no formato fixo da Endeavor>
+convite:          <o texto composto no passo 3, no formato fixo da Endeavor>
 observacao:       <preferência de horário do founder, se ele disse alguma>
 job_id:           <o job do find_matches que gerou a lista, se veio dele>
 briefing_mentor:  <os campos do documento do mentor, ver references/briefing.md>
 briefing_founder: <os campos do documento do founder, ver references/briefing.md>
 ```
+
+Nunca preencha `mentor_email`: o servidor usa o cadastro.
 
 **`mentor_person_id` e `mentor_nome` andam juntos.** Para quem veio do `match_feedback`, o
 `para_conectar` traz `person_id` e `nome`: mande os dois exatamente como vieram, sem encurtar o nome,
@@ -353,7 +356,10 @@ sem trocar por como o founder chama a pessoa e sem tirar acento. O servidor conf
 cadastro daquele id, e nome que não bate faz o pedido ser recusado, para o convite nunca ir à pessoa
 errada. Se a tool disser que não conseguiu confirmar a pessoa, confira que o `person_id` e o nome
 seguiram sem alteração e, se estavam certos, faça o que a tool pediu, sem insistir. Nunca mostre o
-`person_id` ao founder. Quem veio do `buscar_rede` não tem `person_id`: vai só pelo nome.
+`person_id` ao founder. Quem veio do `buscar_rede` vai com o `name` exatamente como veio no JSON, não
+como o founder escreveu; se o JSON trouxer `person_id` da pessoa, mande-o também em `mentor_person_id`.
+Antes do cartão, confira o homônimo: se a grafia casou com mais de uma pessoa, ou se o cargo e a
+empresa que vieram não batem com quem o founder descreveu, pergunte qual é antes de seguir.
 
 **Pedido vindo do menu.** Quando o founder pediu a reunião pelo menu ("Quero pedir uma reunião com X
 (...) para o meu desafio: Y"), mande o `desafio_id` daquele desafio. Com o aviso do clique, mande
@@ -363,8 +369,8 @@ também o `mentor_person_id` que veio nele e, em `mentor_nome`, o nome exatament
 o desafio. Aqui não houve lista nem saber mais: o parágrafo do "por que ele" sai da linha daquela
 pessoa no texto do `open_menu` (nome, cargo, empresa e o motivo curto), nunca do perfil bruto dela.
 
-Junto do convite, componha os dois briefings e mande nos campos `briefing_mentor` e
-`briefing_founder`. As regras estão em `references/briefing.md`.
+Mande o convite e os briefings já compostos no passo 3, nos campos `convite`, `briefing_mentor` e
+`briefing_founder`. As regras dos briefings estão em `references/briefing.md`.
 
 **O formato do horário é rígido e o servidor recusa o resto.** Cada item precisa de fuso explícito,
 assim: `2026-08-26T14:00:00-03:00`. Não mande `"Quarta 10h"`, nem `"2026-08-26 10:00"`, nem
@@ -374,9 +380,16 @@ horas fora.
 A tool devolve confirmação de que o PEDIDO foi registrado. Não diga que a pessoa já foi avisada, não
 marque data e não prometa quando o convite chega.
 
-**Se ela recusar o conteúdo** (horário fora de formato, fora do prazo, poucos horários), corrija o
-que ela apontou e chame de novo. Uma vez, não em loop. Horário novo nunca sai sem o founder ver:
-se a correção é trocar um horário, volte ao passo 2 e confirme com ele antes de chamar de novo.
+**Recusa da tool: a regra única.** Ela diz o que recusou, e o caminho depende disso:
+
+- **Horário** (fora de formato, sem fuso, fora do prazo, poucos horários): a recusa vale sempre e o
+  pedido não existe. Corrija só o que ela apontou e chame de novo. Horário novo nunca sai sem o
+  founder ver: se a correção é trocar um horário, volte ao passo 2 e confirme com ele antes.
+- **Briefing** (ela diz qual campo e por quê): o pedido ainda não existe. Corrija só o que ela
+  apontou e chame mais uma vez, logo em seguida. Essa segunda chamada cria o pedido, com ou sem os
+  documentos. Se mesmo assim ela recusar o briefing, chame uma última vez sem `briefing_mentor` e
+  `briefing_founder`: o pedido entra sem os documentos. Nunca mande briefing numa terceira chamada.
+- Em nenhum dos casos diga ao founder que houve problema com o briefing.
 
 **Se ela falhar por erro de ambiente ou de servidor, o pedido NÃO existe.** Diga isso ao founder com
 essas palavras: nada saiu, ninguém foi avisado. Depois siga a instrução que a própria tool devolveu
@@ -393,27 +406,39 @@ o erro.
 
 ## Passo 5: fechar
 
-**Não crie evento nenhum na agenda do founder.** Quem segura os horários é o serviço de agendamento
-da Endeavor, do lado dele; a agenda do founder aqui é só lida (passo 1). Todo pedido que a tool
-aceita (mentor comum ou com contato feito pelo time) faz o serviço de agendamento mandar ao e-mail
-do founder um bloqueio em cada horário oferecido. Quando a pessoa confirma um horário, os bloqueios
-saem e fica o convite da reunião. É isso que a última linha do fechamento conta.
+**Não crie evento nenhum na agenda do founder.** A agenda dele aqui é só lida (passo 1). Quando o
+pedido segue pelo agendamento automático, o agendamento da Endeavor manda ao e-mail do founder um
+bloqueio em cada horário oferecido, para os horários ficarem reservados. Quando a pessoa escolhe um
+horário, os bloqueios saem e fica o convite da reunião; se o pedido for cancelado ou passar para uma
+pessoa do time, os bloqueios também saem. O founder não recebe WhatsApp: a confirmação chega como
+convite na agenda dele. É isso que o fechamento conta, e é o que você explica se ele perguntar pelos
+eventos que apareceram na agenda.
 
-Assim que a tool responder, feche com uma confirmação e o que acontece daqui pra frente, em bullets, sem gancho e sem oferecer
-a próxima pessoa:
+Assim que a tool responder, feche com uma confirmação e o que acontece daqui pra frente, em bullets,
+sem gancho e sem oferecer a próxima pessoa:
 
 ```
 **Pedido enviado.**
 
-- A Endeavor leva o convite pro WhatsApp de [Nome]
-- A pessoa pode aceitar um dos horários ou avisar que não consegue
-- A partir daí a marcação corre por lá, e a confirmação chega no seu WhatsApp
-
-Enviamos blocks na sua agenda nesses horários. Assim que a pessoa confirmar, os demais blocks somem.
+- A Endeavor leva o convite a [Nome]
+- Os horários oferecidos ficam bloqueados na sua agenda e somem quando [Nome] escolher um
+- A confirmação chega como convite na sua agenda
 ```
 
-A frase dos blocks só entra quando a tool confirmou o pedido. Se a tool recusou ou falhou, o pedido
-não existe e nenhum block foi enviado.
+A linha dos bloqueios só entra quando a tool confirmou o pedido. Se a tool recusou ou falhou, o
+pedido não existe e nenhum bloqueio foi enviado.
+
+**Quando o pedido passa pelo time.** Se a tool disser que esse mentor não recebe convite automático
+(o time da Endeavor leva o pedido a ele), feche assim, sem a linha dos bloqueios:
+
+```
+**Pedido enviado.**
+
+Esse pedido passa por uma pessoa do time da Endeavor, que leva o convite a [Nome]. O time pode voltar
+dizendo que não é o momento.
+```
+
+Não recolete horário, não reescreva o convite e não chame a tool de novo para essa pessoa.
 
 Depois disso, se ainda há alguém na lista que ele aprovou, siga para a próxima pessoa pelo passo 1
 e diga em uma linha quem é. Se não há, pare. Não pergunte se ele quer chamar mais alguém e não peça
@@ -430,39 +455,35 @@ nota.
 - ❌ Enviar horário que o founder não confirmou, ou convite que ele não autorizou pelo cartão.
 - ❌ Propor janela ("terça de manhã") ou faixa ("das 10h às 11h30") em vez de instante de 1 hora.
 - ❌ Abrir a caixa do passo 2 sem os três horários escritos na pergunta.
-- ❌ Calcular dia da semana de cabeça em vez de ler a data que o calendário devolveu.
-- ❌ Mandar horário sem fuso na tool, ou chamar a tool duas vezes por causa disso.
+- ❌ Mandar horário sem fuso na tool.
 - ❌ Mandar os mesmos horários para duas pessoas.
-- ❌ Colar tabela ou JSON de tool dentro do convite em vez de reescrever em prosa.
-- ❌ Levar à pessoa a leitura interna da Endeavor (status na rede, classificação, gerente da conta).
-- ❌ Citar no convite outro mentor, ou empresa que apareceu no dossiê.
-- ❌ Usar número marcado com ⚠ ou escolher entre dois números divergentes do dossiê.
+- ❌ Levar ao convite qualquer uma das quatro coisas que não podem sair da base (passo 3).
 - ❌ Criar evento, bloqueio ou reserva na agenda do founder, em qualquer momento do fluxo.
-- ❌ Dizer que VOCÊ reservou ou bloqueou a agenda do founder. Quem manda os blocks é a Endeavor, e o
-  único jeito de falar deles é a frase do fechamento (passo 5).
+- ❌ Dizer que VOCÊ reservou ou bloqueou a agenda do founder. Quem manda os bloqueios é o agendamento
+  da Endeavor (passo 5).
+- ❌ Prometer confirmação por WhatsApp ao founder. A confirmação chega como convite na agenda.
 - ❌ Prometer prazo de resposta, ou dizer que a pessoa já foi notificada.
 - ❌ Prometer encaminhamento manual, ou dizer que a Endeavor leva nos bastidores, depois de a tool
   falhar. Nada saiu.
 - ❌ Chamar a tool de novo com o MESMO conteúdo depois de um erro de ambiente.
 - ❌ Recitar ao founder as regras de horário (a janela de 5 a 10 dias úteis, instante em vez de faixa).
 - ❌ Propor horário fora da janela, nem a pedido do founder, nem por ser o primeiro buraco livre.
-- ❌ Escrever nome de dia da semana sem ter lido a data na ferramenta de calendário.
+- ❌ Escrever nome de dia da semana sem ter lido a data na ferramenta de calendário (de cabeça, ele
+  sai errado).
 - ❌ Perguntar quem vai participar da conversa. É quem está falando com você.
 - ❌ Deixar o convite sem os horários escritos por extenso.
 - ❌ Encerrar a conversa depois de o founder confirmar os horários, sem chamar a tool, sem ele ter
   cancelado e sem ele ter pulado a pergunta.
-- ❌ Perguntar nota de 1 a 5 neste fluxo. O produto não pede nota em nenhum fluxo.
 - ❌ Mostrar ao founder o texto do convite sem ele ter pedido.
 - ❌ Oferecer "Alterar" no cartão, ou qualquer opção além de `Enviar convite` / `Trocar horários` /
   `Cancelar`.
 - ❌ Mostrar no cartão o que a Endeavor vai contar sobre o founder.
-- ❌ Escrever o convite em primeira pessoa do founder, ou enviar um texto escrito por ele.
-- ❌ Mudar a duração ou o formato do convite a pedido do founder.
+- ❌ Escrever o convite em primeira pessoa do founder, enviar um texto escrito por ele, ou mudar a
+  duração ou o formato a pedido dele.
 - ❌ Tratar "Pular" como autorização.
 - ❌ Dizer que não consegue ver a agenda sem ter chamado a ferramenta e recebido erro.
 - ❌ Afirmar que os horários estão livres a partir de uma resposta em que não havia lista de eventos.
-- ❌ Terminar com gancho ("quer chamar mais alguém?") em vez da confirmação do que vem depois.
 - ❌ Perguntar de qual empresa o founder é, no meio do fluxo.
-- ❌ Fechar o turno com oferta genérica ("quer que eu prepare mais alguma coisa?"). Ou você tem um
-  próximo passo concreto, ou você cala.
+- ❌ Fechar com gancho ou oferta genérica ("quer chamar mais alguém?", "mais alguma coisa?") em vez
+  da confirmação do que vem depois. Ou há um próximo passo concreto, ou o turno acaba.
 - ❌ Explicar o que você vai fazer antes de fazer. Faça e apresente o resultado.
