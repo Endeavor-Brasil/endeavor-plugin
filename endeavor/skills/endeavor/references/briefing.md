@@ -1,9 +1,10 @@
 # Briefing de conexão: os dois documentos
 
-Entra em cena no passo 4 do `scheduling.md`, junto do convite, depois de o founder autorizar o
-envio. Você compõe **dois documentos** que a Endeavor entrega antes da conversa: um para o mentor e
-um para o founder. Eles vão nos campos `briefing_mentor` e `briefing_founder` da mesma chamada de
-`agendar_conexao`.
+Entra em cena no passo 3 do `scheduling.md`, enquanto você prepara o cartão: componha o convite e
+os dois briefings (com a pesquisa na web) antes de mostrar o cartão, para que depois do `Enviar
+convite` só falte a chamada. Você compõe **dois documentos** que a Endeavor entrega antes da
+conversa: um para o mentor e um para o founder. Eles vão nos campos `briefing_mentor` e
+`briefing_founder` da mesma chamada de `agendar_conexao` (passo 4).
 
 **Você não escreve HTML.** Você preenche campos, e o servidor monta o documento com a identidade
 visual da Endeavor. Se você mandar markup, ele vai aparecer escapado no meio do texto.
@@ -13,7 +14,8 @@ visual da Endeavor. Se você mandar markup, ele vai aparecer escapado no meio do
 - **Os dois juntos ou nenhum.** Não existe pedido com um só. Se você não conseguir compor um dos
   dois, chame a tool sem nenhum dos campos: o pedido de conexão entra do mesmo jeito.
 - **Briefing nunca atrasa a conexão.** Se algo der errado na composição, o pedido vai sem os
-  documentos. Não avise o founder que faltou briefing, não pergunte se ele quer, não tente de novo.
+  documentos. Não avise o founder que faltou briefing e não pergunte se ele quer. Recusa do servidor
+  segue a regra única do passo 4 do `scheduling.md`.
 - **Nada de meta-conversa dentro do documento.** Nenhuma etiqueta de origem, nenhuma nota de rodapé
   explicando de onde veio um dado, nenhuma frase que fale com o leitor sobre como o documento foi
   montado. O leitor não sabe que existe uma IA no meio, e não é papel do documento contar.
@@ -22,8 +24,10 @@ visual da Endeavor. Se você mandar markup, ele vai aparecer escapado no meio do
   do movimento. Detalhe em "o que nunca entra".
 - **O documento do founder não afirma nada sobre a cabeça, o estilo ou o preparo do mentor.** Você
   não sabe como ele pensa, o que ele vai perguntar, nem se ele vai estudar a empresa antes.
-- **Só o que o founder falou NESTA conversa.** Nada que ele tenha dito em mentoria com outro mentor
-  entra no documento do mentor, mesmo estando no dossiê.
+- **Do founder, só o que ele falou NESTA conversa.** Nada que ele tenha dito em mentoria com outro
+  mentor entra no documento do mentor, mesmo estando no dossiê.
+- **Do dossiê e da varredura entram só fatos da empresa**: o que faz, modelo, porte, mercado,
+  produtos. Nada de mentoria, nota de sessão, transcrição ou o que ele disse a outro mentor.
 - **Sem travessão.** Vírgula, ponto, parênteses ou dois pontos.
 
 ## O que o servidor faz, e você não faz
@@ -32,10 +36,14 @@ visual da Endeavor. Se você mandar markup, ele vai aparecer escapado no meio do
 - A marca d'água com o nome do mentor.
 - O logo e o rodapé.
 - O cabeçalho com título, data e a nota de confidencialidade.
-- A **abertura adaptativa**: você só manda `mentor_recorrente: true` ou `false`, e o servidor decide
-  se entra o parágrafo institucional da Endeavor.
-- O bloco **"Como funciona uma mentoria na Endeavor"**, que aparece sozinho quando
-  `mentor_recorrente` é `false`.
+- A **abertura**: não mande `mentor_recorrente`. O servidor confere na base se o mentor já mentorou.
+- O bloco **"Como funciona uma mentoria na Endeavor"**, que entra por padrão junto com a abertura.
+- O **perfil do mentor no documento do founder**, lido do cadastro: as linhas "Hoje" e "Trajetória"
+  do `mentor_resumo` e, quando você não manda `operou`, os papéis com empresa e período.
+- O **formato da conversa**: com `intencao` fora de mentoria ou `participantes` acima de 1, a linha
+  "Tipo de conversa" e a de participantes entram no topo dos dois documentos. Não as escreva; só
+  deixe o `contexto` e os `temas` coerentes com o formato (numa conversa de venda, o que o founder
+  quer propor e o que a pessoa precisa saber para avaliar, não o que ele quer aprender).
 
 **A formatação que os campos aceitam é só esta, e é o que o documento aprovado usa:**
 
@@ -117,23 +125,27 @@ encosta nisso. É o mesmo cruzamento do outro documento, escrito para o outro le
 
 ### `mentor_resumo`
 
-Sete linhas fixas, na ordem, mais até uma nomeada por você:
+Opcional, até oito linhas no total. "Hoje" e "Trajetória" o servidor monta pelo cadastro e abrem a
+tabela; se você mandar uma linha com um desses rótulos, vale a do servidor. Mande só as linhas que o
+cadastro não cobre, nesta ordem, e só as que têm dado na conversa:
 
 | `rotulo` | `valor` |
 |---|---|
-| Hoje | Papel e empresa atual, com o ano de início |
-| Trajetória | Os papéis anteriores relevantes, com empresa e período |
 | Expertise | As áreas em que ele tem repertório, não adjetivos |
 | Setores onde operou | Os setores das empresas em que ele trabalhou |
-| Perfil de cliente | Porte, decisor e tipo de ciclo que ele operou |
-| Geografia | Onde a trajetória dele aconteceu |
 | Perfil | Operador, founder, investidor, conselheiro. O que ele é, não como ele é |
+
+Linha sem dado não vai, e nada é deduzido: perfil de cliente, geografia ou setor que a trajetória
+não mostra ficam de fora. Com dado parcial, a linha fica no nível mais geral que ele mostra (por
+exemplo, só o setor). Sem nenhuma das três, omita o campo.
 
 Nada aqui descreve comportamento. "Provoca muito", "chega preparado", "gosta de números" não entram.
 
 ### `operou`
 
-De dois a quatro itens, cada um com `titulo` (papel, empresa e período) e até três `pontos`. Os
+Opcional, até quatro itens, cada um com `titulo` (papel, empresa e período) e até três `pontos`.
+O seu, quando vem, substitui inteiro o do servidor, que traz os papéis do cadastro sem pontos. Então
+mande só quando a conversa mostrou o movimento de pelo menos dois papéis; com menos, omita. Os
 pontos dizem **o que a empresa era e o que mudou na gestão dele**, sem quantificar. "Montou a
 máquina de vendas saindo da venda liderada pelos sócios" entra. "Multiplicou a receita por dez" não.
 
@@ -150,17 +162,17 @@ explicar sobre estruturação de time" é descrição.
 
 ### `levar`
 
-Oito linhas fixas, mais até duas nomeadas por você. Cada uma com `pergunta` (o que pode ser
-perguntado na conversa) e `levar` (o que o founder deve ter na cabeça).
+De quatro a dez linhas, escolhidas pelo desafio e pelo objetivo da call. Cada uma com `pergunta` (o
+que pode ser perguntado na call) e `levar` (o que o founder deve ter na cabeça).
 
 **Nenhum número da base entra aqui.** A coluna `levar` é orientação em texto, e a razão é simples: o
 founder pensa melhor nos números dele do que relendo os nossos, que podem estar velhos ou
 divergentes. "Quanto os maiores clientes representam do total" está certo. "Seus três maiores
 clientes são 40% da receita" está errado, mesmo que a base diga isso.
 
-As oito, nesta ordem: onde vocês estão e para onde vão; ICP; quem vendeu até aqui; concentração da
-receita; ticket por tipo de cliente; decisor e processo de compra; canais e custo; retenção e
-expansão.
+O critério é um só: cada linha é algo que o founder precisa ter na cabeça para tirar o máximo desta
+call, dado o desafio e o que ele quer sair dela. Não existe lista fixa: uma call de captação, de time
+ou de produto pede linhas diferentes de uma de vendas. Linha que serviria a qualquer call fica fora.
 
 ### `preparar`
 
@@ -180,7 +192,8 @@ vendo mais".`
 | Empresa: fundação, modelo, escala, produtos | `varredura_empresa` e `dossie_empresa` |
 | Empresa: captação | **Só pesquisa pública.** Nunca o valor de captação que a base traz |
 | Diferenciais competitivos e pares | Pesquisa na web no turno, ancorada no que a varredura e o dossiê dizem do modelo |
-| Mentor: tudo | `buscar_rede` com o nome do mentor, mais o que a lista e o saber mais mostraram dele |
+| Mentor: "Hoje" e "Trajetória" | O servidor, pelo cadastro. Você não manda |
+| Mentor: o resto | O card do `show_matches`, o saber mais e a linha do menu, que já estão na conversa. Faltando dado para o paralelo, UMA chamada de `buscar_rede` com todos os nomes da fila juntos |
 
 Sobre a captação: a base tem esse campo e ele erra com frequência, porque é cadastro e não é
 atualizado a cada rodada. Fonte pública é mais correta e é dizível a um terceiro. Se a pesquisa não
@@ -208,8 +221,10 @@ Esta lista **não tem rede de segurança do lado do servidor**. Se passar aqui, 
 - ❌ **Número marcado com ⚠ no dossiê.** O dossiê sinaliza dado divergente, desatualizado ou com
   erro de transcrição de propósito. Quando há dois números para a mesma coisa, não escolha: prefira o
   que o founder falou nesta conversa, ou não cite número nenhum.
-- ❌ **Qualquer coisa que o founder tenha dito em mentoria com outro mentor.** Está no dossiê porque
-  é memória da Endeavor, não porque é dizível a terceiros.
+- ❌ **Qualquer coisa que o founder tenha dito em mentoria com outro mentor**, nota de sessão ou
+  trecho de transcrição. Está no dossiê porque é memória da Endeavor, não porque é dizível a
+  terceiros.
+- ❌ **E-mail ou telefone de qualquer pessoa**, mesmo que venha num retrato da empresa.
 - ❌ **Tabela, JSON ou trecho colado de saída de tool.** Você reescreve em prosa. A saída da
   `varredura_empresa` e do `dossie_empresa` é memória de trabalho sua.
 
@@ -263,7 +278,7 @@ Empresa e mentor inventados, com o mesmo grau de detalhe que se espera de um cas
 
 **Documento do founder, `contexto`:**
 
-> Esta é uma nota de contexto antes da sua conversa com Helena Braga, hoje sócia da Vext e mentora da
+> Esta é uma nota de contexto antes da sua call com Helena Braga, hoje sócia da Vext e mentora da
 > rede Endeavor. O que vocês precisam agora é tirar a venda da sua mão sem perder a taxa de
 > fechamento no caminho. A Helena entrou na Vext quando a venda era toda dos sócios e saiu de lá com
 > time comercial rodando, num produto técnico vendido para comprador operacional, que é o seu caso.
@@ -282,7 +297,7 @@ Empresa e mentor inventados, com o mesmo grau de detalhe que se espera de um cas
 > `pergunta`: Concentração da receita
 >
 > `levar`: Quanto os seus maiores clientes representam do total. Se não estiver à mão, é o primeiro
-> número a levantar antes da conversa.
+> número a levantar antes da call.
 
 ## Anti-comportamentos
 
@@ -290,6 +305,8 @@ Empresa e mentor inventados, com o mesmo grau de detalhe que se espera de um cas
 - ❌ Mandar um dos dois documentos sem o outro.
 - ❌ Segurar o pedido de conexão porque a composição do briefing não fechou.
 - ❌ Avisar o founder que o briefing não saiu, ou perguntar se ele quer um.
+- ❌ Deixar a composição para depois do `Enviar convite`.
+- ❌ Mandar `mentor_recorrente`.
 - ❌ Mostrar ao founder o conteúdo do documento do mentor antes de enviar. O cartão de resumo do
   passo 3 já é a autorização, e ele não vira preview.
 - ❌ Colocar número da base no `levar`.
@@ -302,6 +319,9 @@ Empresa e mentor inventados, com o mesmo grau de detalhe que se espera de um cas
 - ❌ Usar número que o dossiê marca com ⚠, ou escolher entre dois números divergentes.
 - ❌ Usar no documento do mentor algo que o founder disse em mentoria com outro mentor.
 - ❌ Completar a tabela de resumo com linha que não muda nada, só para dar seis ou oito.
+- ❌ Mandar no `mentor_resumo` linha sem dado, deduzida, ou com os rótulos "Hoje" e "Trajetória".
+- ❌ Mandar no `levar` linha que não serve ao desafio e ao objetivo da call só para completar a lista.
+- ❌ Escrever nos documentos a linha "Tipo de conversa" ou o número de participantes.
 - ❌ Propor três temas.
 - ❌ Usar jargão vazio: sinergia, ecossistema de inovação, jornada transformadora, empoderar,
   trajetória brilhante, referência no mercado.

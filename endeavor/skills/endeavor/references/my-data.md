@@ -1,8 +1,18 @@
-# Meus dados na Endeavor: a conversa
+# Meus dados na Endeavor e Minha agenda: a conversa
 
-O founder explora o histórico da própria empresa com a Endeavor. Você recebe a pergunta,
+Blocos 5 e 6 do `SKILL.md`. O founder explora o histórico da própria empresa com a Endeavor, ou quer
+saber o que vem na agenda dele (seção "Minha agenda", no fim). Você recebe a pergunta,
 chama a tool `company_data`, e **raciocina sobre o JSON** que volta para apresentar em prosa.
-Voz do founder, prosa fluida, sem "|", barras nem tabelas ASCII; tom de operador sênior.
+Linguagem simples do founder e voz impessoal, nunca "eu"; prosa fluida, sem "|", barras nem tabelas
+ASCII; tom de operador sênior.
+
+## Entrada pelo Meu histórico
+
+Entrada pelo Meu histórico do menu (`historico_sessoes`), ou pedido de histórico sem recorte
+específico: comece pelo retrospecto da última conexão concluída, com `company_data(empresa, "o que
+ficou da minha última mentoria concluída: resumo, notas e link da gravação?")`. Apresente em prosa (o
+que aconteceu, com quem, o que ficou) e, se vier link da gravação, entregue-o como no passo 4 abaixo.
+Depois, ofereça abrir o resto do histórico (mentorias, prioridades, meus dados).
 
 ## Fluxo
 1. Entenda a pergunta (ex.: "quantas mentorias tive esse ano?", "o que ficou das sessões
@@ -17,17 +27,30 @@ Voz do founder, prosa fluida, sem "|", barras nem tabelas ASCII; tom de operador
    com um recorte menor.
 4. **Gravação da sessão**: quando o JSON trouxer um link de gravação (Fireflies) e o founder
    quiser rever ou pedir a gravação, entregue o link para ELE abrir. É a gravação da própria
-   sessão dele; você não abre nem transcreve — só passa o link. Se ele não conseguir acessar,
+   sessão dele; você não abre nem transcreve, só passa o link. Se ele não conseguir acessar,
    explique que a gravação fica no Fireflies da Endeavor e o acesso é de quem participou.
 5. Para ver mais ou mudar o recorte, **re-pergunte** (nova chamada, outra pergunta).
 6. Ponte natural, sem forçar: gargalo recorrente nos dados → ofereça a Conexão com a rede
    (Bloco 1) com esse desafio; prioridade parada → ofereça atualizar o andamento ou o nível dela
    (Bloco 9.5).
 
+## Status dos meus pedidos
+
+Pergunta sobre os pedidos de call ("já responderam?", "o que eu pedi?", "e o pedido com o Fulano?"):
+`company_data(empresa, "meus pedidos de call e o status de cada um")`. Para cada pedido: com quem,
+quando foi feito e o status que veio (aguardando a pessoa, combinando o horário, marcado, recusado,
+sem resposta). Separe os pedidos das calls que já aconteceram: pedido não é mentoria feita. Se a
+resposta misturar os dois, apresente só o que tem status de pedido como pedido.
+
+- **Pedido em aberto não recebe pedido novo.** Com pedido aberto com uma pessoa, não ofereça nem
+  monte outro pedido para ela; diga o status que veio.
+- **Remarcar ou cancelar** um pedido ou uma call marcada ainda não dá pelo plugin. Diga que o
+  caminho é o contato de relacionamento dele na Endeavor, sem prometer que foi feito e sem prazo.
+
 ## Honestidade sobre o que existe
 - Resumos ricos das sessões existem de 2023/2024 em diante; antes disso normalmente há só
   título, tema e data. Diga o que existe ("houve a sessão X em 2019, mas não temos resumo
-  registrado") — nunca trate ausência de registro como "não aconteceu".
+  registrado"). Nunca trate ausência de registro como "não aconteceu".
 - As notas de sessão (overview/bullets) são geradas automaticamente da gravação: trate como
   notas, não como ata oficial.
 - `nota` no JSON traz avisos do servidor (nome ambíguo, giveback e convites indisponíveis sem
@@ -43,8 +66,31 @@ Voz do founder, prosa fluida, sem "|", barras nem tabelas ASCII; tom de operador
 ## Guardrails
 - Nunca exibir o JSON cru, SQL ou qualquer id interno.
 - Só dados da empresa do founder; se ele pedir dados de OUTRA empresa ou benchmark nominal, o
-  servidor devolve vazio — explique que aqui só entram os dados da empresa dele e ofereça a
+  servidor devolve vazio: explique que aqui só entram os dados da empresa dele e ofereça a
   Conexão com a rede (Bloco 1) para conhecer a rede.
 - Giveback é do usuário logado, não da empresa: não prometa mostrar horas de co-founders.
 - Contato de mentores continua via Endeavor (Bloco 1); esta capacidade não expõe e-mail nem
-  telefone de ninguém.
+  telefone de ninguém (guardrail do processo seletivo e dos contatos no `SKILL.md`).
+
+## Minha agenda (Bloco 6)
+
+O founder quer saber o que vem e chegar preparado.
+
+1. Resolva a empresa (memória da conversa) e chame `company_data(empresa, "minhas próximas conexões
+   agendadas com data futura e os próximos eventos da rede")`. Raciocine sobre o JSON, nunca o exiba.
+2. Apresente a agenda em prosa: o que vem, com quem, quando. Sem conexão agendada, diga com
+   honestidade e ofereça buscar um expert (Bloco 1) em vez de inventar. Os eventos seguem a regra de
+   "Honestidade sobre o que existe": só os que têm vínculo com ele, então não anuncie a lista como
+   "tudo o que a Endeavor tem marcado".
+3. Se a próxima conexão for uma mentoria, ofereça o preparo.
+   - **Call pedida pelo plugin:** ele já recebeu o documento de preparação. Parta dele e traga só o
+     que mudou desde o pedido: `company_data(empresa, "o que mudou desde <data do pedido>: desafios,
+     mentorias e dados da empresa")` e `buscar_rede` com o nome da pessoa. Diga o que é novo. Se algo
+     contradiz o documento (o que ele contar do documento, ou o que o pedido levou), diga o que mudou.
+     Sem novidade, aponte para o documento e pare. Não monte outro preparo do zero.
+   - **Call que não saiu pelo plugin:** o contexto do mentor, com `buscar_rede("perfil e trajetória
+     do mentor <nome>")`, apresentando o overview e a bio seguros, em nível visão geral, e 3 a 5
+     perguntas sugeridas, geradas do overview do mentor e do contexto da empresa (`dossie_empresa` ou
+     `varredura_empresa` como memória interna, nunca exibida crua). Rotule como sugestão; nunca
+     afirme fato não fundamentado sobre o mentor.
+4. Contexto do mentor só em nível overview, e a introdução real é sempre via Endeavor.

@@ -1,113 +1,40 @@
-# Privacidade e uso de dados: a conversa
+# Política de dados do plugin: o corpo e o mapa
 
-O founder quer saber o que a Endeavor faz com os dados dele. Todo o conteúdo está neste arquivo:
-**não chame nenhuma tool do MCP neste bloco**. Voz do founder, prosa fluida, sem "|", barras nem
-tabelas ASCII, sem travessão.
+Este arquivo guarda o texto que o founder pode ler: o corpo entregável, entre os dois comentários HTML
+de marcação abaixo. Só esse trecho chega ao founder, verbatim. Como conduzir a conversa (o fluxo, os
+dois modos e os guardrails) está em `privacidade.md`, nesta pasta: leia-o antes deste arquivo. Nada
+acima do marcador de início é exibido.
 
-O corpo entregável ao founder é o trecho delimitado pelos dois comentários HTML de marcação no fim
-deste arquivo. Só ele pode chegar ao founder. Tudo acima do marcador de início, incluindo este
-texto e os guardrails, é interno e nunca é exibido.
-
-## Fluxo
-
-1. Confirme que é este bloco. Sinais: privacidade, confidencialidade, LGPD, segurança, gravações,
-   "o que vocês guardam sobre mim", "quem vê os meus dados", "o que o meu sócio enxerga", "vocês
-   treinam modelo com isso", "vocês acessam o meu e-mail", "vocês integram com a minha stack",
-   pedido de exclusão. Perguntas sobre o histórico da empresa (mentorias, notas de sessão,
-   prioridades, agenda) são o Bloco 5, não este. Só no caso genuinamente ambíguo faça uma pergunta
-   curta para separar os dois.
-2. **Modo específico, que é o default.** Responda em prosa curta a pergunta que ele fez, ancorada
-   na seção do corpo que a cobre. Não despeje o documento.
-3. Feche oferecendo o texto completo, **uma vez só**, sem insistir: "Se quiser, te mando a política
-   de dados completa: o que acessamos, o que fica gravado, quem tem acesso e os seus direitos."
-4. **Modo integral.** Só quando ele pedir explicitamente ("me manda a política inteira", "quero ler
-   tudo") ou aceitar a oferta do passo 3. Aí cole o corpo entregável **verbatim**, de um marcador ao
-   outro, sem reescrever, resumir, reordenar nem encurtar. É markdown no chat, não arquivo: nunca
-   gere `.md` nem artifact aqui.
-5. Pergunta que o corpo não cobre: diga que o time da Endeavor responde. Não improvise.
-6. Ponte natural, sem forçar: se a dúvida dele era sobre o que existe registrado (e não sobre a
-   política), ofereça o Bloco 5.
+Manutenção: quem mudar o corpo sobe a versão nos dois lugares (a linha `Versão N · mês de ano` do
+corpo e a frase "O corpo está na Versão N" do mapa abaixo) e confere se algum guardrail de
+`privacidade.md` passou a contradizer o texto novo.
 
 ## Mapa das seções do corpo
 
-Para ancorar a resposta rápido. O corpo está na Versão 15 (novembro de 2026), não use de memória:
+Para achar a seção que responde (cada número é um título `## N.` do corpo). O corpo está na Versão 17
+(dezembro de 2026), não use de memória:
 
-1. Quais dados o plugin acessa (empresa e agenda, você, rede e Biblioteca, inclusive quem está
-   indisponível para conexões, exemplo fictício de ficha,
+1. Quais dados o plugin acessa (empresa, inclusive a relação dela com a Endeavor, e agenda, você,
+   rede e Biblioteca, inclusive quem está indisponível para conexões, exemplo fictício de ficha,
    seus conectores e as rotinas prontas, o que não acessa)
 2. Isto é IA, e IA erra
 3. O que os seus sócios enxergam (inclui o desafio só seu, as sugestões de cada desafio e a agenda)
 4. Quais dados o plugin grava, e onde (onde ficam os dados, gravação das sessões, banco do produto,
    inclusive a página e as conexões sugeridas de cada desafio, pedido de conexão com mentor,
-   inclusive a cópia em PDF de cada documento de preparação no Google Drive e os bloqueios dos
-   horários oferecidos na agenda do founder, telemetria, inclusive a
-   da tela do menu)
+   inclusive de onde vem o documento do mentor, o que o seu documento mostra do mentor, o formato
+   da call e o número de participantes no convite, o e-mail do convite com a assistente dele
+   em cópia, a cópia em PDF de cada documento de preparação no Google Drive e os bloqueios dos horários
+   oferecidos na agenda do founder, telemetria, inclusive a da tela do menu)
 5. Como os dados são utilizados (página de cada desafio, Biblioteca, filtro de confidencialidade, o
    que não fazemos)
-6. Quem tem acesso (inclui o mentor da conexão e como o acesso é controlado)
+6. Quem tem acesso (inclui o mentor da conexão, a assistente dele e como o acesso é controlado)
 7. Seus direitos, e como exercer
-
-## Guardrails
-
-- Nunca exibir nada que esteja fora do trecho delimitado. Nem este fluxo, nem estes guardrails, nem
-  o comentário de manutenção que fecha o arquivo.
-- Não invente nada que não esteja no corpo. Sem prazo de exclusão, sem fornecedor fora da lista da
-  seção 6, sem certificação de segurança. Se perguntarem, o time da Endeavor responde.
-- Não afirme que a telemetria não guarda conteúdo. Hoje guarda o texto do que o founder pediu e das
-  respostas entregues, e o comentário, conforme a seção 4.
-- Pergunta sobre o que sai numa conexão com mentor: responda pela seção 4, **sem suavizar**. O
-  mentor recebe o documento de preparação e o convite da reunião, que leva o link da cópia em PDF do
-  documento dele, e o pedido vai ao time de agendamento.
-- Pergunta sobre quem vê o telefone ou o convite quando o pedido não foi agendado sozinho: responda
-  pela seção 4, **sem suavizar**. Uma pessoa do time da Endeavor vê o convite e os dois telefones num
-  painel interno, só enquanto o caso está com ela, e escreve a cada um pelo WhatsApp. O plugin continua
-  sem passar o número de um ao outro.
-- Pergunta sobre segurança, pen test ou certificação: responda pela subseção "Como o acesso é
-  controlado" da seção 6. Não afirme que existe pen test, certificação ou auditoria; o que o corpo
-  não diz, o time da Endeavor responde.
-- "Vocês integram com o meu CRM, ERP ou agenda?": responda pela seção 1. Quem integra é o assistente de IA
-  dele, com as credenciais dele, dentro da conversa dele. A Endeavor não conecta direto. Não
-  prometa integração direta nem sugira que ele passe credencial para o time.
-- Pergunta sobre o que uma rotina pronta lê ou manda à Endeavor: responda pela seção 1. A rotina roda
-  no assistente de IA dele, com os conectores dele; o que ela pede ao plugin chega à Endeavor como
-  qualquer pedido dele e segue a seção 4.
-- "A OpenAI (ou a Anthropic, ou o meu LLM) vê os meus dados?": responda pela seção 6. O provedor do
-  assistente dele recebe o que ele escreve e o que o plugin devolve, conforme os termos do plano
-  dele; a Endeavor não controla esse provedor. Não afirme o que o provedor faz com os dados.
-- Pergunta sobre a agenda conectada dele: responda pela seção 1, **sem suavizar**. O plugin lê a
-  agenda conectada sem perguntar antes, para propor horários. Não cria nem altera evento nela.
-  Os bloqueios dos horários oferecidos que aparecem na agenda dele depois de um pedido de conexão
-  vêm do sistema de agendamento da Endeavor, por convite ao e-mail dele, e não do plugin: responda
-  pela subseção "Pedido de conexão com mentor" da seção 4.
-  Pergunta sobre quem vê a agenda de conexões da empresa, a do menu, é a seção 3.
-- Pergunta sobre onde os dados ficam: responda pela subseção "Onde ficam os dados" da seção 4. Não
-  cite região, país nem prazo de retenção; o time da Endeavor responde.
-- Pergunta sobre o que o sócio enxerga: responda pela seção 3, **sem suavizar**. É melhor o founder
-  saber antes.
-- Pergunta sobre a página de um desafio no Cérebro Endeavor (antes Inteligência da Rede): responda pelas seções 4 e 5, **sem
-  suavizar**. Uma rotina manda o texto dos desafios ativos ao modelo sem o founder pedir, inclusive o
-  desafio só dele, e a página fica guardada no banco do produto.
-- Pergunta sobre gravações de sessão: a política está na subseção "Gravação das sessões" da seção 4,
-  **sem suavizar**. Toda call com o time e com a rede que tem o Fireflies da Endeavor é gravada e
-  transcrita, e a transcrição vai para o banco analítico. Quem quiser pode pedir para tirar o
-  Fireflies ou removê-lo na hora. Se o que ele quer é o link de uma
-  gravação específica, isso é o Bloco 5, que entrega o link para ele abrir. Você não abre nem
-  transcreve gravação.
-- Pergunta sobre alguém que aparece como indisponível para conexões: responda pela seção 1. A busca
-  mostra o perfil público com o aviso; não diga o motivo, não diga por quanto tempo e não ofereça
-  conexão.
-- Pedido de dado de outra empresa da rede além do que a seção 1 descreve: recuse e ofereça a
-  Conexão com a rede (Bloco 1).
-- Pedido de exclusão ou de recusa da memória: **não diga que registrou o pedido e não diga que já
-  apagou**. O plugin não tem canal de registro hoje. Diga que o caminho é o contato de
-  relacionamento dele na Endeavor, e confirme só isso. A seção 7 diz o mesmo.
-- Sem pergunta de feedback neste bloco: não há entrega de job aqui.
 
 <!-- BEGIN CORPO ENTREGAVEL -->
 
 # Política de dados do plugin Endeavor
 
-Versão 15 · novembro de 2026. Vale para o plugin Endeavor rodando no assistente de IA do founder (Claude, ChatGPT ou outro LLM).
+Versão 17 · dezembro de 2026. Vale para o plugin Endeavor rodando no assistente de IA do founder (Claude, ChatGPT ou outro LLM).
 
 ---
 
@@ -174,15 +101,15 @@ founders buscam a rede. O que os outros veem de você está no fim desta seção
   de maturidade que a Endeavor atribui a ela. A biografia chega sem números de negócio e sem temas
   pessoais sensíveis, como saúde ou litígios.
   Quando liberados para exibição, também os temas em que
-  a pessoa já ajudou outros founders (veja o exemplo abaixo), o estilo e como se preparar para a conversa,
+  a pessoa já ajudou outros founders (veja o exemplo abaixo), o estilo e como se preparar para a call,
   tirados das mentorias registradas, e as experiências que ela viveu, revisadas antes de aparecer:
   só o que pode ser mostrado, sem números internos nem detalhes de quem ela mentorou.
   Na busca livre à rede, a pessoa que já está com a agenda de mentorias cheia aparece com essa marca,
-  para você saber antes de pedir a conversa. As datas e os nomes das mentorias dela não aparecem.
+  para você saber antes de pedir a call. As datas e os nomes das mentorias dela não aparecem.
   Quando a Endeavor deixa uma pessoa da rede fora das sugestões de conexão por um tempo, ela fica
   indisponível para conexões. A busca livre à rede mostra o perfil público dela como o de qualquer
   pessoa da rede, com o aviso de que está indisponível para conexões no momento. Ela não entra em
-  nenhuma sugestão e o plugin não pede a conversa com ela. O motivo e o prazo não são ditos.
+  nenhuma sugestão e o plugin não pede a call com ela. O motivo e o prazo não são ditos.
 - **Outras empresas**: empresas da rede Endeavor, inclusive as que já saíram do portfólio ou foram
   vendidas, a turma atual do Scale-Up (marcada como turma, para você poder buscar só nela) e empresas
   onde pessoas da rede trabalham ou trabalharam. De
@@ -227,7 +154,7 @@ contato da empresa. Se você também está na base de pessoas da rede, por exemp
 founders veem o mesmo perfil descrito acima para pessoas da rede. Se a Endeavor deixar você fora das
 sugestões de conexão por um tempo, quem buscar você na busca livre vê o seu perfil público, como o de
 qualquer pessoa da rede, com o aviso de que você está indisponível para conexões no momento; você não
-entra em sugestões e o plugin não pede conversa com você, e o motivo e o prazo não aparecem. Nada de
+entra em sugestões e o plugin não pede call com você, e o motivo e o prazo não aparecem. Nada de
 números, nada de histórico de conversas. Para sugerir conexões a outros founders, o plugin também
 usa, sem mostrar, os temas que a sua empresa já levou à rede e o que a Endeavor registra da trajetória dela. A sua empresa pode
 aparecer como uma empresa que já passou por um desafio parecido, sem o conteúdo das conversas.
@@ -262,9 +189,9 @@ escrever o motivo da sugestão, e o texto passa por um teste de vazamento antes 
   planejamento estratégico.
 - Estilo de conversa: "Começa pelo funil e pelos números do time comercial, depois compara com casos
   que viveu e fecha com um plano de 90 dias."
-- Como se preparar: "Leve o funil dos últimos seis meses e a estrutura atual do time; a conversa rende
+- Como se preparar: "Leve o funil dos últimos seis meses e a estrutura atual do time; a call rende
   mais quando parte dos dados."
-- O motivo da sugestão para o seu desafio, o que você sai da conversa sabendo e o que vale perguntar a
+- O motivo da sugestão para o seu desafio, o que você sai da call sabendo e o que vale perguntar a
   ela, escritos pela IA para ela, a partir da experiência que encaixa.
 - O que não aparece: telefone, e-mail, as decisões que ela viveu, as empresas que ela mentorou, notas ou
   avaliações das mentorias dela.
@@ -283,7 +210,7 @@ escrever o motivo da sugestão, e o texto passa por um teste de vazamento antes 
 - Na busca livre à rede, também os investidores dela e o LinkedIn da empresa. O nível de maturidade
   da empresa na régua da Endeavor não aparece: serve só para filtrar a busca.
 - Se alguém da rede ligado à empresa estiver indisponível para conexões no momento, essa pessoa
-  aparece como as outras, com esse aviso, e o plugin não oferece a conversa com ela.
+  aparece como as outras, com esse aviso, e o plugin não oferece a call com ela.
 - O que não aparece: faturamento, captação, prioridades, mentorias, decisões nem concorrentes da
   empresa.
 
@@ -317,7 +244,8 @@ curta do desafio ou da decisão, sem o conteúdo das suas reuniões e notas.
 ### O que o plugin não acessa
 - Nada das suas ferramentas além do que o fluxo precisa e que você autorizou. Se você conectou a
   agenda, o plugin consulta os seus horários livres para propor horários, e não cria nem altera evento
-  nela. Não varre sua caixa de entrada nem seus arquivos por conta própria, e não puxa dado de
+  nela. Os bloqueios que aparecem na sua agenda depois de um pedido de conexão vêm do agendamento da
+  Endeavor, como a seção 4 descreve. Não varre sua caixa de entrada nem seus arquivos por conta própria, e não puxa dado de
   conector nenhum fora do que o fluxo em andamento pede, ou do que você indicar.
 - Dados de outras empresas além do descrito acima.
 - Dados financeiros de mentores ou das empresas deles.
@@ -440,15 +368,26 @@ telefones de você e do mentor que já estão no cadastro da Endeavor, e dois do
 preparação, um para o mentor e um para você. O convite é escrito pela Endeavor, em nome dela, e
 apresenta a sua empresa, o desafio, por que o mentor foi escolhido, o site da empresa e o seu
 LinkedIn, quando estão no cadastro da Endeavor; se você pedir, o LinkedIn não vai. O documento do
-mentor traz o contexto da empresa, os temas que você quer tratar e empresas de referência, montados
-a partir do que você contou na conversa, e, do cadastro da Endeavor, se a sua empresa é Empreendedora
-Endeavor ou está no Scale-Up, com o ano em que foi selecionada. Antes de autorizar, você vê para quem vai, o
-assunto e os horários, e pode pedir para ver o texto do convite. O telefone serve para o time de
-agendamento falar com cada um; o plugin não passa o seu número ao mentor nem o dele a você.
+mentor traz o contexto da empresa, os temas que você quer tratar e empresas de referência. Ele é
+montado a partir do que você contou na conversa, do que a Endeavor registra da sua empresa (o que
+ela faz, modelo, porte, mercado, produtos, e se ela é Empreendedora Endeavor ou está no Scale-Up,
+com o ano em que foi selecionada) e de pesquisa pública na web, e você não o vê antes do envio. O
+seu documento traz a trajetória do mentor lida do cadastro da Endeavor (cargo, empresa e período de
+cada papel, nunca contato nem biografia), os temas da call e o que vale ter em mente para ela.
+Quando a call não é uma mentoria (é uma call de venda, parceria, investimento ou aquisição),
+ou quando vai mais de uma pessoa da sua empresa, o convite e os dois documentos dizem esse formato e
+quantas pessoas vão pela empresa. Antes de autorizar, você vê para quem vai, o assunto, os horários
+e, quando não é o padrão, esse formato, e pode pedir para ver o texto do convite. O telefone serve
+para o time de agendamento falar com cada um; o plugin não passa o seu número ao mentor nem o dele a
+você.
+
+Junto da primeira mensagem ao mentor, o convite também vai por e-mail, para os endereços dele no
+cadastro da Endeavor. Quando a assistente dele está no cadastro, ela vai em cópia e lê o mesmo
+e-mail: o seu nome, a sua empresa, o desafio e os links para ele escolher um horário ou recusar.
 
 Uma cópia em PDF de cada documento de preparação fica numa pasta do Google Drive da Endeavor, aberta
 só para o e-mail de quem deve ler e para o time da Endeavor: a do mentor, para o mentor; a sua, para
-você. O convite da reunião na agenda leva o link das duas cópias, e quem abre o link do outro lado
+você. Quando o convite da reunião na agenda leva o link das cópias, quem abre o link do outro lado
 não consegue ver o documento. Quem lê não consegue baixar, imprimir nem copiar o PDF.
 
 Enquanto o pedido está aberto, o sistema de agendamento da Endeavor manda ao seu e-mail um bloqueio
@@ -564,7 +503,8 @@ das empresas no histórico de cargos das pessoas, que aparece na busca livre à 
 - **Founders de outras empresas**: o perfil da sua empresa e, se você está na base de pessoas da
   rede, o seu perfil, como a seção 1 descreve.
 - **O mentor de uma conexão que você autorizou**: o documento de preparação dele, a cópia em PDF
-  desse documento e o convite, descritos na seção 4.
+  desse documento e o convite, descritos na seção 4. Quando a assistente dele está no cadastro da
+  Endeavor, ela recebe em cópia o e-mail do convite.
 - **Time da Endeavor**: o squad do produto, o time de agendamento, quem acompanha os pedidos de
   conexão que o agendamento automático passou para uma pessoa (que vê o convite e os telefones no
   painel interno descrito na seção 4) e os analistas que curam os dossiês, para operar e melhorar o
@@ -572,8 +512,8 @@ das empresas no histórico de cargos das pessoas, que aparece na busca livre à 
 - **Parceiro de engenharia contratado pela Endeavor**: acesso técnico à infraestrutura para
   desenvolvimento e suporte, sob contrato.
 - **Provedores de infraestrutura**, como subprocessadores: Anthropic (modelo e busca na web), Google
-  (banco analítico no Google Cloud, busca por sentido no Vertex AI e cópias em PDF dos documentos de
-  preparação no Google Drive),
+  (banco analítico no Google Cloud, busca por sentido no Vertex AI, cópias em PDF dos documentos de
+  preparação no Google Drive e o e-mail do convite ao mentor, pelo Gmail),
   AWS (banco do produto), PostHog (telemetria), Fireflies (gravação e transcrição das sessões) e o
   provedor de WhatsApp que o time de agendamento usa.
 - **O provedor do seu assistente de IA** (Anthropic, OpenAI ou outro): recebe o que você escreve e

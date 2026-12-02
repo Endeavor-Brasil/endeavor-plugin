@@ -2,6 +2,23 @@
 
 Seis prompts para o founder criar, no Claude dele, uma rotina que usa a Endeavor. Entregue o prompt exatamente como está aqui, sem resumir nem completar.
 
+## Como entregar (Bloco 7)
+
+O plugin não cria nem roda nada: entrega o texto para o founder copiar.
+
+- Rotina escolhida ("Mostre o prompt da rotina D · Second brain.", ou a letra ou o nome dela): devolva
+  **só o prompt daquela rotina, exatamente como está neste arquivo**, num bloco de código para copiar,
+  e depois uma linha só com onde colar, tirada do "Onde roda" dela (por exemplo: "Cole numa conversa
+  nova do Claude. Onde roda: Agendados ou Rotina."). Nada antes do bloco, nada além dessa linha depois.
+- Pedido de rotina sem uma escolhida (a chave `radar_proativo` de um menu antigo, o item 4 do
+  cardápio, ou o founder pedindo com as próprias palavras): liste as seis com letra, nome, "Use se
+  você" e "Onde roda", curto, e pergunte qual ele quer. Escolhida, faça como acima.
+- Várias rotinas rodam em outro lugar do Claude (Claude Code, Cowork, Agendados), onde o plugin também
+  precisa estar instalado. Se ele disser que lá o plugin não aparece, mostre o trecho "Instalar o
+  plugin Endeavor" deste arquivo.
+- Não prometa automação além do que o prompt faz. Se ele quiser ajustar o prompt, ajude depois de
+  entregar o original.
+
 | Rotina | Use se você | Onde roda |
 | --- | --- | --- |
 | A · Rotina semanal | Quer uma revisão semanal automática a partir da sua semana (agenda, notas de reunião, second brain). | Rotina (Claude Code) ou Agendados (chat, Cowork) |
@@ -34,7 +51,7 @@ A ROTINA (escreva isto dentro dela)
 1. Ler a semana útil (segunda a sexta) nas fontes escolhidas; se rodar fora do dia combinado, a última semana completa. Com second brain, começar por ele: o que eu corrigi ou confirmei vale mais que resumo automático. Se o resumo da semana já foi enviado, não mandar de novo.
 2. Achar de 1 a 3 desafios que pedem mentoria, entre os que mais apareceram (frequência e peso), com onde e quando. Entra decisão estratégica ou tática em aberto, em que a experiência de quem já passou muda o resultado nas próximas semanas (ex.: sair de founder-led sales, contratar ou não um head comercial). Fica de fora tarefa, problema técnico ou operacional que o time resolve sozinho e o que se resolve em poucos dias. Se nada passar, dizer "Nenhum desafio para mentoria esta semana" e não buscar nomes.
 3. Ler meus desafios registrados na Endeavor e ligar cada desafio da semana a um deles pelo conteúdo, não só pelo título, ou marcar como novo. Registrado que não apareceu ou não passou no filtro fica de fora.
-4. Para a decisão que vou tomar mais cedo e que mais pesa: pedir os mentores à Endeavor (se registrada) ou buscar na rede (se nova, ou se a Endeavor não devolver nomes, avisando numa linha). Usar os 3 primeiros nomes, na ordem, com o porquê em 1 frase e só informação pública. Nunca escolher, reordenar nem acrescentar nomes. Conferir a grafia de nomes e empresas.
+4. Para a decisão que vou tomar mais cedo e que mais pesa: pedir os mentores à Endeavor (se registrada) ou buscar na rede (se nova, ou se a Endeavor não devolver nomes, avisando numa linha). Usar os 3 primeiros nomes, na ordem, com o porquê em 1 frase e só informação pública. Nunca escolher, reordenar nem acrescentar nomes. Conferir a grafia de nomes e empresas. Esperar a lista da Endeavor ou mandar sem nomes; nunca buscar nomes por conta própria enquanto ela roda.
 5. Mandar o resumo em até 15 linhas antes do bloco: 1 linha com a semana e a contagem (desafios, quantos mudaram, quantos novos); o mais urgente, com prazo, o que trava e os 3 nomes com empresa e porquê; 1 linha por desafio (registrado ou novo, o que mudou, data); e "Nada foi registrado nem enviado." No email, versão visual: o mais urgente em destaque, um bloco por desafio e o texto para colar no fim.
 6. Fechar com o bloco para eu colar no Claude, ou "Nada a registrar esta semana.":
 /endeavor:endeavor Registrar os desafios da semana.
@@ -64,7 +81,7 @@ PARA MONTAR
 A REVISÃO (escreva isto dentro dela)
 1. Ler na Endeavor meus desafios registrados, minhas conexões e os próximos encontros.
 2. Apontar os desafios sem conexão pedida nem marcada e as conexões ainda sem horário.
-3. Para o desafio mais urgente, pedir os mentores à Endeavor. Usar os 3 primeiros nomes, na ordem, com o porquê. Nunca escolher por conta própria.
+3. Para o desafio mais urgente, pedir os mentores à Endeavor. Usar os 3 primeiros nomes, na ordem, com o porquê. Nunca escolher por conta própria. Esperar a lista da Endeavor ou mandar sem nomes; nunca buscar nomes por conta própria enquanto ela roda.
 4. Listar os encontros das próximas 2 semanas que combinam com algum desafio, com data e porquê.
 5. Mandar o resumo em até 15 linhas, terminando com "O que mudou nesses 15 dias? Nada foi registrado nem enviado."
 6. Fechar com o bloco para eu colar no Claude:
@@ -96,7 +113,7 @@ A ROTINA (escreva isto dentro dela)
 1. Achar a ata ou as notas da reunião. Se não achar, me pedir a ata numa linha e parar.
 2. Listar até 5 decisões em aberto ou problemas sem dono, com uma frase de contexto cada.
 3. Ler meus desafios registrados na Endeavor e ligar cada item a um registrado, ou marcar como novo.
-4. Para a decisão mais crítica, pedir os mentores à Endeavor (se ligada a um desafio registrado) ou buscar na rede (se nova). Usar os 3 primeiros nomes, na ordem, com o porquê. Nunca escolher por conta própria.
+4. Para a decisão mais crítica, pedir os mentores à Endeavor (se ligada a um desafio registrado) ou buscar na rede (se nova). Usar os 3 primeiros nomes, na ordem, com o porquê. Nunca escolher por conta própria. Esperar a lista da Endeavor ou mandar sem nomes; nunca buscar nomes por conta própria enquanto ela roda.
 5. Mandar o resumo em até 20 linhas, terminando com "Nada foi registrado nem enviado."
 6. Fechar com o bloco para eu colar no Claude:
 /endeavor:endeavor Registrar os desafios da reunião de [diretoria/board].
@@ -128,7 +145,7 @@ A REGRA (escreva isto dentro dela)
 1. Nesses momentos, procurar até 3 desafios de negócio em aberto (não tarefas).
 2. Ler meus desafios registrados e minhas conexões na Endeavor e ligar cada desafio a um registrado, ou marcar como novo.
 3. Atualizar a página de desafios ativos: título, se está registrado na Endeavor, mentor sugerido, conexão pedida e data da última menção.
-4. Só se eu pedir, buscar pessoas: pedir os mentores à Endeavor (se registrado) ou buscar na rede (se novo). Usar os 3 primeiros nomes, na ordem, com o porquê. Nunca escolher por conta própria.
+4. Só se eu pedir, buscar pessoas: pedir os mentores à Endeavor (se registrado) ou buscar na rede (se novo). Usar os 3 primeiros nomes, na ordem, com o porquê. Nunca escolher por conta própria. Esperar a lista da Endeavor ou mandar sem nomes; nunca buscar nomes por conta própria enquanto ela roda.
 5. Fechar com o bloco para eu colar no Claude:
 /endeavor:endeavor Registrar os desafios do meu second brain.
 Atualizar: <título>. O que mudou: "<1 a 2 frases>"
@@ -158,7 +175,7 @@ PARA MONTAR
 O PASSO NOVO (escreva isto dentro da rotina)
 1. Usar só o que o chief of staff já leu nesta revisão e encontrar a decisão mais difícil em aberto.
 2. Ler meus desafios registrados e os próximos encontros na Endeavor e ligar a decisão a um desafio, ou marcar como nova.
-3. Pedir os mentores à Endeavor (se ligada a um desafio) ou buscar na rede (se nova). Usar os 3 primeiros nomes, na ordem, com o porquê. Nunca escolher por conta própria.
+3. Pedir os mentores à Endeavor (se ligada a um desafio) ou buscar na rede (se nova). Usar os 3 primeiros nomes, na ordem, com o porquê. Nunca escolher por conta própria. Esperar a lista da Endeavor ou mandar sem nomes; nunca buscar nomes por conta própria enquanto ela roda.
 4. Escrever o bloco da Endeavor em até 8 linhas, com os encontros que combinam, terminando com "Nada foi registrado nem enviado na Endeavor."
 5. Se algo mudou, fechar com o bloco para eu colar no Claude:
 /endeavor:endeavor Atualizar meus desafios.
@@ -200,7 +217,7 @@ Arquivar: <título do desafio resolvido>
 5. Se o plugin falhar, dizer numa linha o que faltou.
 ```
 
-## Instalar o MCP Endeavor
+## Instalar o plugin Endeavor
 
 1. No Claude, clique no seu perfil e vá em Configurações.
 2. No menu lateral, em Personalizar, abra Plugins.
