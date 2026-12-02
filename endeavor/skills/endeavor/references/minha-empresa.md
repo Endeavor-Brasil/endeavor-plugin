@@ -31,16 +31,14 @@ contato de relacionamento dele na Endeavor. Não prometa que foi feito.
 ## Quando o pedido não andou
 
 Pedido recusado ou sem resposta (no status, ou pelo clique "Sugerir outra pessoa" no menu, rota
-`outra_pessoa`): chame `alternativas_pedido` com o `pedido_id` (e o `desafio_id`, se o aviso
-trouxer). A resposta é JSON, com o `desafio` e até 6 `pessoas` da mesma lista daquele desafio, sem
+`outra_pessoa`): chame `alternativas_pedido` com o `pedido_id` (o que vem em cada pedido do
+`company_data`, ou o do aviso do clique) e o `desafio_id`, se veio. A resposta é JSON, com o `desafio` e até 6 `pessoas` da mesma lista daquele desafio, sem
 quem já recusou nem quem já tem pedido ou call com a empresa. Apresente como a lista de `conectar.md`
 (nome, cargo e empresa, o motivo que veio e o LinkedIn como link, só se veio) e siga para `marcar.md`
 com quem ele escolher, levando o `person_id` de cada uma.
 
 - `sem_lista: true` ou `pessoas` vazio: diga o `para_o_founder` e ofereça buscar pelo tema da call
   (`conectar.md`).
-- `erro: "qual_empresa"`: pergunte uma vez qual das `empresas` e chame de novo com ela.
-- Sem `pedido_id` à mão (o status não trouxe): siga por `conectar.md` com o desafio do pedido.
 
 Ao mostrar um status recusado ou sem resposta, ofereça isso numa linha: "Quer ver outras pessoas para
 o mesmo desafio?".

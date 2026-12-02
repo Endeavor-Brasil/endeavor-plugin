@@ -5,8 +5,8 @@ e ele responde uma vez, no cartão. Para cada pessoa existem só duas saídas: p
 tirada.
 
 As três tools daqui (`preparar_conexao`, `enviar_conexao`, `alternativas_pedido`) respondem JSON:
-leia e apresente, nunca o JSON. `empresa` sai do login. Se vier `erro: "qual_empresa"`, pergunte uma
-vez qual das `empresas` e chame de novo com ela.
+leia e apresente, nunca o JSON. `empresa` sai do login; `erro: "qual_empresa"` segue o `SKILL.md`,
+"A empresa".
 
 O servidor faz o pesado: confere se cada pessoa existe e está disponível, escolhe os horários dentro
 da janela da Endeavor sem repetir horário entre pessoas, escreve os convites e os documentos, e monta

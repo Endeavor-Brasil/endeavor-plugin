@@ -34,8 +34,7 @@ máximo uma linha.
 
 - Siga as `instrucoes` que vieram e responda só a partir dos `aprendizados`.
 - Marque a origem. O que veio da rede abre com "Da rede Endeavor:"; o que é leitura sua sobre o caso
-  dele vem depois, como "Para o seu caso:" (esse rótulo vale no lugar de "Leitura da IA", se as
-  `instrucoes` falarem nele). Os dois nunca se misturam na mesma frase.
+  dele vem depois, como "Para o seu caso:". Os dois nunca se misturam na mesma frase.
 - Quem disse, de que empresa e em que mentoria: só o que o texto que veio já traz. Item com
   `versao: generica` ou `generica_rede` é só a recomendação: sem caso por trás, sem gênero nem
   empresa de quem falou.

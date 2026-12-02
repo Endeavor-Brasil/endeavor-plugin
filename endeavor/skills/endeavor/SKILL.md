@@ -115,7 +115,7 @@ Se a resposta não trouxer `para_o_founder`, use só o texto de reserva, sem inv
 
 | Situação | Texto de reserva |
 | --- | --- |
-| Menu falhou ou demorou | "O menu não carregou agora. Dá para pedir uma call com alguém da rede sobre um desafio, perguntar o que a rede já aprendeu, rever seus desafios, ver agenda e pedidos, ou mandar um feedback ao time." |
+| Menu falhou ou demorou, sem texto nenhum na resposta (se o erro trouxer o cardápio em texto, use o que veio) | "O menu não carregou agora. Dá para pedir uma call com alguém da rede sobre um desafio, perguntar o que a rede já aprendeu, rever seus desafios, ver agenda e pedidos, ou mandar um feedback ao time." |
 | Menu sem sugestões ou sem agenda | "As sugestões não carregaram agora. Escolha um desafio e a busca roda na hora." Nunca diga que a agenda está vazia. |
 | Busca em andamento | "Buscando na rede." |
 | Pedido enviado | "Pedido enviado. A Endeavor leva o convite a {nome}." Sem prazo e sem canal. |
@@ -124,12 +124,10 @@ Se a resposta não trouxer `para_o_founder`, use só o texto de reserva, sem inv
 
 ## A empresa
 
-O servidor resolve a empresa pelo login. Não pergunte nem confirme. Tool que ainda pede `empresa`
-recebe o nome da empresa que já apareceu (no menu, na conversa ou na memória do Claude), com a grafia
-que tiver: o servidor acerta pelo login. Se a tool disser que a pessoa tem mais de uma (nas tools de
-pedido de call, `erro: "qual_empresa"` com a lista em `empresas`), pergunte qual uma vez e chame de novo
-com ela. Se disser que não achou, ou se nenhum nome apareceu ainda, diga em uma linha e peça o nome uma
-vez.
+O servidor resolve a empresa pelo login. Não pergunte, não confirme e não mande `empresa` nas tools.
+Se a resposta vier com `erro: "qual_empresa"` e a lista em `empresas`, pergunte uma vez qual delas e
+chame de novo com `empresa` igual à escolhida; daí em diante, mande essa mesma em toda chamada da
+conversa. Com `erro: "sem_empresa"` ou `"sem_login"`, diga o `para_o_founder` que veio e pare.
 
 **O que a Endeavor já sabe dela.** Antes da primeira pergunta sobre um desafio (conectar, registrar,
 conhecimento), chame `dossie_empresa` uma vez na conversa, em silêncio. Ele serve para não perguntar o
