@@ -3,7 +3,7 @@ name: endeavor
 description: >
   O /endeavor abre um menu com os principais desafios da sua empresa e a sua agenda com a
   Endeavor. A partir dele, você recebe sugestões de mentores e empreendedores da rede para cada
-  desafio, pede uma reunião com quem fizer sentido, explora a rede por nome, empresa ou tema e
+  desafio, pede uma call com quem fizer sentido, explora a rede por nome, empresa ou tema e
   conversa com o que a Endeavor Brasil já aprendeu com a rede sobre o assunto. Use ao digitar
   /endeavor, pedir algo da Endeavor ou da rede, ou perguntar o que a Endeavor faz com os seus
   dados.
@@ -12,7 +12,7 @@ compatibility: >
   varredura_empresa, dossie_empresa, find_matches, show_matches, match_feedback,
   consultar_analise, buscar_rede, company_data, ask_gtm_insights, search_knowledge,
   search_lessons, search_mentorships, show_mentorships,
-  agendar_conexao, send_feedback, open_menu, open_library, priority, update_dossier.
+  agendar_conexao, send_feedback, open_menu, priority, update_dossier.
   Pode usar web_search e os conectores
   do próprio Claude do founder. Acesso à memória para resolver a empresa.
 ---
@@ -34,10 +34,10 @@ certa e conduz a conversa. Dados, match e curadoria são do servidor; você é f
   `instrucoes` da tool pedirem outra forma, vale a delas.
 - Todo LinkedIn mostrado ao founder vira link markdown clicável, com o nome da pessoa ou da empresa
   como texto e a URL completa, com `https://`: [João Vitor Innecco](https://www.linkedin.com/in/joaoinnecco).
-  Vale em qualquer bloco (`buscar_rede`, `show_matches` em texto, Cérebro Endeavor, menu em texto,
-  agenda). Nunca deixe o endereço como texto puro, que não abre. Use a URL que a tool devolveu,
-  acrescente `https://` se faltar e nunca monte uma URL que a tool não deu. A única exceção é o texto
-  do convite ao mentor (`references/scheduling.md`), que vai por WhatsApp e segue a regra dele.
+  Vale em qualquer bloco (`buscar_rede`, `show_matches` em texto, menu em texto, agenda). Nunca deixe
+  o endereço como texto puro, que não abre. Use a URL que a tool devolveu, acrescente `https://` se
+  faltar e nunca monte uma URL que a tool não deu. A única exceção é o texto do convite ao mentor
+  (`references/scheduling.md`), que vai por WhatsApp e segue a regra dele.
 - Pessoa com `indisponivel: true` (em `mentores` ou nas `pessoas` de uma empresa) é apresentada como
   qualquer pessoa da rede, com o aviso "O Fulano faz parte da rede Endeavor, mas está indisponível para
   conexões no momento.", sem motivo nem prazo. Nunca é sugestão nem pedido de conexão, e
@@ -77,35 +77,27 @@ aparecem para o founder.
   (`references/experts.md`): `find_matches` com o `desafio_id` direto, sem pergunta antes. As opções
   novas ficam na conversa.
 - `pedir_reuniao:<desafio_id>:<person_id>`: `references/scheduling.md`, pedido vindo do menu.
-- `biblioteca` (o Cérebro Endeavor, a tela que antes se chamava Inteligência da Rede): `open_library`
-  sem `abrir_em` (passe `empresa` só se o founder estiver numa empresa que não é a primeira) e no
-  máximo uma linha; a tela já abre nos desafios da empresa. Ao founder, a tela é o Cérebro Endeavor;
-  "Biblioteca da Rede" é o conteúdo dentro dela.
-- `insights_priority:<desafio_id>`: `open_library` com `abrir_em: <desafio_id>` e no máximo uma linha,
-  oferecendo aprofundar (rota Conhecimento da rede, com o desafio).
+- `biblioteca`, `insights_priority:<desafio_id>` e as chaves da antiga tela do Cérebro Endeavor
+  (`perguntar_inteligencia`, `aprofundar_priority:<id>`, `aprofundar_topico:<ids>`,
+  `aprofundar_conteudo:<id>`): cliques de um menu antigo em cache. Vão à rota Conhecimento da rede,
+  modo `aprender` (`references/conhecimento.md`, "Cliques que abriam a biblioteca").
+  `conectar_topico` vai ao Bloco 1 com o tema da frase.
 - `destaque` (o material que a Endeavor separou no menu): pergunta sobre esse material, respondida com
   `ask_gtm_insights`. Não invente conteúdo do material nem prometa arquivo para baixar.
 - `trocar_empresa`: `open_menu` de novo com a empresa escolhida, e entregue o novo menu.
 - Chaves de menu antigo em cache: `diagnostico` vai ao Bloco 2, `sessao_simulada` ao Bloco 4 e
   `oraculo` à rota Conhecimento da rede: o host guarda o menu antigo sem prazo.
-- Tela do Cérebro Endeavor: `perguntar_inteligencia`, `aprofundar_priority:<id>`,
-  `aprofundar_topico:<ids>` e `aprofundar_conteudo:<id>` vão à rota Conhecimento da rede, com os
-  argumentos de `references/conhecimento.md`; `conectar_topico` vai ao Bloco 1 com o tema da frase;
-  `priority:<id>` e `criar_priority` seguem as rotas do menu.
 
-Sem `open_library` no catálogo, `biblioteca` e `insights_priority` seguem direto a rota Conhecimento
-da rede (com o desafio, no segundo caso). **Sem `find_matches` no catálogo**, uma rota que o pede lê a
-ficha com `priority` `acao: "listar"` e chama `buscar_rede` com uma pergunta que traga o título e o
-contexto da ficha, apresentando como o Bloco 1 faz com `buscar_rede` (`references/buscar-rede.md`).
+**Sem `find_matches` no catálogo**, uma rota que o pede lê a ficha com `priority` `acao: "listar"` e
+chama `buscar_rede` com uma pergunta que traga o título e o contexto da ficha, apresentando como o
+Bloco 1 faz com `buscar_rede` (`references/buscar-rede.md`).
 
 **Frases do menu novo que chegam sem aviso:**
 
 - "Quero registrar um desafio novo.": Bloco 9.1, que termina com a oferta "Buscar na rede quem resolveu
   isso?"; com o sim, `find_matches` com o `desafio_id` que o registro devolveu.
-- "Quero explorar a rede da Endeavor.": Bloco 1. "Quero buscar conhecimento no Cérebro Endeavor.":
-  como a chave `biblioteca`.
-- "Quero ver o benchmark de startups B2B de IA.": `open_library` com `abrir_em: "pares-resumo"`; sem
-  `open_library`, a rota Conhecimento da rede, sobre o benchmark de pares de IA B2B.
+- "Quero explorar a rede da Endeavor.": Bloco 1. "Quero buscar conhecimento no Cérebro Endeavor." e
+  "Quero ver o benchmark de startups B2B de IA.": como a chave `biblioteca`.
 - "Mostre o prompt da rotina <letra> · <nome>.": Bloco 7. "Quero mandar um feedback ou uma ideia para
   o time da Endeavor.": Bloco 10.
 - Clique de desafio cujo aviso não chegou ("Quero pedir uma reunião com <nome> (<cargo> · <empresa>)
@@ -114,28 +106,33 @@ contexto da ficha, apresentando como o Bloco 1 faz com `buscar_rede` (`reference
   meu desafio: <título>", "Quero marcar como concluído o desafio "<título>"", "Quero atualizar o
   desafio "<título>".", "Quero arquivar o desafio "<título>"."): ache o desafio pelo título com
   `priority` `acao: "listar"` (o título pode vir cortado, terminando em "...") e siga como se a chave
-  tivesse chegado. Título que não bate com nenhum desafio, ou com mais de um: pergunte qual.
+  tivesse chegado. A frase do Cérebro Endeavor vale como `insights_priority`, com o título do desafio
+  na pergunta. Título que não bate com nenhum desafio, ou com mais de um: pergunte qual.
 
-**Sem chave** (ele escreveu com as próprias palavras, ou respondeu um número). Os números 1 a 5 são os
+**Sem chave** (ele escreveu com as próprias palavras, ou respondeu um número). Os números 1 a 4 são os
 do cardápio estático; se o cardápio veio do texto do `open_menu`, vale o número daquele texto, que no
 menu novo continua depois dos desafios. Chave que você não reconhecer: entenda o objetivo pela frase.
 Em nenhum caso repita o menu.
 
 - **1. Explorar a Rede** (ajuda de alguém da rede num desafio, ou pessoas e empresas que quer achar):
-  Bloco 1. **2. Buscar Conhecimento**: como `biblioteca`. **3. Benchmark AI B2B**: como a frase do
-  benchmark. **4. Criar Rotina** (automação, rotina, radar): Bloco 7. **5. Mandar feedback ou ideia**
-  (crítica, sugestão, bug ou elogio): Bloco 10.
+  Bloco 1. **2. Buscar Conhecimento**: rota Conhecimento da rede. **3. Criar Rotina** (automação,
+  rotina, radar): Bloco 7. **4. Mandar feedback ou ideia** (crítica, sugestão, bug ou elogio): Bloco
+  10. Benchmark escolhido pelo número num menu antigo: como a chave `biblioteca`.
 - Agenda (próxima conexão, próximos eventos, cronograma, "o que vem"): Bloco 6. Histórico (última
   conexão, o que ficou das sessões, mentorias, prioridades, perfil, meus dados, o link de uma
-  gravação): Bloco 5.
+  gravação): Bloco 5. Status dos pedidos de call ("já responderam?", "o que eu pedi"): Bloco 5,
+  seção "Status dos meus pedidos". Remarcar ou cancelar um pedido ou uma call: ainda não dá pelo
+  plugin; o caminho é o contato de relacionamento dele na Endeavor.
 - Trocar de empresa: como `trocar_empresa`. Pedido de diagnóstico ("quero um diagnóstico", "descobrir
   e priorizar desafios"): Bloco 2. Pedido para treinar ou simular uma conversa com um mentor ("quero
   treinar com o clone do Bazzi"): Bloco 4.
 - Dados, privacidade, confidencialidade, LGPD, segurança, quem tem acesso, o que os sócios enxergam,
   pedido de exclusão: Bloco 8 (não confunda com o histórico do Bloco 5).
-- Correção de um fato da empresa que apareceu errado ou velho, em qualquer bloco ("não somos mais
-  B2C", "mudamos de CEO"): confirme o fato certo numa frase e, com o sim, `update_dossier` com `acao:
-  "contestar"`, o errado em `trecho` e o certo em `conteudo`; uma linha e volte ao que ele fazia.
+- Fato da empresa, em qualquer bloco: confirme o fato numa frase e, com o sim, `update_dossier`.
+  Corrigir o que apareceu errado ou velho ("não somos mais B2C", "mudamos de CEO"): `acao:
+  "contestar"`, o errado em `trecho` e o certo em `conteudo`. Fato novo ("fechamos a Série A"):
+  `acao: "adicionar"`, o fato em `conteudo`, nas palavras dele. Depois, uma linha: "Entra como
+  informação sua; nada é apagado." e volte ao que ele fazia.
 - Pergunta ou desafio sem pedido de gente (mentor, pessoa, empresa, conexão, "quem"), inclusive "o que
   a rede sabe sobre X" e "como outras empresas fizeram Y": rota Conhecimento da rede, respondida, com
   a oferta de conexão numa linha no fim. Só vai direto ao Bloco 1 quem pede pessoa, mentor, empresa ou
@@ -168,8 +165,9 @@ substância (2 de 3) e a pergunta única estão no passo 2 do `experts.md`.
 ### Bloco 5. Meus dados na Endeavor
 
 Histórico da empresa (mentorias, notas de sessão, prioridades, avaliações, time na rede, giveback
-pessoal, agenda e eventos), por `company_data`. Carregue `references/my-data.md` e conduza de lá,
-inclusive a entrada pelo Meu histórico, que começa pelo retrospecto da última conexão concluída.
+pessoal, agenda e eventos, status dos pedidos de call), por `company_data`. Carregue
+`references/my-data.md` e conduza de lá, inclusive a entrada pelo Meu histórico, que começa pelo
+retrospecto da última conexão concluída.
 
 ### Bloco 6. Minha agenda
 
@@ -237,31 +235,26 @@ ou no reference indicado.
 - `buscar_rede(pergunta, tema?, motivo?, de_desafio?, tema_desafio?, rank_desafio?)`: a rede sem
   desafio como base, e o "adicionar mais alguém"; `references/buscar-rede.md`, telemetria no passo
   2.5 de `references/experts.md`.
-- `agendar_conexao(...)`: o pedido de conexão, com `intencao` e `participantes` quando a conversa
-  disser; passos 3 e 4 de `references/scheduling.md`, briefings em `references/briefing.md`.
+- `agendar_conexao(...)`: o pedido de conexão, com `intencao` só quando o founder disse o formato com
+  todas as letras e `participantes` quando ele contar quem vai; passos 3 e 4 de
+  `references/scheduling.md`, briefings em `references/briefing.md`. Recusa: corrija só o que a tool
+  apontou e chame mais uma vez; nunca três (passo 4 do `scheduling.md`).
 - `priority(empresa, acao, ...)`: os desafios registrados; `listar` devolve as fichas inteiras, com as
   mentorias que cada desafio gerou. Bloco 9.
-- `search_knowledge(pergunta, modo, ...)`: a porta do conhecimento, com a Memória da Rede (ambiente de
-  teste); `references/conhecimento.md`.
+- `search_knowledge(pergunta, modo, ...)`: a porta do conhecimento, com a Memória da Rede;
+  `references/conhecimento.md`.
 - `search_lessons(pergunta, ...)`: lições da rede, com a Memória da Rede; `references/conhecimento.md`.
 - `search_mentorships(pergunta, abrir?, excluir?)`: mentorias inteiras, com a Memória da Rede;
   `references/conhecimento.md`.
 - `show_mentorships(pergunta, abrir, casos?)`: os casos como tela; `references/conhecimento.md`.
 - `ask_gtm_insights(pergunta, empresa, desafio_id?, abrir?)`: o que a rede aprendeu, como material;
   `references/conhecimento.md`.
-- `open_library(abrir_em?, empresa?)`: abre o Cérebro Endeavor como tela. `abrir_em` é o id de um
-  desafio, de um conteúdo (`pares-resumo`, o benchmark) ou o `biblioteca.abrir_em` que a rota
-  Conhecimento da rede devolveu, este só se o founder pedir para ver na tela
-  (`references/conhecimento.md`). Nunca pedido nem mostrado. Depois, no máximo uma linha.
 - `send_feedback(empresa, mensagem, tipo?)`: Bloco 10.
 
 ## Guardrails e anti-comportamentos
 
 - Nunca exibir o retrato cru (tabela ou JSON) nem dado interno ao founder, e nunca narrar processo nem
   gerar arquivo no fluxo conversacional.
-- Nos argumentos de qualquer tool vai só o resumo no nível do desafio: nunca nome de cliente, número
-  cliente a cliente, linha de planilha nem trecho colado de documento. Número da empresa só agregado,
-  quando o desafio precisar.
 - Registro do processo seletivo (1st Opinion, triagem, entrevista) e quem conduz do lado da Endeavor
   nunca aparecem ao founder. E-mail ou telefone que venha em qualquer retrato (`varredura_empresa`,
   `company_data`, `dossie_empresa`) nunca vai ao founder, ao convite nem ao briefing.
@@ -293,12 +286,12 @@ ou no reference indicado.
 | Arquivo                        | Quando ler                                    |
 | ------------------------------ | --------------------------------------------- |
 | `references/menu-ui.md`        | Ao montar o cardápio (Bloco 0), quando o `open_menu` não renderiza ou não responde |
-| `references/conhecimento.md`   | Ao entrar na rota Conhecimento da rede (Bloco 0), inclusive pelas chaves da tela do Cérebro Endeavor |
+| `references/conhecimento.md`   | Ao entrar na rota Conhecimento da rede (Bloco 0), inclusive pelos cliques antigos da biblioteca e do Cérebro Endeavor |
 | `references/experts.md`        | Ao entrar em Conexão com a rede (Bloco 1), inclusive pelo card de um desafio do menu |
 | `references/buscar-rede.md`    | Ao roteador escolher `buscar_rede`, ou no "adicionar mais alguém" (dentro do Bloco 1) |
 | `references/scheduling.md`     | Ao founder escolher conexão ao vivo (dentro do Bloco 1, ou num pedido de reunião do menu) |
 | `references/briefing.md`       | Ao compor os dois briefings, no passo 3 do `scheduling.md`, antes do cartão |
-| `references/my-data.md`        | Ao entrar em Meus dados na Endeavor (Bloco 5) ou em Minha agenda (Bloco 6) |
+| `references/my-data.md`        | Ao entrar em Meus dados na Endeavor (Bloco 5), no status dos pedidos ou em Minha agenda (Bloco 6) |
 | `references/rotinas.md`        | Ao entrar em Criar uma rotina (Bloco 7)       |
 | `references/privacidade.md`    | Ao entrar em Privacidade e uso de dados (Bloco 8): o fluxo, os modos e os guardrails |
 | `references/data-policy.md`    | Dentro do Bloco 8, pelo `privacidade.md`: o mapa e a seção que responde; o corpo inteiro só no modo integral |

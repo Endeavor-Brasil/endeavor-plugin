@@ -162,27 +162,17 @@ explicar sobre estruturação de time" é descrição.
 
 ### `levar`
 
-De quatro a dez linhas, só as que servem ao tipo de desafio. Cada uma com `pergunta` (o que pode ser
-perguntado na conversa) e `levar` (o que o founder deve ter na cabeça).
+De quatro a dez linhas, escolhidas pelo desafio e pelo objetivo da call. Cada uma com `pergunta` (o
+que pode ser perguntado na call) e `levar` (o que o founder deve ter na cabeça).
 
 **Nenhum número da base entra aqui.** A coluna `levar` é orientação em texto, e a razão é simples: o
 founder pensa melhor nos números dele do que relendo os nossos, que podem estar velhos ou
 divergentes. "Quanto os maiores clientes representam do total" está certo. "Seus três maiores
 clientes são 40% da receita" está errado, mesmo que a base diga isso.
 
-Escolha a família pelo desafio e use as linhas dela, na ordem, tirando as que não servem:
-
-- **Vendas e GTM**: onde vocês estão e para onde vão; ICP; quem vendeu até aqui; concentração da
-  receita; ticket por tipo de cliente; decisor e processo de compra; canais e custo; retenção e
-  expansão.
-- **Captação**: tese da rodada; métricas que o investidor olha; rodada (tamanho e prazo); cap table;
-  uso do recurso; pipeline de fundos.
-- **Gestão e time**: estrutura atual; papel em aberto; orçamento; prazo; quem decide.
-
-Desafio com duas frentes junta linhas das duas famílias. Desafio fora das três (produto,
-operação, jurídico) leva de quatro a seis linhas que o founder precisa ter na cabeça para aquele
-desafio, no mesmo formato. Até duas linhas nomeadas por você entram em qualquer família, com a regra
-de "extras".
+O critério é um só: cada linha é algo que o founder precisa ter na cabeça para tirar o máximo desta
+call, dado o desafio e o que ele quer sair dela. Não existe lista fixa: uma call de captação, de time
+ou de produto pede linhas diferentes de uma de vendas. Linha que serviria a qualquer call fica fora.
 
 ### `preparar`
 
@@ -288,7 +278,7 @@ Empresa e mentor inventados, com o mesmo grau de detalhe que se espera de um cas
 
 **Documento do founder, `contexto`:**
 
-> Esta é uma nota de contexto antes da sua conversa com Helena Braga, hoje sócia da Vext e mentora da
+> Esta é uma nota de contexto antes da sua call com Helena Braga, hoje sócia da Vext e mentora da
 > rede Endeavor. O que vocês precisam agora é tirar a venda da sua mão sem perder a taxa de
 > fechamento no caminho. A Helena entrou na Vext quando a venda era toda dos sócios e saiu de lá com
 > time comercial rodando, num produto técnico vendido para comprador operacional, que é o seu caso.
@@ -307,7 +297,7 @@ Empresa e mentor inventados, com o mesmo grau de detalhe que se espera de um cas
 > `pergunta`: Concentração da receita
 >
 > `levar`: Quanto os seus maiores clientes representam do total. Se não estiver à mão, é o primeiro
-> número a levantar antes da conversa.
+> número a levantar antes da call.
 
 ## Anti-comportamentos
 
@@ -330,7 +320,7 @@ Empresa e mentor inventados, com o mesmo grau de detalhe que se espera de um cas
 - ❌ Usar no documento do mentor algo que o founder disse em mentoria com outro mentor.
 - ❌ Completar a tabela de resumo com linha que não muda nada, só para dar seis ou oito.
 - ❌ Mandar no `mentor_resumo` linha sem dado, deduzida, ou com os rótulos "Hoje" e "Trajetória".
-- ❌ Mandar no `levar` linha que não serve ao tipo de desafio só para completar a lista.
+- ❌ Mandar no `levar` linha que não serve ao desafio e ao objetivo da call só para completar a lista.
 - ❌ Escrever nos documentos a linha "Tipo de conversa" ou o número de participantes.
 - ❌ Propor três temas.
 - ❌ Usar jargão vazio: sinergia, ecossistema de inovação, jornada transformadora, empoderar,

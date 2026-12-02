@@ -9,15 +9,15 @@ no fim, numa linha, uma vez (com `search_knowledge`, é a de `outros_caminhos`).
 
 - **Com `search_knowledge` no catálogo, ela é a porta.** Escolha o `modo` sem perguntar ao founder:
   `criticar` quando ele traz um plano, ideia, hipótese, deck ou decisão (com prioridade); `casos`
-  quando pede exemplos de como outras empresas fizeram; `aprender` no resto. Escreva a `pergunta` com
-  o desafio e o perfil da empresa (modelo, comprador, momento), no nível do desafio. Siga as
-  `instrucoes` e feche com a linha de `outros_caminhos`. Em `criticar` sem o plano escrito, a única
-  pergunta é "Cola aqui o plano como está hoje.". Pedido de casos vai por ela, com `modo: casos`, e
+  quando pede exemplos de como outras empresas fizeram; `aprender` no resto. Na `pergunta`, o desafio
+  e o que importa para a resposta (modelo, comprador, momento, números que ele deu); o contexto da
+  empresa o servidor acrescenta; não cole dossiê. Siga as `instrucoes` e feche com a linha de
+  `outros_caminhos`. Em `criticar` sem o plano escrito, a única pergunta é "Cola aqui o plano como
+  está hoje.". Pedido de casos vai por ela, com `modo: casos`, e
   não pelo `search_mentorships`.
 - **Sem `search_knowledge`:** pedido de casos ("como outras empresas resolveram", "como alguém fez")
-  vai ao `search_mentorships`, se estiver no catálogo, em duas chamadas como no contrato abaixo, sem
-  oferecer o Cérebro Endeavor na resposta; se ela disser que a rede não tem mentoria sobre o tema, use
-  o `ask_gtm_insights`. O resto vai ao `search_lessons`, se estiver no catálogo, com o desafio em
+  vai ao `search_mentorships`, se estiver no catálogo, em duas chamadas como no contrato abaixo; se
+  ela disser que a rede não tem mentoria sobre o tema, use o `ask_gtm_insights`. O resto vai ao `search_lessons`, se estiver no catálogo, com o desafio em
   texto e o contexto da empresa, ou ao `ask_gtm_insights`, com o `desafio_id` quando a conversa for
   sobre um desafio registrado. Escreva a partir do que voltar, seguindo as `instrucoes`.
 
@@ -37,31 +37,26 @@ Vale para o `search_knowledge` e, onde vier, para o `search_lessons` e o `search
   história. Não invente o caso por trás nem diga quem orientou.
 - `excluir` vale em todos os modos: para pedir mais sobre o mesmo tema, chame de novo com os ids já
   vistos.
-- `biblioteca: {abrir_em, titulo}`: o ponto do Cérebro Endeavor sobre o tema. Só se o founder pedir
-  para ver o material na tela, `open_library` com `abrir_em` igual a `biblioteca.abrir_em`, e no
-  máximo uma linha. Não vira convite no fecho: o único convite segue sendo `outros_caminhos`.
 
-## Chaves da tela do Cérebro Endeavor
+## Cliques que abriam a biblioteca
 
-- `perguntar_inteligencia`: esta rota, com a frase do founder.
-- `aprofundar_priority:<id>`: esta rota, com a frase do founder e esse desafio.
-- `aprofundar_topico:<ids>`: `ask_gtm_insights(pergunta: a frase do founder, empresa, abrir: [<ids>])`.
-  Os ids vêm separados por vírgula: cada um vira um item de `abrir`. Esses ids são do material da
-  Biblioteca e só valem no `ask_gtm_insights`.
-- `aprofundar_conteudo:<id>`: `ask_gtm_insights(pergunta: a frase do founder, empresa, abrir: [<id>])`,
-  pelo mesmo motivo.
+A biblioteca saiu do plugin. Clique de menu antigo na biblioteca, no Cérebro Endeavor, no benchmark
+ou nos insights de um desafio (as chaves `biblioteca`, `insights_priority:<id>`,
+`perguntar_inteligencia`, `aprofundar_priority:<id>`, `aprofundar_topico:<ids>` e
+`aprofundar_conteudo:<id>`, ou as frases desses botões) vira pergunta ao conhecimento:
+`search_knowledge` no modo `aprender`, com a frase do founder e, quando o clique veio de um desafio,
+o título do desafio na pergunta (ache o título com `priority` `acao: "listar"` se só veio o id). Não
+diga que a tela existia. Sem `search_knowledge` no catálogo, siga "Sem `search_knowledge`" acima.
 
 ## O que cada tool pede (além da description)
 
-O contrato do `open_library` está no `SKILL.md`, porque ele também é chamado direto do menu. Para
-conversar sobre o que a tela mostra, a porta é o `search_knowledge`.
-
 - `search_knowledge(pergunta, modo, origem_modo?, limite?, abrir?, excluir?)`: síncrona, só existe com
-  a Memória da Rede (ambiente de teste). `modo` `aprender` (o que a rede aprendeu), `casos` (mentorias
+  a Memória da Rede. `modo` `aprender` (o que a rede aprendeu), `casos` (mentorias
   inteiras, em duas chamadas como o `search_mentorships`) ou `criticar` (um parecer sobre o plano do
   founder: o que a rede confirma, o que contesta, o que falta testar). `origem_modo` diz se o modo foi
-  `inferido`, `oferta_aceita` ou `pedido`. Não recebe empresa nem `desafio_id`: o perfil da empresa
-  vai escrito na `pergunta`, no nível do desafio (guardrail dos argumentos do `SKILL.md`). Termine com
+  `inferido`, `oferta_aceita` ou `pedido`. Não recebe empresa nem `desafio_id`: a `pergunta` leva o
+  desafio e o que importa para a resposta (modelo, comprador, momento, números que ele deu); o
+  contexto da empresa o servidor acrescenta; não cole dossiê. Termine com
   `outros_caminhos`, o único convite do fecho. Nunca diga quem respondeu um caso nem ofereça conexão
   com essa pessoa.
 - `search_lessons(pergunta, limite?, modo?)`: síncrona, só existe com a Memória da Rede. Lições e
