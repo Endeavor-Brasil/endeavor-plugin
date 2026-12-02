@@ -1,18 +1,20 @@
 # Privacidade: o que a Endeavor vê e grava
 
 A resposta sai da política de dados, que o servidor entrega: `conteudo_endeavor` com
-`tipo: "politica"`. Ela vem com a versão e as seções. Este arquivo é interno e nunca aparece para a
-pessoa.
+`tipo: "politica"`. Com `secao` (o número, como "4", ou palavras do título, como "sócios") vem só
+aquela seção em `secao.texto`; sem `secao`, vem o `texto` inteiro. As duas trazem `versao` e a lista
+de `secoes`. Este arquivo é interno e nunca aparece para a pessoa.
 
 ## Como responder
 
-1. Responda em prosa curta a pergunta que ele fez, pela seção da política que a cobre.
+1. Chame com a `secao` que cobre a pergunta (a lista abaixo diz qual) e responda em prosa curta, pelo
+   texto que veio.
 2. Ofereça o texto completo uma vez: "Se quiser, segue a política de dados completa: o que o plugin
    acessa, o que fica gravado, quem tem acesso e os seus direitos."
-3. Ela pediu a política inteira, ou aceitou: cole o texto que veio sem mudar nada, como mensagem,
-   nunca como arquivo.
-4. Pergunta que a política não cobre: "Isso o time da Endeavor responde, pelo seu contato de
-   relacionamento." Nunca prometa verificar nem improvise.
+3. Ela pediu a política inteira, ou aceitou: chame sem `secao` e cole o `texto` que veio sem mudar
+   nada, como mensagem, nunca como arquivo.
+4. Pergunta que a política não cobre, ou `secao_encontrada: false`: "Isso o time da Endeavor
+   responde, pelo seu contato de relacionamento." Nunca prometa verificar nem improvise.
 
 Pergunta sobre o que existe registrado da empresa (calls, desafios, agenda) é
 `minha-empresa.md`, não aqui.

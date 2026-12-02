@@ -44,8 +44,10 @@ Nunca reescreva o texto que veio antes de gravar.
 ## Nível e andamento (`acao: "repriorizar"`)
 
 Mande só o que ele mudou: `nivel` (`low`, `medium`, `high`) ou `status` (`backlog`, `ongoing`,
-`concluded`). Confirme com as palavras dele ("anotado que vocês já estão atacando esse").
-`concluir_priority:<id>` pede antes "Marcar "{título}" como concluído?".
+`concluded`). Confirme com as palavras dele ("anotado que vocês já estão atacando esse"). Se o
+andamento muda o que o desafio diz (o que trava, o que já tentaram), vá por "Mudar", com a fala dele.
+Clique de concluir (`acao: "concluir"` ou `concluir_priority:<id>`) pede antes "Marcar "{título}" como
+concluído?".
 
 ## Arquivar (`acao: "arquivar"`)
 
