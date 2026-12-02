@@ -22,7 +22,7 @@ Para achar a seção que responde (cada número é um título `## N.` do corpo).
 4. Quais dados o plugin grava, e onde (onde ficam os dados, gravação das sessões, banco do produto,
    inclusive a página e as conexões sugeridas de cada desafio, pedido de conexão com mentor,
    inclusive de onde vem o documento do mentor, o que o seu documento mostra do mentor, o formato
-   da conversa e o número de participantes no convite, o e-mail do convite com a assistente dele
+   da call e o número de participantes no convite, o e-mail do convite com a assistente dele
    em cópia, a cópia em PDF de cada documento de preparação no Google Drive e os bloqueios dos horários
    oferecidos na agenda do founder, telemetria, inclusive a da tela do menu)
 5. Como os dados são utilizados (página de cada desafio, Biblioteca, filtro de confidencialidade, o
@@ -101,15 +101,15 @@ founders buscam a rede. O que os outros veem de você está no fim desta seção
   de maturidade que a Endeavor atribui a ela. A biografia chega sem números de negócio e sem temas
   pessoais sensíveis, como saúde ou litígios.
   Quando liberados para exibição, também os temas em que
-  a pessoa já ajudou outros founders (veja o exemplo abaixo), o estilo e como se preparar para a conversa,
+  a pessoa já ajudou outros founders (veja o exemplo abaixo), o estilo e como se preparar para a call,
   tirados das mentorias registradas, e as experiências que ela viveu, revisadas antes de aparecer:
   só o que pode ser mostrado, sem números internos nem detalhes de quem ela mentorou.
   Na busca livre à rede, a pessoa que já está com a agenda de mentorias cheia aparece com essa marca,
-  para você saber antes de pedir a conversa. As datas e os nomes das mentorias dela não aparecem.
+  para você saber antes de pedir a call. As datas e os nomes das mentorias dela não aparecem.
   Quando a Endeavor deixa uma pessoa da rede fora das sugestões de conexão por um tempo, ela fica
   indisponível para conexões. A busca livre à rede mostra o perfil público dela como o de qualquer
   pessoa da rede, com o aviso de que está indisponível para conexões no momento. Ela não entra em
-  nenhuma sugestão e o plugin não pede a conversa com ela. O motivo e o prazo não são ditos.
+  nenhuma sugestão e o plugin não pede a call com ela. O motivo e o prazo não são ditos.
 - **Outras empresas**: empresas da rede Endeavor, inclusive as que já saíram do portfólio ou foram
   vendidas, a turma atual do Scale-Up (marcada como turma, para você poder buscar só nela) e empresas
   onde pessoas da rede trabalham ou trabalharam. De
@@ -154,7 +154,7 @@ contato da empresa. Se você também está na base de pessoas da rede, por exemp
 founders veem o mesmo perfil descrito acima para pessoas da rede. Se a Endeavor deixar você fora das
 sugestões de conexão por um tempo, quem buscar você na busca livre vê o seu perfil público, como o de
 qualquer pessoa da rede, com o aviso de que você está indisponível para conexões no momento; você não
-entra em sugestões e o plugin não pede conversa com você, e o motivo e o prazo não aparecem. Nada de
+entra em sugestões e o plugin não pede call com você, e o motivo e o prazo não aparecem. Nada de
 números, nada de histórico de conversas. Para sugerir conexões a outros founders, o plugin também
 usa, sem mostrar, os temas que a sua empresa já levou à rede e o que a Endeavor registra da trajetória dela. A sua empresa pode
 aparecer como uma empresa que já passou por um desafio parecido, sem o conteúdo das conversas.
@@ -189,9 +189,9 @@ escrever o motivo da sugestão, e o texto passa por um teste de vazamento antes 
   planejamento estratégico.
 - Estilo de conversa: "Começa pelo funil e pelos números do time comercial, depois compara com casos
   que viveu e fecha com um plano de 90 dias."
-- Como se preparar: "Leve o funil dos últimos seis meses e a estrutura atual do time; a conversa rende
+- Como se preparar: "Leve o funil dos últimos seis meses e a estrutura atual do time; a call rende
   mais quando parte dos dados."
-- O motivo da sugestão para o seu desafio, o que você sai da conversa sabendo e o que vale perguntar a
+- O motivo da sugestão para o seu desafio, o que você sai da call sabendo e o que vale perguntar a
   ela, escritos pela IA para ela, a partir da experiência que encaixa.
 - O que não aparece: telefone, e-mail, as decisões que ela viveu, as empresas que ela mentorou, notas ou
   avaliações das mentorias dela.
@@ -210,7 +210,7 @@ escrever o motivo da sugestão, e o texto passa por um teste de vazamento antes 
 - Na busca livre à rede, também os investidores dela e o LinkedIn da empresa. O nível de maturidade
   da empresa na régua da Endeavor não aparece: serve só para filtrar a busca.
 - Se alguém da rede ligado à empresa estiver indisponível para conexões no momento, essa pessoa
-  aparece como as outras, com esse aviso, e o plugin não oferece a conversa com ela.
+  aparece como as outras, com esse aviso, e o plugin não oferece a call com ela.
 - O que não aparece: faturamento, captação, prioridades, mentorias, decisões nem concorrentes da
   empresa.
 
@@ -373,8 +373,8 @@ montado a partir do que você contou na conversa, do que a Endeavor registra da 
 ela faz, modelo, porte, mercado, produtos, e se ela é Empreendedora Endeavor ou está no Scale-Up,
 com o ano em que foi selecionada) e de pesquisa pública na web, e você não o vê antes do envio. O
 seu documento traz a trajetória do mentor lida do cadastro da Endeavor (cargo, empresa e período de
-cada papel, nunca contato nem biografia), os temas da conversa e o que vale ter em mente para ela.
-Quando a conversa não é uma mentoria (é uma conversa de venda, parceria, investimento ou aquisição),
+cada papel, nunca contato nem biografia), os temas da call e o que vale ter em mente para ela.
+Quando a call não é uma mentoria (é uma call de venda, parceria, investimento ou aquisição),
 ou quando vai mais de uma pessoa da sua empresa, o convite e os dois documentos dizem esse formato e
 quantas pessoas vão pela empresa. Antes de autorizar, você vê para quem vai, o assunto, os horários
 e, quando não é o padrão, esse formato, e pode pedir para ver o texto do convite. O telefone serve
