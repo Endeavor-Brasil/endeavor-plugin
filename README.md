@@ -31,6 +31,8 @@ Depois de instalado, o Claude do founder passa a ter:
 endeavor-plugin/
 ├── .claude-plugin/
 │   └── marketplace.json          # manifesto do marketplace (lista o plugin endeavor)
+├── evals/
+│   └── casos.yaml                # testes da skill (critério de troca de versão); não vai ao founder
 └── endeavor/                      # o plugin
     ├── .claude-plugin/plugin.json # manifesto do plugin (nome, versão, autor)
     ├── .mcp.json                  # conector MCP → URL do servidor
@@ -48,17 +50,18 @@ produto; a skill responde a quem pedir e oferece registrar o desafio ou a conex�
 
 A cada versão nova do plugin, confira antes do PR:
 
-1. **Versão do plugin** (patch) nos quatro lugares: `endeavor/.claude-plugin/plugin.json`,
+1. **Versão do plugin** nos quatro lugares: `endeavor/.claude-plugin/plugin.json`,
    `.claude-plugin/marketplace.json` (dois campos) e a frase "Esta skill é a **X**" no fim do
    `endeavor/skills/endeavor/SKILL.md`. Procure a versão antiga com grep e confirme que não sobrou.
-2. **Versão da política de dados**, quando o texto que o founder lê mudar: a linha `Versão N · mês de
-   ano` do corpo de `references/data-policy.md` e a frase "O corpo está na Versão N" do mapa das
-   seções, as duas juntas. O `data-policy.md` guarda só o mapa e o corpo (é o que a skill
-   `data-policy-sync` do servidor lê, entre os marcadores BEGIN/END); o fluxo da conversa e os
-   guardrails ficam em `references/privacidade.md`, que também precisa concordar com o corpo novo.
+2. **Política de dados e rotinas** moram no servidor desde a 1.0.0: a skill as lê pela tool
+   `conteudo_endeavor` (`tipo: "politica"` e `tipo: "rotinas"`), e mudar uma delas não pede versão
+   nova do plugin. O que fica aqui é `references/privacidade.md` (como responder, com as seções da
+   política): se a numeração das seções mudar no servidor, ele muda junto.
 3. **Servidor**: depois do merge aqui, o `scaleup-ai` aponta o submódulo `endeavor-plugin` para o
-   commit novo, e o PR do servidor cita a versão da política.
-4. **Tabela `references/`** do `SKILL.md` lista todo arquivo da pasta `references/`, e nenhum que
+   commit novo.
+4. **Testes**: `evals/casos.yaml` é o critério para trocar de versão (segurança sem nenhuma falha,
+   cada jornada com nota igual ou maior que a da versão anterior, média acima de 4).
+5. **Tabela `references/`** do `SKILL.md` lista todo arquivo da pasta `references/`, e nenhum que
    não existe.
 
 ## Conector (`endeavor/.mcp.json`)
