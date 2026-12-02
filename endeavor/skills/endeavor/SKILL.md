@@ -121,8 +121,9 @@ Se a resposta não trouxer `para_o_founder`, use só o texto de reserva, sem inv
 
 O servidor resolve a empresa pelo login. Não pergunte nem confirme. Tool que ainda pede `empresa`
 recebe o nome da empresa que já apareceu (no menu, na conversa ou na memória do Claude), com a grafia
-que tiver: o servidor acerta pelo login. Se a tool disser que a pessoa tem mais de uma, pergunte qual uma
-vez. Se disser que não achou, ou se nenhum nome apareceu ainda, diga em uma linha e peça o nome uma
+que tiver: o servidor acerta pelo login. Se a tool disser que a pessoa tem mais de uma (nas tools de
+pedido de call, `erro: "qual_empresa"` com a lista em `empresas`), pergunte qual uma vez e chame de novo
+com ela. Se disser que não achou, ou se nenhum nome apareceu ainda, diga em uma linha e peça o nome uma
 vez.
 
 **O que a Endeavor já sabe dela.** Antes da primeira pergunta sobre um desafio (conectar, registrar,
