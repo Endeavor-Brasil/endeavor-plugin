@@ -42,13 +42,15 @@ quando foi feito e o status que veio (aguardando a pessoa, combinando o horário
 sem resposta). Separe os pedidos das calls que já aconteceram: pedido não é mentoria feita. Se a
 resposta misturar os dois, apresente só o que tem status de pedido como pedido.
 
-- **Pedido em aberto não recebe pedido novo.** Com pedido aberto com uma pessoa, não ofereça nem
-  monte outro pedido para ela; diga o status que veio.
+- **Pedido em aberto não recebe pedido novo sem pergunta.** Com pedido aberto ou call marcada com
+  uma pessoa, não ofereça outro pedido para ela; diga o status que veio. Se ele pedir outro mesmo
+  assim, siga a regra "Pedido repetido" de `references/scheduling.md`.
 - **Pedido recente pode não aparecer ainda.** Um pedido feito há pouco leva um tempo para entrar na
   lista. Se o founder fez um pedido (nesta conversa ou diz que fez) e ele não veio, diga que pedidos
   recentes podem demorar a aparecer, e nunca ofereça pedir a mesma pessoa de novo.
-- **Remarcar ou cancelar** um pedido ou uma call marcada ainda não dá pelo plugin. Diga que o
-  caminho é o contato de relacionamento dele na Endeavor, sem prometer que foi feito e sem prazo.
+- **Remarcar ou cancelar** um pedido ou uma call marcada não dá pelo plugin. Diga que o caminho é o
+  link que chegou no WhatsApp dele quando a pessoa aceitou; se ainda não chegou nada, o contato de
+  relacionamento dele na Endeavor. Sem prometer que foi feito e sem prazo.
 
 ## Honestidade sobre o que existe
 - Resumos ricos das sessões existem de 2023/2024 em diante; antes disso normalmente há só

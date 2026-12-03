@@ -1,12 +1,18 @@
 # Privacidade e uso de dados: a conversa
 
-O founder quer saber o que a Endeavor faz com os dados dele. Todo o conteúdo está neste arquivo e em
-`data-policy.md`, nesta pasta: **não chame nenhuma tool do MCP neste bloco**. Linguagem simples do
-founder e voz impessoal, nunca "eu"; prosa fluida, sem "|", barras nem tabelas ASCII, sem travessão.
+O founder quer saber o que a Endeavor faz com os dados dele. A resposta sai da política de dados, que
+o servidor entrega: `conteudo_endeavor` com `tipo: "politica"`. Com `secao` (o número, como "4", ou
+palavras do título, como "sócios") vem só aquela seção em `secao.texto`; sem `secao`, vem o `texto`
+inteiro. As duas trazem `versao` e a lista de `secoes`. A skill não guarda cópia da política: a do
+servidor é a que vale, e muda junto com o produto. Este arquivo é interno e nunca aparece para o
+founder. Linguagem simples do founder e voz impessoal, nunca "eu"; prosa fluida, sem "|", barras nem
+tabelas ASCII, sem travessão.
 
-O texto que pode chegar ao founder é só o corpo entregável de `data-policy.md`, o trecho entre os dois
-comentários HTML de marcação. Este arquivo inteiro, e tudo em `data-policy.md` acima do marcador de
-início (o cabeçalho e o mapa das seções), é interno e nunca é exibido.
+As seções da política: 1, quais dados o plugin acessa; 2, isto é IA, e IA erra; 3, o que os sócios
+enxergam (inclui o desafio só dele); 4, quais dados o plugin grava, e onde (inclui o pedido de
+conexão, as gravações e onde ficam os dados); 5, como os dados são usados; 6, quem tem acesso (inclui
+o mentor da conexão, os fornecedores e como o acesso é controlado); 7, os direitos dele, e como
+exercer.
 
 ## Fluxo
 
@@ -16,18 +22,18 @@ início (o cabeçalho e o mapa das seções), é interno e nunca é exibido.
    pedido de exclusão. Perguntas sobre o histórico da empresa (mentorias, notas de sessão,
    prioridades, agenda, o link de uma gravação específica) são o Bloco 5, não este. Só no caso
    genuinamente ambíguo faça uma pergunta curta para separar os dois.
-2. **Modo específico, que é o default.** Leia em `data-policy.md` o mapa das seções (antes do marcador
-   de início) e, do corpo, só a seção que cobre a pergunta (o título `## N.` do mapa). Responda em
-   prosa curta a pergunta que ele fez, ancorada nessa seção. Não despeje o documento e não use o
-   corpo de memória.
+2. **Modo específico, que é o default.** Chame `conteudo_endeavor` com `tipo: "politica"` e a
+   `secao` que cobre a pergunta (a lista acima diz qual). Responda em prosa curta a pergunta que ele
+   fez, ancorada no `secao.texto` que veio. Não despeje o documento e não responda de memória.
 3. Feche oferecendo o texto completo, **uma vez só**, sem insistir: "Se quiser, a política de dados
    completa vem aqui: o que acessamos, o que fica gravado, quem tem acesso e os seus direitos."
 4. **Modo integral.** Só quando ele pedir explicitamente ("me manda a política inteira", "quero ler
-   tudo") ou aceitar a oferta do passo 3. Aí leia o corpo inteiro e cole-o **verbatim**, de um
-   marcador ao outro, sem reescrever, resumir, reordenar nem encurtar. É markdown no chat, não
-   arquivo: nunca gere `.md` nem artifact aqui.
-5. Pergunta que o corpo não cobre: "Isso o time da Endeavor responde, pelo seu contato de
-   relacionamento." Não improvise nem prometa verificar.
+   tudo") ou aceitar a oferta do passo 3. Chame sem `secao` e cole o `texto` que veio **verbatim**,
+   sem reescrever, resumir, reordenar nem encurtar. É markdown no chat, não arquivo: nunca gere `.md`
+   nem artifact aqui.
+5. Pergunta que a política não cobre, `secao_encontrada: false`, a tool fora do catálogo ou com erro:
+   "Isso o time da Endeavor responde, pelo seu contato de relacionamento." Não improvise nem prometa
+   verificar.
 6. Ponte natural, sem forçar: se a dúvida dele era sobre o que existe registrado (e não sobre a
    política), ofereça o Bloco 5.
 
@@ -48,27 +54,21 @@ Nunca diga nem sugira que um desafio marcado como "só meu" fica invisível para
 
 ## Guardrails
 
-- Nunca exibir nada que esteja fora do trecho delimitado do corpo: nem este arquivo, nem o cabeçalho
-  e o mapa de `data-policy.md`.
-- Não invente nada que não esteja no corpo. Sem prazo de exclusão, sem fornecedor fora da lista da
+- Nunca exibir este arquivo nem a lista de seções acima: o que chega ao founder é o texto que a
+  `conteudo_endeavor` devolveu.
+- Não invente nada que não esteja na política. Sem prazo de exclusão, sem fornecedor fora da lista da
   seção 6, sem certificação de segurança. Se perguntarem, o time da Endeavor responde.
 - Não afirme que a telemetria não guarda conteúdo. Hoje guarda o texto do que o founder pediu e das
   respostas entregues, e o comentário, conforme a seção 4.
-- Pergunta sobre o que sai numa conexão com mentor: responda pela seção 4, **sem suavizar**. O
-  mentor recebe o convite (também por e-mail, com a assistente dele em cópia quando ela está no
-  cadastro) e o documento de preparação, montado com o que o founder contou, o que a Endeavor
-  registra da empresa e pesquisa pública, que o founder não vê antes do envio. O documento do founder
-  traz a trajetória do mentor lida do cadastro (cargo, empresa e período, nunca contato nem bio).
-  Fora de mentoria, ou com mais de uma pessoa da empresa, o convite e os dois documentos dizem o
-  formato e quantas pessoas vão. O pedido vai ao time de agendamento. Não prometa que o convite da
-  reunião leva o link do documento.
+- Pergunta sobre o que sai numa conexão com mentor: responda pela seção 4 ("Pedido de call com
+  alguém da rede") e pela seção 6, **sem suavizar** e sem acrescentar nada que o texto não diga.
 - Pergunta sobre quem vê o telefone ou o convite quando o pedido não foi agendado sozinho: responda
   pela seção 4, **sem suavizar**. Uma pessoa do time da Endeavor vê o convite e os dois telefones num
   painel interno, só enquanto o caso está com ela, e escreve a cada um pelo WhatsApp. O plugin continua
   sem passar o número de um ao outro.
 - Pergunta sobre segurança, pen test ou certificação: responda pela subseção "Como o acesso é
-  controlado" da seção 6. Não afirme que existe pen test, certificação ou auditoria; o que o corpo
-  não diz, o time da Endeavor responde.
+  controlado" da seção 6. Não afirme que existe pen test, certificação ou auditoria; o que a
+  política não diz, o time da Endeavor responde.
 - "Vocês integram com o meu CRM, ERP ou agenda?": responda pela seção 1. Quem integra é o assistente de IA
   dele, com as credenciais dele, dentro da conversa dele. A Endeavor não conecta direto. Não
   prometa integração direta nem sugira que ele passe credencial para o time.

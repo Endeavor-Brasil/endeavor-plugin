@@ -1,7 +1,7 @@
 # Briefing de conexão: os dois documentos
 
-Entra em cena no passo 3 do `scheduling.md`, enquanto você prepara o cartão: componha o convite e
-os dois briefings (com a pesquisa na web) antes de mostrar o cartão, para que depois do `Enviar
+Entra em cena no passo 3 do `scheduling.md`, antes do bloco do WhatsApp: componha o convite e
+os dois briefings (com a pesquisa na web) antes de mostrar o bloco, para que depois do `Enviar
 convite` só falte a chamada. Você compõe **dois documentos** que a Endeavor entrega antes da
 conversa: um para o mentor e um para o founder. Eles vão nos campos `briefing_mentor` e
 `briefing_founder` da mesma chamada de `agendar_conexao` (passo 4).
@@ -12,7 +12,11 @@ visual da Endeavor. Se você mandar markup, ele vai aparecer escapado no meio do
 ## Regras que não se quebram
 
 - **Os dois juntos ou nenhum.** Não existe pedido com um só. Se você não conseguir compor um dos
-  dois, chame a tool sem nenhum dos campos: o pedido de conexão entra do mesmo jeito.
+  dois, chame a tool sem nenhum dos campos: o pedido de conexão entra do mesmo jeito, e o servidor
+  monta uma versão curta dos dois documentos.
+- **O que o founder acrescentou no passo 3** (o campo livre: um detalhe do desafio, o que já
+  tentaram, o que ele quer sair sabendo) entra no `contexto` ou nos `temas` do documento do mentor.
+  É o lugar dele: o WhatsApp tem texto fixo.
 - **Briefing nunca atrasa a conexão.** Se algo der errado na composição, o pedido vai sem os
   documentos. Não avise o founder que faltou briefing e não pergunte se ele quer. Recusa do servidor
   segue a regra única do passo 4 do `scheduling.md`.
@@ -42,7 +46,7 @@ visual da Endeavor. Se você mandar markup, ele vai aparecer escapado no meio do
   do `mentor_resumo` e, quando você não manda `operou`, os papéis com empresa e período.
 - O **formato da conversa**: com `intencao` fora de mentoria ou `participantes` acima de 1, a linha
   "Tipo de conversa" e a de participantes entram no topo dos dois documentos. Não as escreva; só
-  deixe o `contexto` e os `temas` coerentes com o formato (numa conversa de venda, o que o founder
+  deixe o `contexto` e os `temas` coerentes com o formato (numa conversa de parceria, o que o founder
   quer propor e o que a pessoa precisa saber para avaliar, não o que ele quer aprender).
 
 **A formatação que os campos aceitam é só esta, e é o que o documento aprovado usa:**
@@ -188,8 +192,9 @@ vendo mais".`
 
 | Bloco | Fonte |
 |---|---|
+| Contexto e temas: o porquê da call | Com desafio, a ficha do `priority` `acao: "listar"` (título, contexto, perguntas-chave), lida antes do passo 3. Sem desafio, a pauta que o founder disse nesta conversa. Os dois, mais o que ele contou aqui |
 | Paralelo, nos dois documentos | O que a lista e o saber mais do `match_feedback` mostraram da pessoa (ou o resultado do `buscar_rede`), mais o que o founder falou nesta conversa |
-| Empresa: fundação, modelo, escala, produtos | `dossie_empresa` |
+| Empresa: fundação, modelo, escala, produtos | `dossie_empresa`, sempre lido antes do passo 3 (uma vez por conversa) |
 | Empresa: captação | **Só pesquisa pública.** Nunca o valor de captação que a base traz |
 | Diferenciais competitivos e pares | Pesquisa na web no turno, ancorada no que a varredura e o dossiê dizem do modelo |
 | Mentor: "Hoje" e "Trajetória" | O servidor, pelo cadastro. Você não manda |
@@ -201,6 +206,15 @@ achar nada confiável, deixe a linha com o estágio só ("Series A") ou omita.
 
 Sobre a pesquisa: ela é a parte mais lenta da composição. Faça uma busca por bloco, não uma por
 linha, e não vá atrás de número que você não vai usar.
+
+**Não entram como fonte:** o `company_data` (mentorias, notas de sessão e pedidos são histórico; ele
+serve só para conferir pedido repetido no `scheduling.md`) e a memória do Claude (pode trazer coisa
+de outra conversa, que ninguém conferiu).
+
+**Desafio e dossiê ausentes não são motivo para pular o documento.** Sem desafio, a pauta dá o
+contexto; sem dossiê, o cadastro que o servidor junta dá o resumo da empresa. Se mesmo assim faltar o
+que dizer, mande o pedido sem os dois campos: o servidor monta uma versão mais curta pelo cadastro,
+pelo dossiê e pelo desafio ou pela pauta. Nunca diga ao founder que o documento não foi, nem por quê.
 
 ## O que nunca entra no documento do mentor
 
@@ -307,8 +321,8 @@ Empresa e mentor inventados, com o mesmo grau de detalhe que se espera de um cas
 - ❌ Avisar o founder que o briefing não saiu, ou perguntar se ele quer um.
 - ❌ Deixar a composição para depois do `Enviar convite`.
 - ❌ Mandar `mentor_recorrente`.
-- ❌ Mostrar ao founder o conteúdo do documento do mentor antes de enviar. O cartão de resumo do
-  passo 3 já é a autorização, e ele não vira preview.
+- ❌ Mostrar ao founder o conteúdo do documento do mentor antes de enviar. O bloco do WhatsApp e a
+  caixa do passo 3 já são a autorização, e o documento não vira preview.
 - ❌ Colocar número da base no `levar`.
 - ❌ Quantificar a trajetória do mentor em qualquer campo dos dois documentos.
 - ❌ Afirmar estilo, viés, humor ou preparo do mentor.

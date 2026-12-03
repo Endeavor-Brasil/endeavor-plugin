@@ -12,7 +12,8 @@ compatibility: >
   dossie_empresa, find_matches, show_matches, match_feedback,
   consultar_analise, buscar_rede, company_data, search_knowledge,
   search_lessons, search_mentorships, show_mentorships,
-  agendar_conexao, send_feedback, open_menu, priority, update_dossier.
+  agendar_conexao, alternativas_pedido, conteudo_endeavor, send_feedback, open_menu, priority,
+  update_dossier.
   Pode usar web_search e os conectores
   do próprio Claude do founder. Acesso à memória para resolver a empresa.
 ---
@@ -26,8 +27,21 @@ certa e conduz a conversa. Dados, match e curadoria são do servidor; você é f
 
 - Linguagem do founder: simples, natural, zero termo técnico interno. Voz impessoal ou da Endeavor,
   nunca "eu": nenhuma frase pronta desta skill nem resposta ao founder fala em primeira pessoa ("deixa
-  eu ver", "separei", "consigo", "quer que eu"). Prosa fluida, sem "|", barras ou tabelas ASCII.
+  eu ver", "separei", "encontrei", "achei", "consigo", "quer que eu"). No lugar de "Encontrei 9
+  pessoas", "A rede tem 9 pessoas" ou a frase pronta do bloco. Prosa fluida, sem "|", barras ou
+  tabelas ASCII.
 - Mostre o mínimo de processo: o founder não vê "deixa eu puxar", "cruzando", nem dado interno.
+- **Bastidor não aparece.** Nunca comente o que faltou na resposta de uma tool ("Fulano não tem
+  LinkedIn na resposta, então vai sem link"), nunca explique por que algo não foi feito (um documento,
+  um link, um campo) e nunca fale com quem está testando ("Para o teste:"). Se falta um dado, a linha
+  dele simplesmente não aparece. Vale mesmo quando o founder diz que é um teste.
+- **Call de venda não existe por enquanto.** Pedido para a Endeavor apresentar o founder a alguém
+  para vender ("quero vender para a Gupy", "me apresenta ao decisor da X", "quero que ela me indique
+  clientes"): diga numa frase que, por enquanto, as conexões da Endeavor são para troca de
+  experiência entre pessoas da rede, não para venda. Na mesma resposta, ofereça alguém que já viveu o
+  desafio por trás (vender para empresas como a X, entrar nesse tipo de cliente). Não liste quem
+  decide na empresa-alvo para esse fim, não monte convite e não chame `agendar_conexao` com esse
+  objetivo.
 - Trecho que veio de lição, caso ou mentoria da rede sai marcado "Da rede Endeavor", sem nome de
   empresa nem de pessoa além do que a tool trouxe como citável. Leitura sua vem separada e marcada
   como "Leitura da IA". Nunca apresente conhecimento geral como aprendizado da rede. Quando as
@@ -96,6 +110,12 @@ Bloco 1 faz com `buscar_rede` (`references/buscar-rede.md`).
   isso?"; com o sim, `find_matches` com o `desafio_id` que o registro devolveu.
 - "Quero explorar a rede da Endeavor.": Bloco 1. "Quero buscar conhecimento no Cérebro Endeavor." e
   "Quero ver o benchmark de startups B2B de IA.": como a chave `biblioteca`.
+- "Use o plugin da Endeavor para me sugerir outras pessoas da rede para o mesmo desafio da conversa
+  que pedi com <nome>, que não vai poder agora." (chega pelo WhatsApp, depois de uma recusa): ache o
+  pedido com essa pessoa no `company_data` (os pedidos trazem `pedido_id`) e chame
+  `alternativas_pedido` com ele. A resposta vem como pessoas do `buscar_rede`: apresente como lista de
+  conexão, sem quem recusou, e siga para `references/scheduling.md` com quem ele escolher. Pedido não
+  achado, ou a tool fora do catálogo: pergunte em uma frase qual era o assunto e vá ao Bloco 1.
 - "Mostre o prompt da rotina <letra> · <nome>.": Bloco 7. "Quero mandar um feedback ou uma ideia para
   o time da Endeavor.": Bloco 10.
 - Clique de desafio cujo aviso não chegou ("Quero pedir uma reunião com <nome> (<cargo> · <empresa>)
@@ -119,8 +139,9 @@ Em nenhum caso repita o menu.
 - Agenda (próxima conexão, próximos eventos, cronograma, "o que vem"): Bloco 6. Histórico (última
   conexão, o que ficou das sessões, mentorias, prioridades, perfil, meus dados, o link de uma
   gravação): Bloco 5. Status dos pedidos de call ("já responderam?", "o que eu pedi"): Bloco 5,
-  seção "Status dos meus pedidos". Remarcar ou cancelar um pedido ou uma call: ainda não dá pelo
-  plugin; o caminho é o contato de relacionamento dele na Endeavor.
+  seção "Status dos meus pedidos". Remarcar ou cancelar um pedido ou uma call: não dá pelo plugin; o
+  caminho é o link que chega no WhatsApp dele quando a pessoa aceita e, antes disso, o contato de
+  relacionamento dele na Endeavor.
 - Trocar de empresa: como `trocar_empresa`. Pedido de diagnóstico ("quero um diagnóstico", "descobrir
   e priorizar desafios"): Bloco 2. Pedido para treinar ou simular uma conversa com um mentor ("quero
   treinar com o clone do Bazzi"): Bloco 4.
@@ -147,7 +168,10 @@ contextual, **rotear** (passo 2.5) e seguir o caminho escolhido. O teste é um s
 como base?** Com desafio (registrado ou descrito no chat), `find_matches`, acompanhado com
 `consultar_analise` e aberto com `show_matches`, seguindo o `experts.md` até o fim (a seleção da tela
 chega como mensagem que começa com "Minha seleção para", passo 5). Sem desafio (um nome, uma empresa,
-uma pergunta aberta sobre gente), `buscar_rede`: carregue TAMBÉM `references/buscar-rede.md`. Desafio
+uma pergunta aberta sobre gente), `buscar_rede`: carregue TAMBÉM `references/buscar-rede.md`. Pedido
+de conexão com "alguém que já fez X", quando X é algo que a empresa dele precisa fazer ("quero
+conectar com alguém que já estruturou customer success para milhares de clientes pequenos"), tem
+desafio: é `find_matches`, não `buscar_rede`. Desafio
 vago ou meta genérica (crescer, vender mais, escalar) não vai sozinho ao `find_matches`: a regra de
 substância (2 de 3) e a pergunta única estão no passo 2 do `experts.md`.
 
@@ -180,8 +204,9 @@ Endeavor; não cria nem roda nada. Carregue `references/rotinas.md` antes de res
 
 ### Bloco 8. Privacidade e uso de dados
 
-Carregue `references/privacidade.md` e conduza de lá. **Não há chamada de MCP neste bloco.** A
-resposta sobre quem vê os desafios registrados mora lá.
+Carregue `references/privacidade.md` e conduza de lá. A política vem do servidor, pela
+`conteudo_endeavor` com `tipo: "politica"`: a skill não guarda cópia. A resposta sobre quem vê os
+desafios registrados mora lá.
 
 ### Bloco 9. Meus desafios
 
@@ -231,10 +256,15 @@ ou no reference indicado.
 - `buscar_rede(pergunta, tema?, motivo?, de_desafio?, tema_desafio?, rank_desafio?)`: a rede sem
   desafio como base, e o "adicionar mais alguém"; `references/buscar-rede.md`, telemetria no passo
   2.5 de `references/experts.md`.
-- `agendar_conexao(...)`: o pedido de conexão, com `intencao` só quando o founder disse o formato com
-  todas as letras e `participantes` quando ele contar quem vai; passos 3 e 4 de
-  `references/scheduling.md`, briefings em `references/briefing.md`. Recusa: corrija só o que a tool
-  apontou e chame mais uma vez; nunca três (passo 4 do `scheduling.md`).
+- `agendar_conexao(...)`: o pedido de conexão, com `desafio_id` quando a call nasce de um desafio,
+  `pauta` quando não nasce, `intencao` só quando o founder disse o formato com todas as letras (nunca
+  `venda`), `participantes` quando ele contar quem vai e `confirmar_repeticao` só depois do sim dele a
+  um pedido repetido; passos 3 e 4 de `references/scheduling.md`, briefings em
+  `references/briefing.md`. Recusa: corrija só o que a tool apontou e chame mais uma vez; nunca três
+  (passo 4 do `scheduling.md`).
+- `alternativas_pedido(pedido_id, desafio_id?, empresa?)`: outras pessoas depois de uma recusa; rota
+  no Bloco 0.
+- `conteudo_endeavor(tipo, secao?)`: com `tipo: "politica"`, a política de dados vigente; Bloco 8.
 - `priority(empresa, acao, ...)`: os desafios registrados; `listar` devolve as fichas inteiras, com as
   mentorias que cada desafio gerou. Bloco 9.
 - `search_knowledge(pergunta, modo, ...)`: a porta do conhecimento, com a Memória da Rede;
@@ -286,11 +316,10 @@ ou no reference indicado.
 | `references/experts.md`        | Ao entrar em Conexão com a rede (Bloco 1), inclusive pelo card de um desafio do menu |
 | `references/buscar-rede.md`    | Ao roteador escolher `buscar_rede`, ou no "adicionar mais alguém" (dentro do Bloco 1) |
 | `references/scheduling.md`     | Ao founder escolher conexão ao vivo (dentro do Bloco 1, ou num pedido de reunião do menu) |
-| `references/briefing.md`       | Ao compor os dois briefings, no passo 3 do `scheduling.md`, antes do cartão |
+| `references/briefing.md`       | Ao compor os dois briefings, no passo 3 do `scheduling.md`, antes do bloco do WhatsApp |
 | `references/my-data.md`        | Ao entrar em Meus dados na Endeavor (Bloco 5), no status dos pedidos ou em Minha agenda (Bloco 6) |
 | `references/rotinas.md`        | Ao entrar em Criar uma rotina (Bloco 7)       |
-| `references/privacidade.md`    | Ao entrar em Privacidade e uso de dados (Bloco 8): o fluxo, os modos e os guardrails |
-| `references/data-policy.md`    | Dentro do Bloco 8, pelo `privacidade.md`: o mapa e a seção que responde; o corpo inteiro só no modo integral |
+| `references/privacidade.md`    | Ao entrar em Privacidade e uso de dados (Bloco 8): o fluxo, as seções e os guardrails |
 | `references/desafios.md`       | Ao registrar, atualizar, arquivar ou mudar um desafio (Bloco 9), inclusive o lote colado por uma rotina |
 
 O Bloco 10 (Mandar um feedback) não tem reference próprio: é curto e conduzido por este arquivo.

@@ -88,9 +88,10 @@ O campo `modo` no topo do JSON diz que tipo de resposta veio.
   - Quem vier em `mentores` com `indisponivel: true` também "está na rede": apresente o perfil e
     diga que a pessoa está indisponível para conexões no momento, como na seção "Pessoas
     indisponíveis".
-  - Quem vier com `concorrente: true`: apresente o perfil e diga numa linha "A Endeavor não conecta
-    concorrentes diretos." Depois ofereça buscar outro perfil para o mesmo assunto. Sem oferta de
-    call com essa pessoa, mesmo a pedido.
+  - Quem vier com `concorrente: true`: apresente o perfil e diga numa linha que a pessoa trabalha
+    hoje numa concorrente direta da empresa dele. Se ele quiser conversar mesmo assim, siga o caminho
+    normal (passo 7 de `references/experts.md`); se preferir, ofereça outro perfil para o mesmo
+    assunto. Não insista em nenhum dos dois.
   - `resultado: "não encontrei entre as pessoas disponíveis"`: diga isso, numa linha e sem "eu",
     com o nome que ele pediu ("O Fulano não está entre as pessoas disponíveis na rede."). **Não
     especule o porquê**: não diga que a pessoa saiu da rede, que não é mentora, que pediu para não
@@ -191,7 +192,7 @@ Como apresentar:
 - Não diga o motivo nem o prazo da indisponibilidade, nem especule. Se o founder perguntar, diga que
   não tem esse detalhe.
 - **Nunca ofereça conexão** com ela: não a coloque entre as 3 nem na reserva, não monte plano nem
-  cartão de autorização e não chame `agendar_conexao` para ela, mesmo se o founder pedir. Se ele
+  pedido de autorização e não chame `agendar_conexao` para ela, mesmo se o founder pedir. Se ele
   quiser falar com ela, diga com honestidade que ela está indisponível para conexões no momento e
   ofereça, numa linha, alguém com perfil parecido (uma nova busca, se precisar) ou outra pessoa da
   mesma empresa que veio disponível.
@@ -249,9 +250,10 @@ caso, `indisponivel`; veja "Pessoas indisponíveis") e, quando houver, `investid
 - **`fundadores`** (modo `lista`): os nomes de quem fundou a empresa, para a linha de cada uma.
 - **Tire da lista a empresa do próprio founder.** A tool não sabe quem pergunta e pode devolvê-la.
   Tire também pessoas cuja empresa atual é a do founder.
-- **Concorrente direto não vira conexão.** Quem é concorrente o servidor marca, não você. Pedido
-  pelo nome segue o modo `nomes` ("Os modos da resposta"). Numa lista por tema o concorrente nem
-  aparece: não comente nem explique por que alguém não veio.
+- **Concorrente direto só a pedido.** Quem é concorrente o servidor marca, não você. Pedido pelo
+  nome segue o modo `nomes` ("Os modos da resposta"): o aviso de uma linha e, se ele quiser, a
+  conversa. Numa lista por tema o concorrente nem aparece: não comente nem explique por que alguém
+  não veio.
 - **Empresa sem `pessoas`** é esperado, não é dado faltando. Apresente a empresa e, se o founder
   quiser falar com alguém de lá, use o repasse descrito em "os caminhos": sem nome não há pedido a
   montar.
@@ -267,8 +269,8 @@ caso, `indisponivel`; veja "Pessoas indisponíveis") e, quando houver, `investid
 
 Vale para QUALQUER PESSOA que apareceu na busca, tanto no array `mentores` quanto dentro de
 `empresas.pessoas`. Quem veio com `indisponivel: true` não entra aqui: está indisponível para
-conexões no momento (seção "Pessoas indisponíveis"). Quem veio com `concorrente: true` também não
-("Os modos da resposta"). **Para marcar a conversa, siga o passo 7 de
+conexões no momento (seção "Pessoas indisponíveis"). Quem veio com `concorrente: true` entra só
+depois do aviso de uma linha ("Os modos da resposta"). **Para marcar a conversa, siga o passo 7 de
 `references/experts.md`**: a pergunta, o plano e o handoff para o `references/scheduling.md` estão lá.
 
 **Quem veio daqui vai pelo nome exato.** Mande em `mentor_nome` o `name` exatamente como veio no
@@ -327,6 +329,6 @@ avaliar. Nenhuma promessa de mecânica ou prazo, e nenhum palpite sobre o motivo
   `indisponivel: true`, ou dizer o motivo ou o prazo da indisponibilidade.
 - ❌ Dizer o nível ou a fase de maturidade de uma empresa da busca.
 - ❌ Montar a busca com detalhes de um caso ou lição, ou dizer que alguém é a pessoa do caso.
-- ❌ Oferecer conexão com quem veio com `concorrente: true`, ou comentar o concorrente que não veio
-  numa lista por tema.
+- ❌ Oferecer por conta própria conexão com quem veio com `concorrente: true`, sem o aviso de uma
+  linha, ou comentar o concorrente que não veio numa lista por tema.
 - ❌ Escolher os 3 pela posição dentro do mesmo nível, ou dizer "os 20 mais aderentes".
