@@ -26,7 +26,7 @@ escolheu agora.
    Se estiver vaga, faça 1 pergunta para focar.
 2. **Se o recorte depende do perfil do founder** (pares, concorrentes, "empresas de benchmark para
    os meus desafios"), escreva esse perfil DENTRO da pergunta: a tool não recebe a empresa dele.
-   Use o que a conversa já estabeleceu (setor, modelo, ICP; resultado de `varredura_empresa`
+   Use o que a conversa já estabeleceu (setor, modelo, ICP; resultado de `dossie_empresa`
    ou a lista do `find_matches`, se houver). Ex.: "sou fintech B2B que vende para PME; quais
    empresas da rede se parecem comigo?".
 
@@ -41,7 +41,7 @@ escolheu agora.
    do menu) não precisa de busca nova. É **síncrona**: devolve **JSON** na
    mesma chamada (sem job_id, sem polling), com `mentores` e/ou `empresas` conforme o `alvo`, no
    máximo 20 de cada lado (no modo `lista`, todos). Os campos `modo`, `fora_de_escopo`,
-   `aderencia`, `motivo`, `recorte`, `nota` e `capped` estão explicados na seção "Como ler o
+   `aderencia`, `motivo`, `recorte`, `nota`, `capped` e `text_truncated` estão explicados na seção "Como ler o
    resultado", logo abaixo.
 4. **Raciocine sobre o JSON e entregue conforme a FORMA da resposta**, não conforme a fonte:
    - **Fora de escopo** (`fora_de_escopo: true`): não há lista. Siga a seção "Pedido fora de
@@ -170,6 +170,11 @@ No topo do JSON vêm mais três:
   cada lado). Diga que tem mais gente nesse recorte e ofereça afunilar, numa linha, por um critério
   que faça sentido para a pergunta (setor, cargo, empresa por onde passou, tipo de cliente). Não
   prometa mostrar todos.
+- **`text_truncated`**: verdadeiro quando bio, carreira ou vivências de alguém vieram encurtadas para
+  caber no limite de tamanho da resposta. Diga numa linha que veio só parte e ofereça afunilar, como no
+  `capped`. Ele não conta gente que ficou de fora: quando a `nota` disser que a resposta foi cortada
+  para caber no limite de tamanho, faltou gente mesmo com `text_truncated` e `capped` falsos. Vale a
+  `nota`: diga que veio só parte do recorte e ofereça afunilar.
 
 ## Pessoas indisponíveis
 
@@ -291,7 +296,7 @@ avaliar. Nenhuma promessa de mecânica ou prazo, e nenhum palpite sobre o motivo
 ## Guardrails
 - Não exibir a query nem dado interno; nunca `person_id` nem `company_id`.
 - Nunca escreva a pergunta da busca com números, setor específico ou decisão de um caso ou lição que
-  veio do conhecimento (`search_knowledge`, `search_lessons`, `search_mentorships`, `ask_gtm_insights`),
+  veio do conhecimento (`search_knowledge`, `search_lessons`, `search_mentorships`),
   e nunca diga que uma pessoa é a do caso, nem a pedido. Para achar gente sobre o tema, use o tema
   geral.
 - **SEMPRE mostre o LinkedIn** de cada perfil (link público). Ele **não** conta como "canal de

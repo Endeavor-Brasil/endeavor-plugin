@@ -189,7 +189,7 @@ vendo mais".`
 | Bloco | Fonte |
 |---|---|
 | Paralelo, nos dois documentos | O que a lista e o saber mais do `match_feedback` mostraram da pessoa (ou o resultado do `buscar_rede`), mais o que o founder falou nesta conversa |
-| Empresa: fundação, modelo, escala, produtos | `varredura_empresa` e `dossie_empresa` |
+| Empresa: fundação, modelo, escala, produtos | `dossie_empresa` |
 | Empresa: captação | **Só pesquisa pública.** Nunca o valor de captação que a base traz |
 | Diferenciais competitivos e pares | Pesquisa na web no turno, ancorada no que a varredura e o dossiê dizem do modelo |
 | Mentor: "Hoje" e "Trajetória" | O servidor, pelo cadastro. Você não manda |
@@ -225,8 +225,8 @@ Esta lista **não tem rede de segurança do lado do servidor**. Se passar aqui, 
   trecho de transcrição. Está no dossiê porque é memória da Endeavor, não porque é dizível a
   terceiros.
 - ❌ **E-mail ou telefone de qualquer pessoa**, mesmo que venha num retrato da empresa.
-- ❌ **Tabela, JSON ou trecho colado de saída de tool.** Você reescreve em prosa. A saída da
-  `varredura_empresa` e do `dossie_empresa` é memória de trabalho sua.
+- ❌ **Tabela, JSON ou trecho colado de saída de tool.** Você reescreve em prosa. A saída do
+  `dossie_empresa` é memória de trabalho sua.
 
 ## O que nunca entra no documento do founder
 

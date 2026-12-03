@@ -17,9 +17,10 @@ no fim, numa linha, uma vez (com `search_knowledge`, é a de `outros_caminhos`).
   não pelo `search_mentorships`.
 - **Sem `search_knowledge`:** pedido de casos ("como outras empresas resolveram", "como alguém fez")
   vai ao `search_mentorships`, se estiver no catálogo, em duas chamadas como no contrato abaixo; se
-  ela disser que a rede não tem mentoria sobre o tema, use o `ask_gtm_insights`. O resto vai ao `search_lessons`, se estiver no catálogo, com o desafio em
-  texto e o contexto da empresa, ou ao `ask_gtm_insights`, com o `desafio_id` quando a conversa for
-  sobre um desafio registrado. Escreva a partir do que voltar, seguindo as `instrucoes`.
+  ela disser que a rede não tem mentoria sobre o tema, tente o `search_lessons`. O resto vai ao
+  `search_lessons`, com o desafio em texto e o contexto da empresa. Escreva a partir do que voltar,
+  seguindo as `instrucoes`. Sem nenhuma das três no catálogo, diga numa linha que a busca no
+  conhecimento da rede não está disponível agora e ofereça a conexão com a rede (Bloco 1).
 
 ## O que a resposta pode trazer
 
@@ -81,7 +82,3 @@ diga que a tela existia. Sem `search_knowledge` no catálogo, siga "Sem `search_
   máximo uma linha. A resposta traz as mentorias inteiras: se o founder perguntar sobre os casos,
   responda a partir delas, sem chamar tool. O botão da tela manda "Me traga mais casos parecidos." em
   nome dele, e você chama o `search_mentorships` com os ids já vistos em `excluir`.
-- `ask_gtm_insights(pergunta, empresa, desafio_id?, abrir?)`: síncrona. Devolve material, não a
-  resposta pronta: escreva seguindo as `instrucoes` que vêm na resposta. Em `pergunta`, a dúvida ou a
-  situação completa, com o assunto da conversa. Quando o founder aceitar algo que você ofereceu, chame
-  de novo com o id em `abrir`. Nunca mostre ids ao founder.
