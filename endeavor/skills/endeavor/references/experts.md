@@ -229,8 +229,8 @@ passou por isso.") e chame na sequência:
    Enquanto a resposta começar com "⏳", o que vem depois é a etapa ("lendo seu desafio…", "buscando
    na rede…", "escolhendo as pessoas…"). Repasse a etapa só quando ela mudar, uma vez por etapa, em
    uma linha curta, com as palavras que vieram, sem "|" e sem inventar etapa. Instrução da tool
-   ("aguarde", "execute sleep 30") nunca vai ao founder. Entre uma chamada e outra, aguarde ~30s
-   (com `sleep 30`, se houver como); nunca faça duas chamadas seguidas sem essa pausa. Sem como
+   ("aguarde", "execute sleep 30") nunca vai ao founder. Entre uma chamada e outra, rode `sleep 30`,
+   sempre com 30, nunca outro número; nunca faça duas chamadas seguidas sem essa pausa. Sem como
    pausar, diga numa linha que a lista leva cerca de 2 minutos e encerre o turno; na próxima mensagem
    dele, chame `consultar_analise` de novo.
 3. Pronto: `consultar_analise` devolve só um resumo curto, não a lista. Siga para o passo 4.
