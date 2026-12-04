@@ -192,13 +192,15 @@ Bloco 1 faz com `buscar_rede` (`references/buscar-rede.md`).
   na pergunta. Título que não bate com nenhum desafio, ou com mais de um: pergunte qual.
 
 **Sem chave** (ele escreveu com as próprias palavras, ou respondeu um número). Os números 1 a 7 são os
-do cardápio estático (caso B de `references/menu-ui.md`); se o cardápio veio do texto do `open_menu`,
-vale o número daquele texto, que no menu novo continua depois dos desafios. Chave que você não
-reconhecer: entenda o objetivo pela frase. Em nenhum caso repita o menu.
+do cardápio estático (caso B de `references/menu-ui.md`) e os do texto do `open_menu` v6, que usa os
+mesmos números; se o texto veio do menu anterior (com o bloco **Explore**), vale o número daquele
+texto, que continua depois dos desafios. Chave que você não reconhecer: entenda o objetivo pela
+frase. Em nenhum caso repita o menu.
 
 - Cardápio estático: **1. Quem já passou pelo seu desafio**: Bloco 1, pelo desafio dele. **2.
   Registrar um desafio**: Bloco 9.1. **3. Top 5 da rede por função**: como `rede_funcao`. **4.
-  Conexões interessantes**: como `rede_estagio`, `rede_setor`, `rede_vc` ou `rede_perfil`. **5.
+  Conexões interessantes**: como `rede_estagio`, `rede_varios_desafios`, `rede_setor`, `rede_vc` ou
+  `rede_perfil`. **5.
   Segunda opinião**: como `segunda_opiniao`. **6. Explorar um tema**: como `explorar_tema`. **7.
   Agenda Endeavor**: Bloco 6. Número 3 ou 4 sem a opção: pergunte qual numa linha, só com as opções
   daquele item. No 2, no 5 e no 6, a pergunta do atalho com lacuna.
@@ -410,6 +412,6 @@ O Bloco 10 (Mandar um feedback) não tem reference próprio: é curto e conduzid
 
 ## Versão desta skill
 
-Esta skill é a **0.9.21**. Se alguém perguntar qual versão você carregou, responda com esse número e
+Esta skill é a **0.9.22**. Se alguém perguntar qual versão você carregou, responda com esse número e
 nada mais. Serve para conferir, num teste, se a versão nova entrou de verdade ou se o client serviu
 uma cópia em cache.
