@@ -22,6 +22,21 @@ no fim, numa linha, uma vez (com `search_knowledge`, é a de `outros_caminhos`).
   seguindo as `instrucoes`. Sem nenhuma das três no catálogo, diga numa linha que a busca no
   conhecimento da rede não está disponível agora e ofereça a conexão com a rede (Bloco 1).
 
+## A forma da resposta
+
+Origem por bloco, não por frase. Primeiro o bloco **O que a rede viveu**, só com o que veio da tool,
+sem rótulo por parágrafo. Depois, se houver, um bloco curto **Para a <empresa>** com a leitura da IA
+sobre o caso dele; complemento de web vai nele, aberto por "Na web:". Conhecimento geral nunca entra
+no primeiro bloco. Vale no lugar das marcas "Da rede Endeavor:" e "Leitura do LLM:" que as
+`instrucoes` pedirem; o resto das `instrucoes` continua valendo.
+
+- No `criticar`, o parecer (o que a rede confirma, o que contesta e o que falta testar) é o primeiro
+  bloco, e a conclusão vira o **Para a <empresa>**.
+- Com "Não complete o que a rede não trouxer" na frase do founder, o segundo bloco só aplica à
+  empresa dele o que a rede trouxe, sem conhecimento geral.
+- O fecho pedido nas frases do menu ("No fim, numa linha, me deixe escolher como seguir...") é a
+  linha de `outros_caminhos`.
+
 ## O que a resposta pode trazer
 
 Vale para o `search_knowledge` e, onde vier, para o `search_lessons` e o `search_mentorships`. As
@@ -43,11 +58,15 @@ Vale para o `search_knowledge` e, onde vier, para o `search_lessons` e o `search
 
 A biblioteca saiu do plugin. Clique de menu antigo na biblioteca, no Cérebro Endeavor, no benchmark
 ou nos insights de um desafio (as chaves `biblioteca`, `insights_priority:<id>`,
-`perguntar_inteligencia`, `aprofundar_priority:<id>`, `aprofundar_topico:<ids>` e
-`aprofundar_conteudo:<id>`, ou as frases desses botões) vira pergunta ao conhecimento:
+`perguntar_inteligencia`, `aprofundar_topico:<ids>` e `aprofundar_conteudo:<id>`, ou as frases
+desses botões) vira pergunta ao conhecimento:
 `search_knowledge` no modo `aprender`, com a frase do founder e, quando o clique veio de um desafio,
 o título do desafio na pergunta (ache o título com `priority` `acao: "listar"` se só veio o id). Não
 diga que a tela existia. Sem `search_knowledge` no catálogo, siga "Sem `search_knowledge`" acima.
+
+No menu novo, "Explorar um tema" manda `aprofundar_priority:<id>` (o título do desafio vem na frase)
+ou `explorar_tema` (pergunte o tema numa linha), e os dois vão no modo `aprender`. "Segunda opinião
+sobre" manda `segunda_opiniao:<tipo>`, que vai no `criticar`. Nos três, `origem_modo: "pedido"`.
 
 ## O que cada tool pede (além da description)
 

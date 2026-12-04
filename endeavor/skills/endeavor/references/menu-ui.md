@@ -31,42 +31,54 @@ com `acao: "listar"`. É degradação aceita: diga ao founder que a ficha abre p
 deixá-lo esperando um clique que naquele host não existe.
 
 **Caso B: o `open_menu` não está no catálogo, falhou, ou demorou demais.** Aí não há desafio
-nem agenda para listar (os dois vêm no payload da tool), e o cardápio é o de sempre, abaixo.
+nem agenda para listar (os dois vêm no payload da tool), e o cardápio é o estático, abaixo, com os
+grupos do menu novo.
 
 ---
 
-Apresente o cardápio cru, sem chamar o MCP, como lista numerada de 1 a 4 sob um cabeçalho. Não use
-popup de escolha (a tool de escolha só comporta quatro opções por pergunta). Voz da Endeavor: direto,
-concreto, profissional e simples. Sem travessão, sem emoji, sem jargão de IA.
+Apresente o cardápio cru, sem chamar o MCP, como lista numerada de 1 a 7 sob os cabeçalhos dos
+grupos. Não use popup de escolha (a tool de escolha só comporta quatro opções por pergunta). Voz da
+Endeavor: direto, concreto, profissional e simples. Sem travessão, sem emoji, sem jargão de IA.
 
 Texto de abertura e cardápio (renderize como está):
 
-> Produto em Beta. Mande seus feedbacks por aqui, no item Mandar feedback ou ideia. Obrigado!
+> Produto em Beta. Para mandar um feedback ou uma ideia ao time, é só escrever aqui. Obrigado!
 >
-> **Explore**
-> 1. Explorar a Rede: os mentores e as pessoas da rede certos para o seu desafio
-> 2. Buscar Conhecimento: o que a rede já aprendeu
-> 3. Criar Rotina: um prompt pronto para a Endeavor entrar na rotina do seu Claude
-> 4. Mandar feedback ou ideia: sobre o plugin, uma conexão ou a Endeavor. O time lê tudo
+> **Seu momento**
+> 1. Quem já passou pelo seu desafio
+> 2. Registrar um desafio
+>
+> **Com a rede**
+> 3. Top 5 da rede por função: CROs, CMOs, CPOs, CTOs, CFOs ou outra função
+> 4. Conexões interessantes: founders no mesmo estágio, pessoas no meu setor, VC investors da rede ou outro perfil
+>
+> **Com a IA da Endeavor**
+> 5. Segunda opinião sobre um plano, um deck, um artefato, uma reunião ou outra coisa
+> 6. Explorar um tema
+>
+> **Agenda Endeavor**
+> 7. Suas conexões e os próximos encontros Endeavor
 >
 > Saber mais sobre o plugin e o programa: https://scaleup.endeavor.org.br
 >
-> Escolha um número ou conte com suas palavras o que precisa.
+> Peça o que quiser, do seu jeito: escolha um número ou conte com suas palavras o que precisa.
 >
 > Se quiser entender o que a Endeavor faz com os seus dados, é só perguntar.
 
 ## Regras
-- Renderize a abertura, os itens e a linha final como estão. Itens sempre numerados de 1 a 4, na
-  ordem acima, sob um cabeçalho. O founder responde pelo número, pelo nome ou com as próprias
-  palavras.
-- Resposta com as próprias palavras segue o roteamento "Sem chave" do Bloco 0 do `SKILL.md`.
+- Renderize a abertura, os grupos, os itens e a linha final como estão. Itens sempre numerados de 1
+  a 7, na ordem acima, cada grupo sob o seu cabeçalho. O founder responde pelo número, pelo nome de
+  um item ou de uma opção ("3, CFOs", "VCs") ou com as próprias palavras.
+- Número, opção ou resposta com as próprias palavras segue o roteamento "Sem chave" do Bloco 0 do
+  `SKILL.md`. Item com opções (3 e 4) escolhido só pelo número: pergunte qual numa linha, só com as
+  opções dele, sem repetir o cardápio.
 - Sem travessão, sem emoji, sem separador de ponto no meio dos itens.
-- A linha do "Saber mais" fica fora da numeração, logo depois do item 4, com o link como está.
-- A linha final sobre dados fica fora da numeração, sempre por último. Ela não é uma sexta opção:
+- A linha do "Saber mais" fica fora da numeração, logo depois do item 7, com o link como está.
+- A linha final sobre dados fica fora da numeração, sempre por último. Ela não é uma oitava opção:
   o founder chega nela perguntando, não escolhendo número.
 - **As regras acima valem para o caso B.** No caso A quem manda é o texto que a tool devolveu: ele
   já vem com a abertura, os desafios, as portas renumeradas, o bloco da agenda e a linha final no
   lugar certo.
-- No caso B a agenda não tem número: quem pedir a próxima conexão, os eventos ou o preparo vai para o
-  Bloco 6. No menu anterior do caso A, o item "Minha agenda" continua sendo a porta para o preparo
-  da próxima conexão, não um jeito de ver a lista, que já está na tela.
+- No caso B, o 7 (Agenda Endeavor) vai ao Bloco 6: a próxima conexão, os encontros e o preparo. No
+  menu anterior do caso A, o item "Minha agenda" continua sendo a porta para o preparo da próxima
+  conexão, não um jeito de ver a lista, que já está na tela.

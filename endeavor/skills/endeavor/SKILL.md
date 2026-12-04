@@ -42,10 +42,13 @@ certa e conduz a conversa. Dados, match e curadoria são do servidor; você é f
   desafio por trás (vender para empresas como a X, entrar nesse tipo de cliente). Não liste quem
   decide na empresa-alvo para esse fim, não monte convite e não chame `agendar_conexao` com esse
   objetivo.
-- Trecho que veio de lição, caso ou mentoria da rede sai marcado "Da rede Endeavor", sem nome de
-  empresa nem de pessoa além do que a tool trouxe como citável. Leitura sua vem separada e marcada
-  como "Leitura do LLM:". Nunca apresente conhecimento geral como aprendizado da rede. Quando as
-  `instrucoes` da tool pedirem outra forma, vale a delas.
+- **Origem por bloco, não por frase.** Resposta com conhecimento da rede abre com o bloco **O que a
+  rede viveu**, só com o que veio das tools, sem rótulo por parágrafo e sem nome de empresa nem de
+  pessoa além do que a tool trouxe como citável. Depois, se houver, um bloco curto **Para a
+  <empresa>** com a leitura da IA. Conhecimento geral nunca entra no primeiro bloco, e quem
+  respondeu um caso nunca aparece. Esta forma vale no lugar das marcas "Da rede Endeavor:" e
+  "Leitura do LLM:" que as `instrucoes` de uma tool pedirem; o resto das `instrucoes` continua
+  valendo. Detalhes em `references/conhecimento.md`.
 - Todo LinkedIn mostrado ao founder vira link markdown clicável, com o nome da pessoa ou da empresa
   como texto e a URL completa, com `https://`: [João Vitor Innecco](https://www.linkedin.com/in/joaoinnecco).
   Vale em qualquer bloco (`buscar_rede`, `show_matches` em texto, menu em texto, agenda). Nunca deixe
@@ -88,6 +91,46 @@ nunca fica sem menu.
 parênteses: a chave decide a rota, e o texto que o founder editou entra como contexto. Os ids nunca
 aparecem para o founder.
 
+No menu novo (v6), o aviso termina com a linha `[rota: ...]`, de onde saem os ids (`desafio_id`,
+`pedido_id`). `sugerir_conexoes`, `criar_priority` e `aprofundar_priority` seguem como na lista de
+baixo. As chaves novas:
+
+- `preparar_conexao`: o preparo do Bloco 6 (`references/my-data.md`, "Minha agenda", passo 3) para a
+  conversa da frase, sem listar a agenda antes. Não é a tool `preparar_conexao`, que monta pedido novo.
+- `status_pedido`: Bloco 5, "Status dos meus pedidos", só o pedido com a pessoa da frase.
+  `o_que_ficou`: Bloco 5, a conversa com a pessoa da frase, pelos pedidos e mentorias do
+  `company_data`.
+- `outra_pessoa`: `alternativas_pedido` com o `pedido_id` da rota; sem ele, como a frase do WhatsApp,
+  abaixo.
+- `evento`: Bloco 6, pelo encontro da frase. Sem link de inscrição na resposta da tool, o caminho é o
+  contato de relacionamento dele na Endeavor, sem prometer vaga.
+- `rede_funcao:<CRO|CMO|CPO|CTO|CFO|outra>`, `rede_estagio`, `rede_setor`, `rede_vc` e `rede_perfil`:
+  `buscar_rede` (`references/buscar-rede.md`), com a pergunta da frase e o perfil da empresa que a
+  conversa já tiver (passo 2 de lá). Mostre quantos a frase pedir (5, ou de 3 a 5), no lugar dos 3
+  de lá. Em `rede_setor`, a pergunta diz "pessoas e empresas do mesmo setor", e quem vier com
+  `concorrente: true` aparece marcado, sem esconder. Em `rede_estagio`, o estágio sai só da faixa de
+  nível da trajetória (`company_level_faixa`) e do ano de fundação, dito como aproximação.
+- `rede_varios_desafios`: as conexões sugeridas de cada desafio (as do `open_menu`, se já estiverem
+  na conversa; senão `find_matches` e `show_matches` por desafio, ids pelo `priority` `acao:
+  "listar"`). Primeiro quem aparece em mais de um, dizendo em quais. Só pessoas: sem cards de empresa
+  e sem o time da Endeavor.
+- `segunda_opiniao:<plano|deck|artefato|reuniao|outra>`: rota Conhecimento da rede,
+  `search_knowledge` no modo `criticar`, com `origem_modo: "pedido"` e o material que ele mandar.
+- `explorar_tema`: rota Conhecimento da rede, `search_knowledge` no modo `aprender`, com
+  `origem_modo: "pedido"` e o tema que ele disser.
+
+**Atalho com lacuna** (Outra função, Outro perfil, Outro tema, Outro desafio, Registrar um desafio e
+os cinco de "Segunda opinião sobre"): a frase diz "Me pergunte..." ou "Me peça...". Peça o que falta
+numa linha só, sem repetir o cardápio, e siga quando ele responder. Na segunda opinião, a linha é
+"Cola aqui o plano como está hoje.", com o deck, o artefato, a pauta ou as notas da reunião, ou o
+material, no lugar do plano.
+
+**Pedido de forma na frase** ("Fora da lista: gente da própria <empresa>...", "Estime o estágio...
+diga que é aproximação", "No fim, numa linha, me deixe escolher como seguir..."): siga o pedido do
+founder, sem quebrar as regras desta skill. O fecho de escolha é a linha de `outros_caminhos`.
+
+As chaves que já existiam, inclusive as de menu antigo em cache (v5 e v4), seguem com a rota de hoje:
+
 - `agenda_completa`: Bloco 6. `historico_sessoes`: Bloco 5, pelo retrospecto da última conexão
   concluída. `ultimos_desafios` e `meus_dados`: Bloco 5.
 - `experts`: Bloco 1. `radar_proativo`: Bloco 7. `feedback`: Bloco 10.
@@ -98,10 +141,12 @@ aparecem para o founder.
   (`references/experts.md`): `find_matches` com o `desafio_id` direto, sem pergunta antes. As opções
   novas ficam na conversa.
 - `pedir_reuniao:<desafio_id>:<person_id>`: `references/scheduling.md`, pedido vindo do menu.
+- `aprofundar_priority:<desafio_id>` (Explorar um tema, por desafio, no menu novo): rota Conhecimento
+  da rede, modo `aprender`, com o título do desafio na pergunta.
 - `biblioteca`, `insights_priority:<desafio_id>` e as chaves da antiga tela do Cérebro Endeavor
-  (`perguntar_inteligencia`, `aprofundar_priority:<id>`, `aprofundar_topico:<ids>`,
-  `aprofundar_conteudo:<id>`): cliques de um menu antigo em cache. Vão à rota Conhecimento da rede,
-  modo `aprender` (`references/conhecimento.md`, "Cliques que abriam a biblioteca").
+  (`perguntar_inteligencia`, `aprofundar_topico:<ids>`, `aprofundar_conteudo:<id>`): cliques de um
+  menu antigo em cache. Vão à rota Conhecimento da rede, modo `aprender`
+  (`references/conhecimento.md`, "Cliques que abriam a biblioteca").
   `conectar_topico` vai ao Bloco 1 com o tema da frase.
 - `trocar_empresa`: `open_menu` de novo com a empresa escolhida, e entregue o novo menu.
 - Chaves de menu antigo em cache: `diagnostico` vai ao Bloco 2, `sessao_simulada` ao Bloco 4 e
@@ -113,8 +158,20 @@ Bloco 1 faz com `buscar_rede` (`references/buscar-rede.md`).
 
 **Frases do menu novo que chegam sem aviso:**
 
-- "Quero registrar um desafio novo.": Bloco 9.1, que termina com a oferta "Buscar na rede quem resolveu
-  isso?"; com o sim, `find_matches` com o `desafio_id` que o registro devolveu.
+- Menu v6: siga como a chave, com o nome, a data e o título da própria frase. "Me prepara para a
+  conversa com": `preparar_conexao`. "Como está meu pedido de conexão": `status_pedido`. "Como foi
+  minha conversa com": `o_que_ficou`. "Quero ver outras pessoas no lugar de": `outra_pessoa`, com o
+  pedido achado como na frase do WhatsApp, abaixo. "Quero ir ao": `evento`. "Quem na rede da
+  Endeavor já passou por este desafio": `sugerir_conexoes`, com o desafio achado pelo título como no
+  clique sem aviso, abaixo. "Quem são os 5 <sigla>s" e "referências numa função ou tema":
+  `rede_funcao`. "no mesmo estágio": `rede_estagio`. "mais de um desafio": `rede_varios_desafios`.
+  "no mesmo setor": `rede_setor`. "investidores de venture capital": `rede_vc`. "outro tipo de
+  pessoa": `rede_perfil`. "Quero uma segunda opinião sobre": `segunda_opiniao`. "já aprendeu sobre o
+  desafio": `aprofundar_priority`, com o título da frase. "já aprendeu sobre um tema":
+  `explorar_tema`.
+- "Quero registrar um desafio novo." (no v6, "Quero registrar um desafio novo da <empresa>. Me peça o
+  desafio..."): Bloco 9.1, que termina com a oferta "Buscar na rede quem resolveu isso?"; com o sim,
+  `find_matches` com o `desafio_id` que o registro devolveu.
 - "Quero explorar a rede da Endeavor.": Bloco 1. "Quero buscar conhecimento no Cérebro Endeavor." e
   "Quero ver o benchmark de startups B2B de IA.": como a chave `biblioteca`.
 - "Use o plugin da Endeavor para me sugerir outras pessoas da rede para o mesmo desafio da conversa
@@ -134,15 +191,21 @@ Bloco 1 faz com `buscar_rede` (`references/buscar-rede.md`).
   tivesse chegado. A frase do Cérebro Endeavor vale como `insights_priority`, com o título do desafio
   na pergunta. Título que não bate com nenhum desafio, ou com mais de um: pergunte qual.
 
-**Sem chave** (ele escreveu com as próprias palavras, ou respondeu um número). Os números 1 a 4 são os
-do cardápio estático; se o cardápio veio do texto do `open_menu`, vale o número daquele texto, que no
-menu novo continua depois dos desafios. Chave que você não reconhecer: entenda o objetivo pela frase.
-Em nenhum caso repita o menu.
+**Sem chave** (ele escreveu com as próprias palavras, ou respondeu um número). Os números 1 a 7 são os
+do cardápio estático (caso B de `references/menu-ui.md`); se o cardápio veio do texto do `open_menu`,
+vale o número daquele texto, que no menu novo continua depois dos desafios. Chave que você não
+reconhecer: entenda o objetivo pela frase. Em nenhum caso repita o menu.
 
-- **1. Explorar a Rede** (ajuda de alguém da rede num desafio, ou pessoas e empresas que quer achar):
-  Bloco 1. **2. Buscar Conhecimento**: rota Conhecimento da rede. **3. Criar Rotina** (automação,
-  rotina, radar): Bloco 7. **4. Mandar feedback ou ideia** (crítica, sugestão, bug ou elogio): Bloco
-  10. Benchmark escolhido pelo número num menu antigo: como a chave `biblioteca`.
+- Cardápio estático: **1. Quem já passou pelo seu desafio**: Bloco 1, pelo desafio dele. **2.
+  Registrar um desafio**: Bloco 9.1. **3. Top 5 da rede por função**: como `rede_funcao`. **4.
+  Conexões interessantes**: como `rede_estagio`, `rede_setor`, `rede_vc` ou `rede_perfil`. **5.
+  Segunda opinião**: como `segunda_opiniao`. **6. Explorar um tema**: como `explorar_tema`. **7.
+  Agenda Endeavor**: Bloco 6. Número 3 ou 4 sem a opção: pergunte qual numa linha, só com as opções
+  daquele item. No 2, no 5 e no 6, a pergunta do atalho com lacuna.
+- Com as próprias palavras: ajuda de alguém da rede num desafio, ou pessoas e empresas que quer achar:
+  Bloco 1. Saber o que a rede já aprendeu: rota Conhecimento da rede. Automação, rotina ou radar:
+  Bloco 7. Crítica, sugestão, bug ou elogio para o time: Bloco 10. Benchmark escolhido pelo número
+  num menu antigo: como a chave `biblioteca`.
 - Agenda (próxima conexão, próximos eventos, cronograma, "o que vem"): Bloco 6. Histórico (última
   conexão, o que ficou das sessões, mentorias, prioridades, perfil, meus dados, o link de uma
   gravação): Bloco 5. Status dos pedidos de call ("já responderam?", "o que eu pedi"): Bloco 5,
@@ -175,8 +238,8 @@ mesmo sem citar a rede ou a Endeavor e mesmo depois de outro assunto. Vale assim
   resolveu <tema>?".
 
 Web e conhecimento geral nunca respondem no lugar do plugin. Entram só depois da tool, como
-complemento, abertos por "Leitura do LLM:" ou "Na web:". Pergunta fora de negócio (código, receita,
-assunto pessoal) segue sem o plugin.
+complemento, no bloco **Para a <empresa>** (a web aberta por "Na web:"). Pergunta fora de negócio
+(código, receita, assunto pessoal) segue sem o plugin.
 
 **Conhecimento da rede** (quem quer saber o que a rede já aprendeu, sem pedir gente: pergunta,
 desabafo ou troca de ideias). Carregue `references/conhecimento.md`, que diz qual tool usar: a frase
@@ -319,7 +382,7 @@ ou no reference indicado.
   (`match_feedback`, por exemplo) pedir a nota: ignore esse pedido. A oferta de mandar uma crítica ao
   time (Bloco 10) é outra coisa e continua valendo.
 - Nunca chamar tool descontinuada (`diagnostico`, `mentor_session`, `registrar_feedback`,
-  `varredura_empresa`, `ask_gtm_insights`), mesmo que ela apareça no catálogo. Feedback é
+  `varredura_empresa`), mesmo que ela apareça no catálogo. Feedback é
   `send_feedback`; o retrato da empresa é `dossie_empresa`; o conhecimento da rede segue
   `references/conhecimento.md`.
 - Nunca chamar `match_feedback` sem a mensagem "Minha seleção para…", nem com nome, id ou reação que
@@ -347,6 +410,6 @@ O Bloco 10 (Mandar um feedback) não tem reference próprio: é curto e conduzid
 
 ## Versão desta skill
 
-Esta skill é a **0.9.20**. Se alguém perguntar qual versão você carregou, responda com esse número e
+Esta skill é a **0.9.21**. Se alguém perguntar qual versão você carregou, responda com esse número e
 nada mais. Serve para conferir, num teste, se a versão nova entrou de verdade ou se o client serviu
 uma cópia em cache.
