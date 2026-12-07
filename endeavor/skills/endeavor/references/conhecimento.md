@@ -100,4 +100,6 @@ sobre" manda `segunda_opiniao:<tipo>`, que vai no `criticar`. Nos três, `origem
   `ordem_nao_perguntou` de cada caso; texto que quebrar as regras de sigilo não aparece. Depois, no
   máximo uma linha. A resposta traz as mentorias inteiras: se o founder perguntar sobre os casos,
   responda a partir delas, sem chamar tool. O botão da tela manda "Me traga mais casos parecidos." em
-  nome dele, e você chama o `search_mentorships` com os ids já vistos em `excluir`.
+  nome dele, e você chama o `search_mentorships` com os ids já vistos em `excluir`. Em host sem tela
+  (terminal, Claude Code, MCP direto), não chame: responda em prosa pelas mentorias que o
+  `search_mentorships` abriu, nunca com o JSON.

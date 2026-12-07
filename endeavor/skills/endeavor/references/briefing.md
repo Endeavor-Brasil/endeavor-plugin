@@ -252,7 +252,8 @@ Esta lista **não tem rede de segurança do lado do servidor**. Se passar aqui, 
 - ❌ **Previsão de comportamento.** "Ele vai perguntar", "ele vai reenquadrar", "ele chega tendo
   estudado a empresa". Você não controla o que o mentor faz, e prometer isso ao founder cria
   expectativa que a Endeavor não sustenta.
-- ❌ **Nota, avaliação ou quantidade de mentorias do mentor.**
+- ❌ **Nota, avaliação ou quantidade de mentorias do mentor.** Nem a que a própria empresa deu: no
+  chat ela pode ver as próprias avaliações (`references/my-data.md`), mas o documento não as leva.
 - ❌ **Nome de outra empresa que ele mentorou.**
 
 ## Extras: quando vale trazer coisa nova

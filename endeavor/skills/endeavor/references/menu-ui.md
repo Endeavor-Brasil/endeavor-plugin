@@ -2,7 +2,12 @@
 
 **Antes de tudo, saiba qual dos dois casos é o seu.**
 
-**Caso A: o `open_menu` respondeu, mas o host não renderiza widget.**
+**Caso A: o `open_menu` respondeu, mas o host não renderiza widget** (terminal, Claude Code, MCP
+direto, ou o founder diz que não apareceu nada).
+
+**Só chegou o dado estruturado, sem o texto?** Nunca mostre o JSON. Escreva o menu v6 a partir
+dele: o cardápio do caso B, com os desafios do founder embaixo do 1 e a agenda que veio embaixo do
+7, sem acrescentar nada que não veio.
 
 **Menu v6.** Se o texto da tool tiver os grupos **Seu momento**, **Com a rede**, **Com a IA da
 Endeavor** e **Agenda Endeavor**, é o menu v6: saudação, os itens numerados de 1 a 7, os desafios do
@@ -39,7 +44,9 @@ Sem widget não existe detalhe local: ver a ficha de um desafio custa um turno, 
 com `acao: "listar"`. É degradação aceita: diga ao founder que a ficha abre por aqui, em vez de
 deixá-lo esperando um clique que naquele host não existe.
 
-**Caso B: o `open_menu` não está no catálogo, falhou, ou demorou demais.** Aí não há desafio
+**Caso B: o `open_menu` não apareceu nem depois de procurar as tools do conector Endeavor, falhou,
+ou demorou demais.** No claude.ai as tools do conector podem só aparecer depois de uma busca de
+tools: procure antes de cair aqui, e chame o `open_menu` se ele aparecer. Neste caso não há desafio
 nem agenda para listar (os dois vêm no payload da tool), e o cardápio é o estático, abaixo, com os
 grupos do menu novo.
 

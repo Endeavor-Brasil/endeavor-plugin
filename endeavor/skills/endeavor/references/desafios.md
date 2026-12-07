@@ -3,7 +3,9 @@
 Os fluxos do Bloco 9 do `SKILL.md`, todos pela tool `priority`: registrar um desafio novo, atualizar um
 que já existe, arquivar, trocar quem vê, mudar o nível ou o andamento, e o lote colado por uma rotina.
 **A palavra que o founder lê é sempre "desafio"**, nunca "prioridade", "priority", "campo" ou
-"registro". Frase pronta daqui segue a voz da skill: impessoal, nunca "eu".
+"registro". Frase pronta daqui segue a voz da skill: impessoal, nunca "eu". Ao mostrar um desafio,
+a parte que vier como "Não mencionado na reunião." ou "Não mencionado pelo founder." não aparece: é
+marca de campo vazio, não texto para ele.
 
 ## 9.1 Registrar um desafio novo (`criar_priority`, ou o founder pedindo para registrar)
 

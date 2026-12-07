@@ -20,15 +20,22 @@ vem por aqui, com `motivo: "cascata"`. Nesse caso, depois de apresentar o que ve
 pergunta de fechamento do `experts.md` com a lista atualizada: quem já estava nela mais quem ele
 escolheu agora.
 
+**Compradores não vêm para cá.** Pedido de compradores, clientes ou prospects para vender ("quais
+empresas da rede comprariam a nossa plataforma?", "me apresenta compradores") não chama a tool:
+siga a regra de venda do `SKILL.md`. "Empresas da rede que usam X", para aprender com elas, segue
+normal.
+
 ## Fluxo
 1. Entenda a pergunta do founder (ex.: "quem já escalou vendas B2B em SaaS", "quem passou pela
    Nubank", "empresas da rede que vendem para PME").
    Se estiver vaga, faça 1 pergunta para focar.
 2. **Se o recorte depende do perfil do founder** (pares, concorrentes, "empresas de benchmark para
-   os meus desafios"), escreva esse perfil DENTRO da pergunta: a tool não recebe a empresa dele.
-   Use o que a conversa já estabeleceu (setor, modelo, ICP; resultado de `dossie_empresa`
-   ou a lista do `find_matches`, se houver). Ex.: "sou fintech B2B que vende para PME; quais
-   empresas da rede se parecem comigo?".
+   os meus desafios"), escreva esse perfil DENTRO da pergunta, mesmo quando mandar `empresa`: a
+   busca lê o perfil pelo texto. Use o que a conversa já estabeleceu (setor, modelo, ICP; resultado de
+   `dossie_empresa` ou a lista do `find_matches`, se houver). Ex.: "sou fintech B2B que vende para
+   PME; quais empresas da rede se parecem comigo?". Quando a busca nasce de um desafio de uma
+   empresa específica (clique do menu, "ver outras pessoas", "adicionar mais alguém"), mande também
+   `empresa` com o nome dela.
 
    **Filtros que o servidor entende pelo texto.** Não existe parâmetro para eles: escreva na
    própria pergunta, com as palavras do founder. Onde a pessoa mora ("quem da rede mora nos EUA",
@@ -155,8 +162,9 @@ No topo do JSON vêm mais três:
 - **`recorte`**: o que a busca aplicou, com um `resumo` em uma frase, os filtros, o critério, quantos
   havia na base, quantos passaram no filtro e quantos saíram fortes e parciais. É para você: use o
   `resumo` para escrever a próxima pergunta já com tudo junto quando o founder quiser afunilar ou
-  mudar o ângulo. Se ajudar, diga numa frase simples o que a busca olhou ("a busca olhou quem tem
-  experiência em pricing e passou por SaaS B2B"), sem copiar os filtros.
+  mudar o ângulo. Os números do `recorte` nunca aparecem ao founder (nada de "a busca olhou 73
+  pessoas" ou "há 11 com prova forte"). Se ajudar, diga numa frase simples o que a busca olhou ("a
+  busca olhou quem tem experiência em pricing e passou por SaaS B2B"), sem copiar os filtros.
 - **`nota`**: aviso do servidor em linguagem técnica (busca alargada porque o filtro não achou nada,
   itens que não deu tempo de ler, resposta cortada por tamanho, filtro ignorado, quantos havia antes
   do corte). Traduza em linguagem simples, numa linha, só quando muda o que o founder deve saber (ex.:
@@ -223,10 +231,16 @@ Cada pessoa vem com `name`, `tipo_na_rede`, `company_name` e `title` (empresa e 
   Apresente como experiências que a pessoa viveu ("na X, ela viveu..."), com as palavras que
   vieram, sem acrescentar número, cliente ou detalhe. Não mostre mais do que veio e não comente que
   há um limite.
-- **`agenda_cheia: true`**: a agenda de mentorias da pessoa está cheia agora. Diga numa linha curta,
-  junto do perfil, para o founder saber antes de pedir ("a agenda de mentorias dela está cheia no
-  momento"). Sem data, sem previsão e sem nome de quem ocupa a agenda. Não tire a pessoa da
-  resposta nem desaconselhe o pedido: se ele quiser a conexão mesmo assim, siga "os caminhos".
+- **`agenda_cheia: true`**: a agenda de mentorias da pessoa está cheia agora. **Em busca ligada a um
+  desafio** (`motivo: "cascata"`, `de_desafio: true`, o "ver outras pessoas", a resposta do
+  `alternativas_pedido`), ela não é oferecida: tire da resposta, sem comentar, como o matching faz.
+  Na busca livre e na busca por nome, diga numa linha curta, junto do perfil, para o founder saber
+  antes de pedir ("a agenda de mentorias dela está cheia no momento"), sem data, sem previsão e sem
+  nome de quem ocupa a agenda, e não desaconselhe o pedido: se ele quiser a conexão mesmo assim,
+  siga "os caminhos".
+- **Quem já conversou com a empresa do founder**: se a tool marcar isso, ou se a conversa já mostrou
+  uma mentoria dela com a empresa (menu, `company_data`, `priority`), apresente com a marca e o mês
+  ("já conversou com vocês em maio"), nunca como sugestão nova.
 - **Campo vazio é esperado**: nem todo perfil tem tudo. Use o que veio, sem comentar o que falta.
 
 ## Quando a resposta traz empresas
@@ -248,8 +262,9 @@ caso, `indisponivel`; veja "Pessoas indisponíveis") e, quando houver, `investid
 - **`investidores`**: investidores públicos da empresa. Pode citar os nomes ("tem Kaszek e
   Monashees entre os investidores"), sem valor, rodada nem data, que não vêm.
 - **`fundadores`** (modo `lista`): os nomes de quem fundou a empresa, para a linha de cada uma.
-- **Tire da lista a empresa do próprio founder.** A tool não sabe quem pergunta e pode devolvê-la.
-  Tire também pessoas cuja empresa atual é a do founder.
+- **Tire da lista a empresa do próprio founder**, pelo nome que a conversa já tem (do `open_menu`,
+  do `dossie_empresa` ou da memória), e as pessoas cuja empresa atual é ela. É rede de segurança: o
+  servidor já tira, mas pode falhar.
 - **Concorrente direto só a pedido ou na busca de setor.** Quem é concorrente o servidor marca, não
   você. Pedido pelo nome segue o modo `nomes` ("Os modos da resposta"): o aviso de uma linha e, se
   ele quiser, a conversa. Na busca de setor ou pares ("pessoas e empresas do mesmo setor"), o
@@ -333,3 +348,7 @@ avaliar. Nenhuma promessa de mecânica ou prazo, e nenhum palpite sobre o motivo
 - ❌ Oferecer por conta própria conexão com quem veio com `concorrente: true`, sem o aviso de uma
   linha, ou comentar o concorrente que não veio numa lista por tema.
 - ❌ Escolher os 3 pela posição dentro do mesmo nível, ou dizer "os 20 mais aderentes".
+- ❌ Citar os números do `recorte` (quantos a busca olhou, filtrou ou achou fortes).
+- ❌ Chamar a tool para achar compradores, clientes ou prospects, ou listar empresas como compradoras.
+- ❌ Oferecer quem tem agenda cheia numa busca ligada a um desafio, ou apresentar como nome novo quem
+  já conversou com a empresa.
