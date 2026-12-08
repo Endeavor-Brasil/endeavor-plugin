@@ -48,11 +48,12 @@ achando que pediu a conexão quando nada aconteceu. Foi o pior defeito visto em 
 - **Duração de 1h**, no fuso da agenda do founder; sem agenda lida, fuso de São Paulo.
 - **Horário só dentro da janela: do 5º ao 10º dia útil depois de hoje** (passo 2). Nenhum fora dela.
 - **Não prometa prazo** de resposta e não diga que a pessoa já foi avisada.
-- **Na hora do envio, nada chega no WhatsApp do founder.** Ele recebe WhatsApp quando algo acontece:
-  quando a pessoa aceita (a confirmação, com link para remarcar ou cancelar, e o convite na agenda),
-  recusa, cancela ou sugere outros horários (com link para escolher). O documento de preparação vai
-  no convite da agenda e por e-mail 2 dias antes da call. Diga isso no fechamento (passo 5) e não
-  ofereça acompanhar por aqui. Remarcar ou cancelar pelo plugin não existe: é pelo link do WhatsApp.
+- **O que chega para cada lado.** A pessoa recebe o convite pelo WhatsApp e por e-mail, com uma
+  apresentação curta da empresa e do pedido. O founder recebe no WhatsApp a confirmação, com link para
+  remarcar ou cancelar, e o aviso quando a pessoa recusa, cancela ou sugere outros horários (com link
+  para escolher). O documento de preparação vai no convite da agenda, por WhatsApp e por e-mail 2 dias
+  antes da call. Diga isso no fechamento (passo 5) e não ofereça acompanhar por aqui. Remarcar ou
+  cancelar pelo plugin não existe: é pelo link do WhatsApp.
 - **Call com desafio ou com pauta.** Nem toda call nasce de um desafio registrado. Quando nasce (o
   pedido veio do menu, da lista do `find_matches` ou o founder citou um desafio registrado), leia a
   ficha com `priority` `acao: "listar"` antes do passo 3 e mande o `desafio_id`. Quando não nasce (a
@@ -202,7 +203,7 @@ O que [Nome] recebe no WhatsApp:
 Horários oferecidos: [os três, por extenso].
 [Formato: só fora do padrão, como "mentoria com 3 pessoas da empresa"]
 
-O texto segue um modelo aprovado pela Meta e não muda. No link, [Nome] vê a apresentação da [empresa], o assunto da conversa e os horários. Se quiser que [Nome] saiba mais alguma coisa, isso vai no documento de preparação, que chega com o convite da agenda quando a call for aceita.
+O texto segue um modelo aprovado pela Meta e não muda. No link, [Nome] vê a apresentação da [empresa], o assunto da conversa e os horários. Se quiser que [Nome] saiba mais alguma coisa, isso vai no documento de preparação, que chega no convite da agenda, por WhatsApp e por e-mail 2 dias antes da call.
 ```
 
 Escreva o bloco como texto do chat, com a mensagem em citação (`>`), nunca dentro de bloco de código.
@@ -210,11 +211,16 @@ O texto fixo do modelo é este, palavra por palavra; só os campos entre colchet
 no agendamento da Endeavor (repo `connections`, `apps/api/src/notifier/catalog.ts`, modelo
 `optin_conexao`), mude aqui junto. Mentoria com uma pessoa é o padrão e não tem linha de formato.
 
-**Depois, a caixa, com o nome e os três horários.** Com `AskUserQuestion`, a pergunta traz o nome
-completo da pessoa e os três horários por extenso: "Enviar o convite para Fábio Carrara com segunda
-14/12 às 10h, 14h e 16h?". Nunca "com esses horários": a caixa aparece sozinha na tela e precisa se
-explicar. As opções são exatamente três, nesta ordem: `Enviar convite` / `Trocar horários` /
-`Cancelar`. A mensagem do WhatsApp não cabe na caixa e não vai nela: ela fica no chat, logo acima.
+**Depois, a caixa, com o nome, os três horários e como o convite chega.** Com `AskUserQuestion`, a
+pergunta traz o nome completo da pessoa, os três horários por extenso e, em seguida, estas duas
+frases, com o nome da empresa do founder e o primeiro nome da pessoa: "Enviar o convite para Fábio
+Carrara com segunda 14/12 às 10h, 14h e 16h? A Endeavor envia pelo WhatsApp e e-mail, com uma
+apresentação curta da [empresa] e do seu pedido. Fábio escolhe um dos horários e um documento de
+briefing chega por e-mail, WhatsApp e na descrição do invite.". Nunca "com esses horários": a caixa
+aparece sozinha na tela e precisa se explicar. As opções são exatamente três, nesta ordem:
+`Enviar convite` / `Trocar horários` / `Cancelar`. A mensagem do WhatsApp não cabe na caixa e não vai
+nela: ela fica no chat, logo acima. As duas frases descrevem o envio, não abrem escolha: nada de
+oferecer canal, texto ou briefing diferente.
 
 **O bloco do WhatsApp vem escrito no chat antes da caixa, na mesma resposta, sempre.** A ordem da
 resposta é: pesquisa na web e composição (sem texto para o founder), depois o bloco "O que [Nome]
@@ -495,9 +501,9 @@ o erro.
 pedido segue pelo agendamento automático, o agendamento da Endeavor manda ao e-mail do founder um
 bloqueio em cada horário oferecido, para os horários ficarem reservados. Quando a pessoa escolhe um
 horário, os bloqueios saem e fica o convite da reunião; se o pedido for cancelado ou passar para uma
-pessoa do time, os bloqueios também saem. Na hora do envio, nada chega no WhatsApp do founder; ele
-recebe quando a pessoa aceita, recusa, cancela ou sugere outros horários. É isso que o fechamento
-conta, e é o que você explica se ele perguntar pelos eventos que apareceram na agenda.
+pessoa do time, os bloqueios também saem. O founder recebe no WhatsApp a confirmação, com link para
+remarcar ou cancelar, e o aviso quando a pessoa recusa, cancela ou sugere outros horários. É isso que
+o fechamento conta, e é o que você explica se ele perguntar pelos eventos que apareceram na agenda.
 
 Assim que a tool responder, feche com uma confirmação e o que acontece daqui pra frente, em bullets,
 sem gancho e sem oferecer a próxima pessoa:
@@ -505,11 +511,11 @@ sem gancho e sem oferecer a próxima pessoa:
 ```
 **Pedido enviado.**
 
-- A Endeavor manda o convite a [Nome] pelo WhatsApp
-- Os horários oferecidos ficam bloqueados na sua agenda até [Nome] escolher
-- Nada chega no seu WhatsApp agora. Quando [Nome] aceitar, chega a confirmação, com link para remarcar ou cancelar, e o convite na sua agenda
-- Se [Nome] recusar, cancelar ou sugerir outros horários, o aviso também chega pelo WhatsApp
-- O documento de preparação vai no convite da agenda e por e-mail 2 dias antes da call
+- Os horários oferecidos ficam bloqueados na sua agenda até [Nome] escolher. O invite é enviado automaticamente.
+- [Nome completo] recebe o convite pelo WhatsApp e por e-mail, com uma apresentação curta da sua empresa e do seu pedido.
+- Você recebe no WhatsApp a confirmação, com link para remarcar ou cancelar.
+- Se [Nome] recusar, cancelar ou sugerir outros horários, o aviso chega pelo WhatsApp.
+- O documento de preparo para a reunião vai no convite da agenda, por WhatsApp e também por e-mail 2 dias antes da call.
 ```
 
 A linha dos bloqueios só entra quando a tool confirmou o pedido. Se a tool recusou ou falhou, o
@@ -555,8 +561,7 @@ e diga em uma linha quem é. Se não há, pare. Não pergunte se ele quer chamar
 - ❌ Criar evento, bloqueio ou reserva na agenda do founder, em qualquer momento do fluxo.
 - ❌ Dizer que VOCÊ reservou ou bloqueou a agenda do founder. Quem manda os bloqueios é o agendamento
   da Endeavor (passo 5).
-- ❌ Dizer que algo chega no WhatsApp do founder na hora do envio, ou que dá para remarcar ou
-  cancelar pelo plugin.
+- ❌ Dizer que dá para remarcar ou cancelar pelo plugin.
 - ❌ Prometer prazo de resposta, ou dizer que a pessoa já foi notificada.
 - ❌ Prometer encaminhamento manual, ou dizer que a Endeavor leva nos bastidores, depois de a tool
   falhar. Nada saiu.
@@ -576,7 +581,8 @@ e diga em uma linha quem é. Se não há, pare. Não pergunte se ele quer chamar
   aparece; o convite inteiro, só a pedido).
 - ❌ Oferecer "Alterar" na caixa, ou qualquer opção além de `Enviar convite` / `Trocar horários` /
   `Cancelar`.
-- ❌ Pôr na caixa de envio o bloco do WhatsApp, os horários ou um resumo: a caixa tem só a pergunta.
+- ❌ Pôr na caixa de envio o bloco do WhatsApp ou um resumo do convite: a caixa tem a pergunta com o
+  nome e os três horários e as duas frases de como o convite chega (passo 3), nada além.
 - ❌ Escolher o assunto da call pelo currículo da pessoa quando o founder não disse sobre o que quer
   conversar. Pergunte (regra "Call com desafio ou com pauta").
 - ❌ Pedir call de venda, ou mandar `intencao: venda`.
