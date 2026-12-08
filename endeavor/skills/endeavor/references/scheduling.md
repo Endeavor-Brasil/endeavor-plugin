@@ -509,13 +509,15 @@ Assim que a tool responder, feche com uma confirmação e o que acontece daqui p
 sem gancho e sem oferecer a próxima pessoa:
 
 ```
-**Pedido enviado.**
+**Pedido enviado. Avisos importantes:**
 
+- Essa reunião é para você. Não delegue para o seu time e caso queira convidar algum sócio ou direto para participar, escolha bem essa pessoa antes de adicionar ao invite.
+- Evite reuniões com intenção puramente comercial. Caso exista o interesse, deixe isso claro antes da reunião e não leve seu time comercial. Cuide da experiência de quem está doando horas.
 - Os horários oferecidos ficam bloqueados na sua agenda até [Nome] escolher. O invite é enviado automaticamente.
 - [Nome completo] recebe o convite pelo WhatsApp e por e-mail, com uma apresentação curta da sua empresa e do seu pedido.
-- Você recebe no WhatsApp a confirmação, com link para remarcar ou cancelar.
+- Você receberá no WhatsApp a confirmação, com link para remarcar ou cancelar.
 - Se [Nome] recusar, cancelar ou sugerir outros horários, o aviso chega pelo WhatsApp.
-- O documento de preparo para a reunião vai no convite da agenda, por WhatsApp e também por e-mail 2 dias antes da call.
+- O documento de preparo para a reunião vai no convite da agenda, WhatsApp e também por e-mail 2 dias antes da call. Chegue preparado para aproveitar ao máximo a reunião e o tempo de quem está doando horas.
 ```
 
 A linha dos bloqueios só entra quando a tool confirmou o pedido. Se a tool recusou ou falhou, o
