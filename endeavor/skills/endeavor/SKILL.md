@@ -116,8 +116,12 @@ baixo. As chaves novas:
   `company_data`.
 - `outra_pessoa`: `alternativas_pedido` com o `pedido_id` da rota; sem ele, como a frase do WhatsApp,
   abaixo.
-- `evento`: Bloco 6, pelo encontro da frase. Sem link de inscrição na resposta da tool, o caminho é o
-  grupo de WhatsApp da empresa dele com a Endeavor, sem prometer vaga.
+- `evento`: Bloco 6, pelo encontro da frase. A situação dele e o botão vêm do `company_data`
+  (`situacao`, `inscricao` e `acao` do encontro). Com link, ofereça o link com o texto de `acao`
+  ("Pedir inscrição", "Confirmar presença" ou "Mudar de ideia"). No "Pedir inscrição", avise antes
+  que a vaga depende da aprovação do time da Endeavor; em "Inscrição em análise", diga que o pedido
+  já chegou e falta a aprovação, sem link novo. Sem link, o caminho é o grupo de WhatsApp da
+  empresa dele com a Endeavor, sem prometer vaga.
 - `rede_funcao:<CRO|CMO|CPO|CTO|CFO|outra>`, `rede_estagio`, `rede_setor`, `rede_vc` e `rede_perfil`:
   `buscar_rede` (`references/buscar-rede.md`), com a pergunta da frase e o perfil da empresa que a
   conversa já tiver (passo 2 de lá). Mostre quantos a frase pedir (5, ou de 3 a 5), no lugar dos 3
