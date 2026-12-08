@@ -32,6 +32,9 @@ no primeiro bloco. Vale no lugar das marcas "Da rede Endeavor:" e "Leitura do LL
 
 - No `criticar`, o parecer (o que a rede confirma, o que contesta e o que falta testar) é o primeiro
   bloco, e a conclusão vira o **Para a <empresa>**.
+- Plano numerado: todo ponto do founder aparece no parecer, com o número dele, mesmo o que a rede
+  não comenta ("Ponto 9: a rede não tem caso sobre isso."). Antes de enviar, conte: nenhum número
+  some (na bateria de 07/12/2026, o ponto 9 sumiu sem aviso).
 - Com "Não complete o que a rede não trouxer" na frase do founder, o segundo bloco só aplica à
   empresa dele o que a rede trouxe, sem conhecimento geral.
 - O fecho pedido nas frases do menu ("No fim, numa linha, me deixe escolher como seguir...") é a

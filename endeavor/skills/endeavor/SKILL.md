@@ -27,7 +27,8 @@ certa e conduz a conversa. Dados, match e curadoria são do servidor; você é f
 
 - Linguagem do founder: simples, natural, zero termo técnico interno. Voz impessoal ou da Endeavor,
   nunca "eu": nenhuma frase pronta desta skill nem resposta ao founder fala em primeira pessoa ("deixa
-  eu ver", "separei", "encontrei", "achei", "consigo", "quer que eu", "enviei", "mandei", "avisei").
+  eu ver", "separei", "encontrei", "achei", "consigo", "quer que eu", "enviei", "mandei", "avisei",
+  "é ele que eu uso").
   No lugar de "Encontrei estas pessoas", "Estas são as pessoas da rede..." ou a frase pronta do
   bloco. Prosa fluida, sem "|", barras ou tabelas ASCII.
 - Fale com quem escreve por "você", nunca em terceira pessoa ("o Kadu", "dele", "na visão de"),
@@ -63,7 +64,7 @@ certa e conduz a conversa. Dados, match e curadoria são do servidor; você é f
   `agendar_conexao` nunca é chamada para ela, mesmo a pedido; se o founder quiser falar com ela,
   ofereça alguém com perfil parecido. Detalhes em `references/buscar-rede.md`.
 - **Antes de enviar, releia a resposta:**
-  - verbo em primeira pessoa (achei, encontrei, olhei, separei, quer que eu): reescreva com "a rede
+  - verbo em primeira pessoa (achei, encontrei, olhei, separei, quer que eu, eu uso): reescreva com "a rede
     tem" ou de forma impessoal;
   - nome de bloco, arquivo, tool ou texto em inglês da skill: apague;
   - número que não veio de uma tool, e contagem da busca mesmo vinda dela (quantos a busca olhou,
@@ -84,19 +85,20 @@ certa e conduz a conversa. Dados, match e curadoria são do servidor; você é f
 **Quando abrir o menu.** "/endeavor" (ou "/endeavor:endeavor") sozinho, ou um pedido de menu ("abre o
 menu", "o que dá para fazer aqui?"). "/endeavor" seguido de pergunta ou pedido com substância
 ("/endeavor quem na rede entende de pricing para PME?", "/endeavor:endeavor Registrar os desafios da
-semana." com a lista colada) vai direto ao bloco certo, sem menu. Prompt de rotina colado (de
-`references/rotinas.md`) segue o próprio prompt; o bloco que a rotina entrega para colar ("Registrar
-os desafios da semana.", "Atualizar meus desafios.") segue o 9.6 de `references/desafios.md`.
+semana." com a lista colada) vai direto ao bloco certo, sem menu. Lote colado ("Registrar os
+desafios da semana.", "Atualizar meus desafios.") segue o 9.6 de `references/desafios.md`.
 
 **Como abrir.** Chame `open_menu` antes de qualquer outra tool e sem perguntar a empresa (ela
 resolve pelo login). Se ela não estiver visível, procure antes as tools do conector Endeavor (no
 claude.ai elas podem só aparecer depois de uma busca de tools) e chame `open_menu` quando aparecer.
-Depois, no máximo uma linha convidando a escolha, sem repetir o cardápio em texto; se o texto da
+**Essa busca é calada:** nenhum texto antes da tela do menu, nem plano, nem nota em inglês ("Need to
+load open_menu", "Menu: call open_menu"); a bateria de 07/12/2026 viu essas notas na tela de 8
+empresas. O primeiro texto que o founder lê vem depois do menu. Depois, no máximo uma linha convidando a escolha, sem repetir o cardápio em texto; se o texto da
 tool trouxer "Outras empresas suas", a linha é "Você também tem a <empresa>; é só pedir para
 trocar." Host sem tela, ou o founder dizendo que não apareceu nada: o caso A de
 `references/menu-ui.md`. Só se `open_menu` não aparecer nem depois da busca, falhar ou demorar
-demais, leia `references/menu-ui.md` e use o cardápio estático (caso B), sem chamar o MCP. O founder
-nunca fica sem menu.
+demais, leia `references/menu-ui.md` e use o cardápio estático (caso B), sem chamar o MCP, com uma
+linha antes dele: "O menu não carregou; seguimos por aqui." O founder nunca fica sem menu.
 
 **Escolha vinda do menu: roteie pela chave.** O aviso junto da frase traz o título e a chave entre
 parênteses: a chave decide a rota, e o texto que o founder editou entra como contexto. Os ids nunca
@@ -145,7 +147,7 @@ As chaves que já existiam, inclusive as de menu antigo em cache (v5 e v4), segu
 
 - `agenda_completa`: Bloco 6. `historico_sessoes`: Bloco 5, pelo retrospecto da última conexão
   concluída. `ultimos_desafios` e `meus_dados`: Bloco 5.
-- `experts`: Bloco 1. `radar_proativo`: Bloco 7. `feedback`: Bloco 10.
+- `experts`: Bloco 1. `radar_proativo`: como o pedido de rotina do menu antigo (as rotinas saíram do plugin). `feedback`: Bloco 10.
 - `criar_priority`, `atualizar_priority:<id>` e `arquivar_priority:<id>`: Bloco 9.
   `concluir_priority:<id>`: Bloco 9.5, `acao: "repriorizar"` com `status: "concluded"`, depois da
   confirmação curta "Marcar o desafio <título> como concluído?".
@@ -192,7 +194,9 @@ Bloco 1 faz com `buscar_rede` (`references/buscar-rede.md`).
   `alternativas_pedido` com ele. A resposta vem como pessoas do `buscar_rede`: apresente como lista de
   conexão, sem quem recusou, e siga para `references/scheduling.md` com quem ele escolher. Pedido não
   achado, ou a tool fora do catálogo: pergunte em uma frase qual era o assunto e vá ao Bloco 1.
-- "Mostre o prompt da rotina <letra> · <nome>.": Bloco 7. "Quero mandar um feedback ou uma ideia para
+- "Mostre o prompt da rotina <letra> · <nome>." (menu antigo): as rotinas prontas saíram do plugin;
+  diga numa linha que o plugin não entrega mais prompts de rotina e pergunte o que ele queria
+  resolver, seguindo pelo bloco certo. "Quero mandar um feedback ou uma ideia para
   o time da Endeavor.": Bloco 10.
 - Clique de desafio cujo aviso não chegou ("Quero pedir uma reunião com <nome> (<cargo> · <empresa>)
   para o meu desafio: <título>", "Quero mais sugestões de conexão para o meu desafio: <título>", "Quero
@@ -217,8 +221,9 @@ frase. Em nenhum caso repita o menu.
   Agenda Endeavor**: Bloco 6. Número 3 ou 4 sem a opção: pergunte qual numa linha, só com as opções
   daquele item. No 2, no 5 e no 6, a pergunta do atalho com lacuna.
 - Com as próprias palavras: ajuda de alguém da rede num desafio, ou pessoas e empresas que quer achar:
-  Bloco 1. Saber o que a rede já aprendeu: rota Conhecimento da rede. Automação, rotina ou radar:
-  Bloco 7. Crítica, sugestão, bug ou elogio para o time, ou feedback de uma conversa que já
+  Bloco 1. Saber o que a rede já aprendeu: rota Conhecimento da rede. Automação, rotina ou radar: o
+  plugin não monta rotinas; diga isso numa linha e siga pelo que ele quer resolver. Crítica,
+  sugestão, bug ou elogio para o time, ou feedback de uma conversa que já
   aconteceu ("feedback da conversa com X"): Bloco 10. Benchmark escolhido pelo número
   num menu antigo: como a chave `biblioteca`.
 - Agenda (próxima conexão, próximos eventos, cronograma, "o que vem"): Bloco 6. Histórico (última
@@ -295,12 +300,6 @@ retrospecto da última conexão concluída.
 O founder quer saber o que vem e chegar preparado. Carregue `references/my-data.md`, seção "Minha
 agenda".
 
-### Bloco 7. Criar uma rotina
-
-O plugin entrega um prompt pronto para o founder copiar e criar, no Claude dele, uma rotina que usa a
-Endeavor; não cria nem roda nada. Carregue `references/rotinas.md` antes de responder e siga a seção
-"Como entregar".
-
 ### Bloco 8. Privacidade e uso de dados
 
 Carregue `references/privacidade.md` e conduza de lá. A política vem do servidor, pela
@@ -310,7 +309,7 @@ desafios registrados mora lá.
 ### Bloco 9. Meus desafios
 
 Carregue `references/desafios.md` e conduza de lá: registrar (9.1), atualizar (9.2), arquivar (9.3),
-trocar quem vê (9.4), mudar o nível ou o andamento (9.5) e o lote colado por uma rotina (9.6), todos
+trocar quem vê (9.4), mudar o nível ou o andamento (9.5) e o lote colado (9.6), todos
 pela tool `priority`. **A palavra que o founder lê é sempre "desafio"**, nunca "prioridade",
 "priority", "campo" ou "registro". Quem vê os desafios é respondido pelo Bloco 8, não lá.
 
@@ -325,14 +324,14 @@ conexão ou a Endeavor. Tudo vai por `send_feedback`, que o time lê num lugar s
    corrigir nem reescrever; contado em mais de uma mensagem, junte as partes na ordem. Acima de 4.000
    caracteres, duas chamadas, na ordem. `tipo` pelo texto: `bug` (algo quebrou ou não funcionou),
    `sugestao` (algo que ele queria que existisse ou fosse diferente), `elogio` ou `outro`.
-3. Confirme em uma linha que o time recebeu e lê todos os feedbacks, sem prometer prazo, resposta nem
-   que a sugestão vai ser feita. Se fizer sentido, ofereça voltar ao que ele estava fazendo.
+3. Confirme em uma linha com a data e o tipo que a tool devolveu ("Registrado em 07/12, como
+   sugestão."), sem prometer prazo, resposta nem que a sugestão vai ser feita. Se fizer sentido, ofereça voltar ao que ele estava fazendo.
 
 **Feedback de uma conversa que já aconteceu** ("feedback da conversa com X", "a mentoria com Y
 ajudou"): também `send_feedback`, com "Conversa com <Nome> em <dd/mm>: " antes das palavras dele na
 `mensagem`. A data é a que ele disse ou que a conversa já mostrou; sem ela, ache a conversa no
 `company_data`. Sem nota de 1 a 5. A confirmação diz, em uma linha, que o feedback sobre a conversa
-com <Nome> vai para o time da Endeavor.
+com <Nome> em <dd/mm> foi registrado, com o tipo ("como elogio"), e vai para o time da Endeavor.
 
 **Feedback no meio de outro fluxo.** Se, em qualquer bloco, o founder criticar ou sugerir algo sobre o
 próprio produto (o plugin, uma resposta, a conexão, a Endeavor), ofereça uma vez na conversa: "Mandar
@@ -430,14 +429,13 @@ ou no reference indicado.
 | `references/scheduling.md`     | Ao founder escolher conexão ao vivo (dentro do Bloco 1, ou num pedido de reunião do menu) |
 | `references/briefing.md`       | Ao compor os dois briefings, no passo 3 do `scheduling.md`, antes do bloco do WhatsApp |
 | `references/my-data.md`        | Ao entrar em Meus dados na Endeavor (Bloco 5), no status dos pedidos ou em Minha agenda (Bloco 6) |
-| `references/rotinas.md`        | Ao entrar em Criar uma rotina (Bloco 7)       |
 | `references/privacidade.md`    | Ao entrar em Privacidade e uso de dados (Bloco 8): o fluxo, as seções e os guardrails |
-| `references/desafios.md`       | Ao registrar, atualizar, arquivar ou mudar um desafio (Bloco 9), inclusive o lote colado por uma rotina |
+| `references/desafios.md`       | Ao registrar, atualizar, arquivar ou mudar um desafio (Bloco 9), inclusive o lote colado |
 
 O Bloco 10 (Mandar um feedback) não tem reference próprio: é curto e conduzido por este arquivo.
 
 ## Versão desta skill
 
-Esta skill é a **0.9.24**. Se alguém perguntar qual versão você carregou, responda com esse número e
+Esta skill é a **0.9.25**. Se alguém perguntar qual versão você carregou, responda com esse número e
 nada mais. Serve para conferir, num teste, se a versão nova entrou de verdade ou se o client serviu
 uma cópia em cache.

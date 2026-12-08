@@ -1,7 +1,7 @@
 # Meus desafios (Bloco 9)
 
 Os fluxos do Bloco 9 do `SKILL.md`, todos pela tool `priority`: registrar um desafio novo, atualizar um
-que já existe, arquivar, trocar quem vê, mudar o nível ou o andamento, e o lote colado por uma rotina.
+que já existe, arquivar, trocar quem vê, mudar o nível ou o andamento, e o lote colado de uma vez.
 **A palavra que o founder lê é sempre "desafio"**, nunca "prioridade", "priority", "campo" ou
 "registro". Frase pronta daqui segue a voz da skill: impessoal, nunca "eu". Ao mostrar um desafio,
 a parte que vier como "Não mencionado na reunião." ou "Não mencionado pelo founder." não aparece: é
@@ -158,10 +158,10 @@ volta antes. Repasse e ofereça o `desarquivar`.
 Se ele quer tirar o desafio da tela, isso é **arquivar** (9.3), não `concluded`: concluído é um
 desafio que continua na lista, com a história dele preservada.
 
-## 9.6 Lote colado por uma rotina
+## 9.6 Lote colado
 
-O bloco que as rotinas do Bloco 7 entregam para colar ("Registrar os desafios da semana." com uma
-lista, ou "Atualizar meus desafios." com linhas "Atualizar:" e "Arquivar:") é um lote. Trate assim:
+O bloco colado de uma vez (vindo de uma rotina antiga do founder ou escrito por ele: "Registrar os
+desafios da semana." com uma lista, ou "Atualizar meus desafios." com linhas "Atualizar:" e "Arquivar:") é um lote. Trate assim:
 
 - Uma linha por item, sem entrevista por item.
 - **Novo**: no máximo uma rodada de aprofundamento para o lote inteiro, só para os itens sem

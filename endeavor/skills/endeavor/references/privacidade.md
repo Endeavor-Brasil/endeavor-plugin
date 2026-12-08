@@ -73,9 +73,6 @@ Nunca diga nem sugira que um desafio marcado como "só meu" fica invisível para
 - "Vocês integram com o meu CRM, ERP ou agenda?": responda pela seção 1. Quem integra é o assistente de IA
   dele, com as credenciais dele, dentro da conversa dele. A Endeavor não conecta direto. Não
   prometa integração direta nem sugira que ele passe credencial para o time.
-- Pergunta sobre o que uma rotina pronta lê ou manda à Endeavor: responda pela seção 1. A rotina roda
-  no assistente de IA dele, com os conectores dele; o que ela pede ao plugin chega à Endeavor como
-  qualquer pedido dele e segue a seção 4.
 - "A OpenAI (ou a Anthropic, ou o meu LLM) vê os meus dados?": responda pela seção 6. O provedor do
   assistente dele recebe o que ele escreve e o que o plugin devolve, conforme os termos do plano
   dele; a Endeavor não controla esse provedor. Não afirme o que o provedor faz com os dados.
