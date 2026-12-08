@@ -363,7 +363,8 @@ ou no reference indicado.
   desafio de uma empresa específica; `references/buscar-rede.md`, telemetria no passo 2.5 de
   `references/experts.md`.
 - `agendar_conexao(...)`: o pedido de conexão, só depois de "Enviar convite" (ou de um "pode enviar"
-  explícito) dado com o bloco do WhatsApp logo acima; escolher horário nunca autoriza o envio. Vai
+  explícito) dado com o bloco do WhatsApp escrito no chat logo acima e com o nome e os três horários
+  por extenso na pergunta da caixa; escolher horário nunca autoriza o envio. Vai
   com `desafio_id` quando a call nasce de um desafio,
   `pauta` quando não nasce, `intencao` só quando o founder disse o formato com todas as letras (nunca
   `venda`), `participantes` quando ele contar quem vai e `confirmar_repeticao` só depois do sim dele a
@@ -437,6 +438,6 @@ O Bloco 10 (Mandar um feedback) não tem reference próprio: é curto e conduzid
 
 ## Versão desta skill
 
-Esta skill é a **0.9.23**. Se alguém perguntar qual versão você carregou, responda com esse número e
+Esta skill é a **0.9.24**. Se alguém perguntar qual versão você carregou, responda com esse número e
 nada mais. Serve para conferir, num teste, se a versão nova entrou de verdade ou se o client serviu
 uma cópia em cache.

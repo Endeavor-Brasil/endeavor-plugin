@@ -38,6 +38,9 @@ achando que pediu a conexão quando nada aconteceu. Foi o pior defeito visto em 
   logo acima. Resposta curta ou ambígua no passo 2 ("3 horarios", "esses três", "pode ser esses",
   "ok") escolhe os três primeiros horários e vai ao passo 3: o bloco do WhatsApp e a pergunta de
   envio. Em 07/12, "3 horarios" virou "Pedido enviado" sem o founder ver o que a pessoa recebia.
+- **Horário que você escolheu, você mostra.** Quando o founder delega a escolha ("manda 3 horários
+  aleatórios do dia 14", "escolhe você"), escreva os três horários por extenso no chat antes de
+  seguir, e eles voltam na pergunta da caixa do passo 3. Nunca siga com horários que só você sabe.
 - **Toda resposta de "não" usa a mesma frase:** "Nada foi enviado e a pessoa não foi avisada." Vale
   para o "Pular", o `Cancelar`, o "não envie" e a falha da tool. Nunca "enviei", "mandei" nem
   "avisei", nem para negar.
@@ -207,11 +210,20 @@ O texto fixo do modelo é este, palavra por palavra; só os campos entre colchet
 no agendamento da Endeavor (repo `connections`, `apps/api/src/notifier/catalog.ts`, modelo
 `optin_conexao`), mude aqui junto. Mentoria com uma pessoa é o padrão e não tem linha de formato.
 
-**Depois, a caixa, curta.** Com `AskUserQuestion`, a pergunta é só "Enviar o convite para [Nome] com
-esses horários?", e as opções são exatamente três, nesta ordem: `Enviar convite` / `Trocar horários`
-/ `Cancelar`. O bloco do WhatsApp e a caixa saem na mesma resposta, o bloco primeiro: sem o bloco
-escrito logo acima, não abra a caixa. Sem a tool, o bloco é a mensagem e a última linha pergunta
-"Enviar o convite para [Nome]?".
+**Depois, a caixa, com o nome e os três horários.** Com `AskUserQuestion`, a pergunta traz o nome
+completo da pessoa e os três horários por extenso: "Enviar o convite para Fábio Carrara com segunda
+14/12 às 10h, 14h e 16h?". Nunca "com esses horários": a caixa aparece sozinha na tela e precisa se
+explicar. As opções são exatamente três, nesta ordem: `Enviar convite` / `Trocar horários` /
+`Cancelar`. A mensagem do WhatsApp não cabe na caixa e não vai nela: ela fica no chat, logo acima.
+
+**O bloco do WhatsApp vem escrito no chat antes da caixa, na mesma resposta, sempre.** A ordem da
+resposta é: pesquisa na web e composição (sem texto para o founder), depois o bloco "O que [Nome]
+recebe no WhatsApp", depois a caixa. Antes de chamar `AskUserQuestion`, confira: o bloco está escrito
+nesta resposta, depois da última tool chamada? Se não, escreva o bloco primeiro. Em 07/12, ao vivo, o
+Claude fez a pesquisa na web e abriu a caixa direto, sem o bloco e com "esses horários" na pergunta;
+o founder clicou `Enviar convite` sem ter visto nem os horários nem a mensagem, e o pedido saiu. Sem
+a tool, o bloco é a mensagem e a última linha pergunta "Enviar o convite para [Nome] com [os três
+horários por extenso]?".
 
 **Nunca pergunte "envio assim?".** "Assim" aponta para algo que o founder pode não ter na frente.
 
