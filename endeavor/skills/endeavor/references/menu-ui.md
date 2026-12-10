@@ -65,11 +65,8 @@ Texto de abertura e cardápio (renderize como está):
 > 2. Registrar um desafio
 >
 > **Com a rede**
-> 3. Top 5 da rede por função: CROs, CMOs, CPOs, CTOs, CFOs ou outra função
-> 4. Conexões interessantes: founders no mesmo estágio, pessoas no meu setor, VC investors da rede ou outro perfil
->
-> (No texto do `open_menu` v6, o 4 traz também "quem ajuda em mais de um desafio" quando o founder tem
-> mais de um desafio.)
+> 3. Conexões interessantes: mentores para diagnosticar meu negócio, pessoas no meu setor, founders no mesmo estágio, VC investors da rede ou outro perfil
+> 4. Top 5 da rede por função: CROs, CMOs, CPOs, CTOs, CFOs ou outra função
 >
 > **Com a IA da Endeavor**
 > 5. Segunda opinião sobre um plano, um deck, um artefato, uma reunião ou outra coisa

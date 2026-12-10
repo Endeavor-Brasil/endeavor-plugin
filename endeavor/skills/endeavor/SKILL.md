@@ -128,10 +128,12 @@ baixo. As chaves novas:
   de lá. Em `rede_setor`, a pergunta diz "pessoas e empresas do mesmo setor", e quem vier com
   `concorrente: true` aparece marcado, sem esconder. Em `rede_estagio`, o estágio sai só da faixa de
   nível da trajetória (`company_level_faixa`) e do ano de fundação, dito como aproximação.
-- `rede_varios_desafios`: as conexões sugeridas de cada desafio (as do `open_menu`, se já estiverem
-  na conversa; senão `find_matches` e `show_matches` por desafio, ids pelo `priority` `acao:
-  "listar"`). Primeiro quem aparece em mais de um, dizendo em quais. Só pessoas: sem cards de empresa
-  e sem o time da Endeavor.
+- `rede_diagnostico`: mentores para uma sessão de diagnóstico de 1h, generalistas dos quatro tipos da
+  frase. `buscar_rede` com `de_desafio: true` e `empresa`, uma chamada por tipo (a pergunta descreve o
+  tipo e diz "para uma sessão de diagnóstico da <empresa>"), e junte as 6 da frase, pelo menos uma por
+  tipo. Tire, sem comentar: `agenda_cheia: true`, `indisponivel: true`, `concorrente: true` e quem
+  vier com `ja_conversou_em` (já teve mentoria com a empresa, em qualquer época). Os desafios da frase
+  só desempatam e viram destaque ("também entende de ..."); não tiram um bom generalista da lista.
 - `segunda_opiniao:<plano|deck|artefato|reuniao|outra>`: rota Conhecimento da rede,
   `search_knowledge` no modo `criticar`, com `origem_modo: "pedido"` e o material que ele mandar.
 - `explorar_tema`: rota Conhecimento da rede, `search_knowledge` no modo `aprender`, com
@@ -182,7 +184,7 @@ Bloco 1 faz com `buscar_rede` (`references/buscar-rede.md`).
   pedido achado como na frase do WhatsApp, abaixo. "Quero ir ao": `evento`. "Quem na rede da
   Endeavor já passou por este desafio": `sugerir_conexoes`, com o desafio achado pelo título como no
   clique sem aviso, abaixo. "Quem são os 5 <sigla>s" e "referências numa função ou tema":
-  `rede_funcao`. "no mesmo estágio": `rede_estagio`. "mais de um desafio": `rede_varios_desafios`.
+  `rede_funcao`. "no mesmo estágio": `rede_estagio`. "sessão de diagnóstico": `rede_diagnostico`.
   "no mesmo setor": `rede_setor`. "investidores de venture capital": `rede_vc`. "outro tipo de
   pessoa": `rede_perfil`. "Quero uma segunda opinião sobre": `segunda_opiniao`. "já aprendeu sobre o
   desafio": `aprofundar_priority`, com o título da frase. "já aprendeu sobre um tema":
@@ -218,9 +220,9 @@ texto, que continua depois dos desafios. Chave que você não reconhecer: entend
 frase. Em nenhum caso repita o menu.
 
 - Cardápio estático: **1. Quem já passou pelo seu desafio**: Bloco 1, pelo desafio dele. **2.
-  Registrar um desafio**: Bloco 9.1. **3. Top 5 da rede por função**: como `rede_funcao`. **4.
-  Conexões interessantes**: como `rede_estagio`, `rede_varios_desafios`, `rede_setor`, `rede_vc` ou
-  `rede_perfil`. **5.
+  Registrar um desafio**: Bloco 9.1. **3. Conexões interessantes**: como `rede_diagnostico`,
+  `rede_setor`, `rede_estagio`, `rede_vc` ou `rede_perfil`. **4. Top 5 da rede por função**: como
+  `rede_funcao`. **5.
   Segunda opinião**: como `segunda_opiniao`. **6. Explorar um tema**: como `explorar_tema`. **7.
   Agenda Endeavor**: Bloco 6. Número 3 ou 4 sem a opção: pergunte qual numa linha, só com as opções
   daquele item. No 2, no 5 e no 6, a pergunta do atalho com lacuna.
