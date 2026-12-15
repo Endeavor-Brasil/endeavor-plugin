@@ -13,7 +13,7 @@ compatibility: >
   consultar_analise, buscar_rede, company_data, search_knowledge,
   search_lessons, search_mentorships, show_mentorships,
   agendar_conexao, alternativas_pedido, conteudo_endeavor, send_feedback, open_menu, priority,
-  update_dossier.
+  update_dossier, my_connections, manage_connection.
   Pode usar web_search e os conectores
   do próprio Claude do founder. Acesso à memória para resolver a empresa.
 ---
@@ -111,7 +111,8 @@ baixo. As chaves novas:
 - `preparar_conexao`: o preparo do Bloco 6 (`references/my-data.md`, "Minha agenda", passo 3) para a
   conversa da frase, sem listar a agenda antes. Não é a tool `preparar_conexao`, que saiu do
   servidor: pedido novo é sempre `agendar_conexao`.
-- `status_pedido`: Bloco 5, "Status dos meus pedidos", só o pedido com a pessoa da frase.
+- `status_pedido`: Bloco 5, "Status dos meus pedidos" (`my_connections`), só o pedido com a pessoa
+  da frase.
   `o_que_ficou`: Bloco 5, a conversa com a pessoa da frase, pelos pedidos e mentorias do
   `company_data`.
 - `outra_pessoa`: `alternativas_pedido` com o `pedido_id` da rota; sem ele, como a frase do WhatsApp,
@@ -235,9 +236,8 @@ frase. Em nenhum caso repita o menu.
 - Agenda (próxima conexão, próximos eventos, cronograma, "o que vem"): Bloco 6. Histórico (última
   conexão, o que ficou das sessões, mentorias, prioridades, perfil, meus dados, o link de uma
   gravação): Bloco 5. Status dos pedidos de call ("já responderam?", "o que eu pedi"): Bloco 5,
-  seção "Status dos meus pedidos". Remarcar ou cancelar um pedido ou uma call: não dá pelo plugin; o
-  caminho é o link que chega no WhatsApp dele quando a pessoa aceita e, antes disso, o grupo de
-  WhatsApp da empresa dele com a Endeavor.
+  seção "Status dos meus pedidos" (`my_connections`). Remarcar, escolher horário ou cancelar um
+  pedido ou uma call: mesma seção, com `manage_connection`.
 - Trocar de empresa: como `trocar_empresa`. Pedido de diagnóstico ("quero um diagnóstico", "descobrir
   e priorizar desafios"): Bloco 2. Pedido para treinar ou simular uma conversa com um mentor ("quero
   treinar com o clone do Bazzi"): Bloco 4.

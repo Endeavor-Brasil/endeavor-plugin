@@ -37,21 +37,34 @@ Depois, ofereça abrir o resto do histórico (mentorias, prioridades, meus dados
 ## Status dos meus pedidos
 
 Pergunta sobre os pedidos de call ("já responderam?", "o que eu pedi?", "e o pedido com o Fulano?"):
-`company_data(empresa, "meus pedidos de call e o status de cada um")`. Para cada pedido: com quem,
-quando foi feito e o status que veio (aguardando a pessoa, combinando o horário, marcado, recusado,
-sem resposta). Separe os pedidos das calls que já aconteceram: pedido não é mentoria feita. Se a
-resposta misturar os dois, apresente só o que tem status de pedido como pedido.
+chame `my_connections` primeiro. Ele lê na hora o andamento dos pedidos e calls em que ele é o
+founder: com quem, a `situacao`, o horário marcado (`reuniao_marcada`) e os horários que o mentor
+ofereceu (`horarios_do_mentor`). É a fonte do status: vale sobre o que o `company_data` e o menu
+disserem do mesmo pedido, que podem estar um dia atrasados. Para cada pedido: com quem e a
+`situacao` que veio. Com `horarios_do_mentor`, diga que falta ele escolher um horário e ofereça
+escolher por aqui (manage_connection, abaixo).
+
+- `my_connections` vazio, com erro ou fora do catálogo: aí sim
+  `company_data(empresa, "meus pedidos de call e o status de cada um")`, que traz também os pedidos
+  de sócios e os anteriores a esse acompanhamento. Separe os pedidos das calls que já aconteceram:
+  pedido não é mentoria feita.
+- `para_o_founder` na resposta: repasse.
 
 - **Pedido em aberto não recebe pedido novo sem pergunta.** Com pedido aberto ou call marcada com
   uma pessoa, não ofereça outro pedido para ela; diga o status que veio. Se ele pedir outro mesmo
   assim, siga a regra "Pedido repetido" de `references/scheduling.md`.
-- **Pedido recente pode não aparecer ainda.** Um pedido feito há pouco leva um tempo para entrar na
-  lista. Se o founder fez um pedido (nesta conversa ou diz que fez) e ele não veio, diga que pedidos
-  recentes podem demorar a aparecer, e nunca ofereça pedir a mesma pessoa de novo.
-- **Remarcar ou cancelar** um pedido ou uma call marcada não dá pelo plugin. Diga que o caminho é o
-  link de confirmação que chegou no WhatsApp dele quando a pessoa aceitou; se ainda não chegou nada,
-  o grupo de WhatsApp da empresa dele com a Endeavor. Sem prometer que foi feito, sem prazo e sem
-  nome de ninguém do time.
+- **Pedido recente pode não aparecer ainda.** Um pedido feito há pouco leva alguns minutos para
+  entrar no `my_connections` (e um dia no `company_data`). Se o founder fez um pedido (nesta conversa
+  ou diz que fez) e ele não veio, diga que pedidos recentes podem demorar a aparecer, e nunca ofereça
+  pedir a mesma pessoa de novo.
+- **Remarcar, sugerir horários, escolher o horário do mentor ou cancelar**: `manage_connection`, com
+  o `conexao_id` e os ids de horário do `my_connections` desta conversa e só com uma ação de
+  `acoes_possiveis`. Antes de chamar, confirme com ele o mentor e os horários (no cancelar, o mentor
+  e o horário marcado: não tem volta). No remarcar, diga que a reunião antiga continua marcada até o
+  mentor escolher um dos horários novos. Repasse o `para_o_founder` da resposta. Conexão fora do
+  `my_connections` (de sócio, ou a tool fora do catálogo): o caminho é o link que chegou no WhatsApp
+  dele quando a pessoa aceitou; se ainda não chegou nada, o grupo de WhatsApp da empresa dele com a
+  Endeavor. Sem prometer que foi feito, sem prazo e sem nome de ninguém do time.
 
 ## Honestidade sobre o que existe
 - Resumos ricos das sessões existem de 2023/2024 em diante; antes disso normalmente há só
@@ -95,7 +108,9 @@ O founder quer saber o que vem e chegar preparado.
 1. Resolva a empresa (memória da conversa) e chame `company_data(empresa, "minhas conexões em aberto
    (marcadas, pedidos em andamento e marcadas sem registro de como terminou) e os próximos eventos
    da rede")`. Raciocine sobre o JSON, nunca o exiba.
-2. Apresente a agenda em prosa: o que vem, com quem, quando, com o status que veio. Lista vazia do
+2. Apresente a agenda em prosa: o que vem, com quem, quando, com o status que veio. Se o
+   `my_connections` foi chamado nesta conversa, a situação e o horário dele valem sobre os do
+   `company_data` para a mesma pessoa. Lista vazia do
    `company_data` não prova que não há pedido nem conexão: se o menu desta conversa mostrou
    conexões, apresente as dele, e nunca diga "não há" a partir de um vazio. Sem nada em aberto nem
    no menu, diga numa linha que não aparece conexão em aberto, sem inventar e sem emendar oferta de
